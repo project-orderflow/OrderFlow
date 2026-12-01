@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Alert, Button, Card, Descriptions, Flex, Form, Input, Typography } from 'antd';
+import { Alert, Button, Card, Descriptions, Flex, Form, Input, Tabs, Typography } from 'antd';
 import { useQueryClient } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router-dom';
 import { ApiError, fetchApi } from '../shared/api/client';
 import { getDisplayName, useSession } from '../shared/auth/session';
 import type { User } from '../shared/auth/session';
 import { getSessionKey } from '../shared/auth/token';
+import { WooCommerceSettings } from './WooCommerceSettings';
 
 const roleLabels: Record<string, string> = {
   ADMIN: 'Администратор',
@@ -133,12 +135,27 @@ function PasswordForm({ sessionKey }: { sessionKey: string }) {
 
 export function SettingsPage() {
   const { data: user, sessionKey } = useSession();
+  const [params, setParams] = useSearchParams();
+  const canConnectStore = user?.role === 'ADMIN' && sessionKey !== null;
+  const profile = (
+    <Flex vertical gap={16}>
+      {user && sessionKey && <ProfileForm key={sessionKey} user={user} sessionKey={sessionKey} />}
+      {sessionKey && <PasswordForm key={`password:${sessionKey}`} sessionKey={sessionKey} />}
+    </Flex>
+  );
 
   return (
     <Flex vertical gap={16} style={{ maxWidth: 600 }}>
       <Typography.Title level={2} style={{ margin: 0 }}>Настройки</Typography.Title>
-      {user && sessionKey && <ProfileForm key={sessionKey} user={user} sessionKey={sessionKey} />}
-      {sessionKey && <PasswordForm key={`password:${sessionKey}`} sessionKey={sessionKey} />}
+      {canConnectStore && sessionKey ? (
+        <Tabs activeKey={params.get('tab') === 'integrations' ? 'integrations' : 'profile'}
+          onChange={(key) => setParams(key === 'integrations' ? { tab: key } : {})}
+          items={[
+            { key: 'profile', label: 'Профиль', children: profile },
+            { key: 'integrations', label: 'Интеграции', children: <WooCommerceSettings key={sessionKey} sessionKey={sessionKey} /> },
+          ]}
+        />
+      ) : profile}
     </Flex>
   );
 }

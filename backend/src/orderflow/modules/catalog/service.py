@@ -1,10 +1,10 @@
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from orderflow.modules.catalog.models import Product
+from orderflow.modules.catalog.models import ExternalProduct, Product
 from orderflow.modules.catalog.schemas import ProductCreate, ProductUpdate
 
 
@@ -23,10 +23,25 @@ async def get_product(session: AsyncSession, product_id: UUID) -> Product | None
     return await session.get(Product, product_id)
 
 
+async def lock_catalog_sync(session: AsyncSession) -> None:
+    await session.execute(select(func.pg_advisory_xact_lock(func.hashtext("orderflow.catalog.sync"))))
+
+
+async def delete_product(session: AsyncSession, product_id: UUID) -> bool:
+    await lock_catalog_sync(session)
+    await session.execute(delete(ExternalProduct).where(ExternalProduct.product_id == product_id))
+    deleted_id = await session.scalar(
+        delete(Product).where(Product.id == product_id).returning(Product.id)
+    )
+    await session.commit()
+    return deleted_id is not None
+
+
 async def create_product(
     session: AsyncSession,
     product_data: ProductCreate,
 ) -> Product:
+    await lock_catalog_sync(session)
     await _ensure_sku_is_available(session, product_data.sku)
 
     product = Product(**product_data.model_dump())

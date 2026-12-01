@@ -1,6 +1,29 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
+
+
+class ConnectStoreRequest(BaseModel):
+    base_url: str = Field(max_length=512)
+    consumer_key: SecretStr
+    consumer_secret: SecretStr
+
+
+class StoreConnectionResponse(BaseModel):
+    base_url: str | None
+    allowed_urls: list[str]
+
+
+class CatalogSyncResponse(BaseModel):
+    source: str
+    created: int
+    updated: int
+    skipped: int
+    removed: int
+
+
+class FullCatalogSyncRequest(BaseModel):
+    base_url: str = Field(max_length=512)
 
 
 class WooCommercePayload(BaseModel):

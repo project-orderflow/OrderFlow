@@ -108,6 +108,8 @@ class WooCommerceAdapter:
         model: type[PayloadModel],
     ) -> list[PayloadModel]:
         result: list[PayloadModel] = []
+        product_ids: set[int] = set()
+        expected_product_count: int | None = None
         async with httpx.AsyncClient(
             base_url=f"{self._api_base_url}/",
             auth=self._auth,
@@ -155,11 +157,26 @@ class WooCommerceAdapter:
                     payload = response.json()
                     if not isinstance(payload, list):
                         raise ValueError("Expected a JSON array")
-                    result.extend(model.model_validate(item) for item in payload)
+                    batch = [model.model_validate(item) for item in payload]
                 except (ValueError, ValidationError) as error:
                     raise WooCommerceAPIError(
                         f"WooCommerce returned an invalid {resource} response"
                     ) from error
+
+                if resource == "products":
+                    batch_ids = {product.id for product in batch}
+                    if len(batch_ids) != len(batch) or product_ids.intersection(batch_ids):
+                        raise WooCommerceAPIError("WooCommerce returned duplicate products during pagination")
+                    product_ids.update(batch_ids)
+                    total = response.headers.get("X-WP-Total", response.headers.get("X-WC-Total"))
+                    if total is not None:
+                        if not total.isdecimal():
+                            raise WooCommerceAPIError("WooCommerce returned an invalid product count")
+                        count = int(total)
+                        if expected_product_count is not None and expected_product_count != count:
+                            raise WooCommerceAPIError("WooCommerce catalog changed during pagination")
+                        expected_product_count = count
+                result.extend(batch)
 
                 total_pages = response.headers.get("X-WP-TotalPages")
                 if total_pages is None:
@@ -176,4 +193,6 @@ class WooCommerceAdapter:
                     break
                 page += 1
 
+        if expected_product_count is not None and len(result) != expected_product_count:
+            raise WooCommerceAPIError("WooCommerce returned an incomplete catalog")
         return result

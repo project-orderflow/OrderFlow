@@ -11,8 +11,10 @@ from orderflow.modules.catalog.schemas import (
 from orderflow.modules.catalog.service import (
     ProductSkuConflictError,
     create_product,
+    delete_product,
     get_product,
     list_products,
+    lock_catalog_sync,
     update_product,
 )
 from orderflow.modules.identity.dependencies import require_roles
@@ -67,6 +69,7 @@ async def patch_product(
     session: AsyncSession = Depends(get_db_session),
     _: object = Depends(write_product_access),
 ) -> ProductResponse:
+    await lock_catalog_sync(session)
     product = await get_product(session, product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
@@ -75,3 +78,13 @@ async def patch_product(
         return await update_product(session, product, product_data)
     except ProductSkuConflictError:
         raise HTTPException(status_code=409, detail="SKU already exists")
+
+
+@router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def remove_product(
+    product_id: UUID,
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(write_product_access),
+) -> None:
+    if not await delete_product(session, product_id):
+        raise HTTPException(status_code=404, detail="Product not found")
