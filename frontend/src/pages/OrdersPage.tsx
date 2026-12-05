@@ -73,6 +73,7 @@ export function OrdersPage() {
   const hasFilters = Boolean(search || status || source);
   const currentPage = Math.min(page, Math.max(1, Math.ceil(filteredOrders.length / PAGE_SIZE)));
   const hasLoadedOrders = query.data !== undefined;
+  const missingOrdersApi = query.error instanceof ApiError && query.error.status === 404;
   const retryButton = (
     <Button loading={query.isFetching} onClick={() => void query.refetch()}>Повторить</Button>
   );
@@ -122,6 +123,7 @@ export function OrdersPage() {
           title={hasLoadedOrders
             ? 'Не удалось обновить заказы. Показан последний загруженный список.'
             : 'Не удалось загрузить заказы'}
+          description={missingOrdersApi ? 'В запущенной версии backend нет API заказов.' : undefined}
           action={retryButton}
         />
       )}

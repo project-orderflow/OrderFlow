@@ -65,7 +65,7 @@ async function refreshSession(previous: StoredSession) {
   finally { if (refreshFlight?.promise === promise) refreshFlight = undefined; }
 }
 
-export async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
+export async function fetchApiResponse(endpoint: string, options?: RequestInit): Promise<Response> {
   const isAuth = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'].includes(endpoint);
   const originalSession = isAuth ? null : getStoredSession();
   async function send(token: string | null) {
@@ -93,6 +93,11 @@ export async function fetchApi<T>(endpoint: string, options?: RequestInit): Prom
       : undefined;
     throw new ApiError(response.status, code);
   }
+  return response;
+}
+
+export async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const response = await fetchApiResponse(endpoint, options);
   if (response.status === 204) return undefined as T;
   return response.json();
 }
