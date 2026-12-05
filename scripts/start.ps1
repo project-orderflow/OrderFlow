@@ -96,6 +96,17 @@ try {
             }
         }
 
+        if (-not (Get-LocalSetting "WOOCOMMERCE_WEBHOOK_SECRET")) {
+            $random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+            try {
+                $bytes = New-Object byte[] 32
+                $random.GetBytes($bytes)
+                Set-LocalSettings @{ WOOCOMMERCE_WEBHOOK_SECRET = ([BitConverter]::ToString($bytes)).Replace("-", "").ToLowerInvariant() }
+            } finally {
+                $random.Dispose()
+            }
+        }
+
         Write-Host "Запускаю WooCommerce и MySQL..." -ForegroundColor Cyan
         & docker @shopCompose up --build -d
         if ($LASTEXITCODE -ne 0) {
@@ -133,6 +144,14 @@ try {
             if ($LASTEXITCODE -ne 0) { throw "Не удалось выполнить первую синхронизацию каталога." }
             & docker @shopCompose exec -T --user www-data wordpress env HOME=/tmp wp --path=/var/www/html option update orderflow_catalog_synced 1
             if ($LASTEXITCODE -ne 0) { throw "Не удалось сохранить статус синхронизации каталога." }
+        }
+
+        if ($localIntegration) {
+            Write-Host "Настраиваю активный webhook WooCommerce для новых заказов..." -ForegroundColor Cyan
+            & docker @shopCompose exec -T --user www-data wordpress env HOME=/tmp sh /opt/orderflow/bootstrap.sh webhook
+            if ($LASTEXITCODE -ne 0) {
+                throw "Не удалось настроить webhook. Проверьте WOOCOMMERCE_WEBHOOK_SECRET и логи WooCommerce."
+            }
         }
 
         if ($SeedDemoUsers) {

@@ -1,4 +1,5 @@
 import hashlib
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
@@ -79,6 +80,11 @@ async def post_order_created_webhook(
     request: Request,
     session: AsyncSession = Depends(get_db_session),
 ) -> JSONResponse:
+    body = await request.body()
+    signature = request.headers.get("X-WC-Webhook-Signature")
+    if signature is None and re.fullmatch(rb"webhook_id=[0-9]+", body):
+        return JSONResponse(status_code=status.HTTP_200_OK, content={"status": "ok"})
+
     settings = get_settings()
     base_url = (settings.woocommerce_base_url or "").strip()
     webhook_secret = _secret_value(settings.woocommerce_webhook_secret)
@@ -95,8 +101,6 @@ async def post_order_created_webhook(
             detail="WooCommerce base URL is invalid",
         ) from error
 
-    body = await request.body()
-    signature = request.headers.get("X-WC-Webhook-Signature")
     if not verify_webhook_signature(body, signature, webhook_secret):
         raise HTTPException(status_code=401, detail="Invalid WooCommerce webhook signature")
 
