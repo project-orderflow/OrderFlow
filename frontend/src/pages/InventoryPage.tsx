@@ -99,7 +99,7 @@ export function InventoryPage() {
 
   const canReceive = user?.permissions
     ? user.permissions.includes('inventory:receive')
-    : (user?.roles ?? [user?.role]).some(role => role === 'admin' || role === 'manager' || role === 'operator');
+    : (user?.roles ?? [user?.role]).some(role => role === 'ADMIN' || role === 'WAREHOUSE');
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <Space wrap>
