@@ -1,4 +1,6 @@
 import hashlib
+import json
+import logging
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -11,20 +13,23 @@ from orderflow.integrations.woocommerce.adapter import (
     WooCommerceAdapter,
     get_store_source_key,
 )
-from orderflow.integrations.woocommerce.schemas import WooOrder
+from orderflow.integrations.woocommerce.schemas import WooOrder, WooOrderUpdate
 from orderflow.integrations.woocommerce.security import verify_webhook_signature
 from orderflow.integrations.woocommerce.service import (
+    WooCommerceOrderConflictError,
     WooCommerceSyncConflictError,
-    receive_order,
+    process_order_event,
     sync_products,
 )
 from orderflow.modules.identity.dependencies import require_roles
+from orderflow.modules.inventory.service import InventoryBalanceError, OrderNotFoundError
 from orderflow.shared.config import get_settings
 from orderflow.shared.db.session import get_db_session
 
 
 router = APIRouter(tags=["woocommerce"])
 admin_access = require_roles("ADMIN")
+logger = logging.getLogger(__name__)
 
 
 def _secret_value(value: SecretStr | None) -> str | None:
@@ -80,6 +85,23 @@ async def post_order_created_webhook(
     request: Request,
     session: AsyncSession = Depends(get_db_session),
 ) -> JSONResponse:
+    return await _handle_order_webhook(request, session, topic="order.created")
+
+
+@router.post("/webhooks/woocommerce/order-updated")
+async def post_order_updated_webhook(
+    request: Request,
+    session: AsyncSession = Depends(get_db_session),
+) -> JSONResponse:
+    return await _handle_order_webhook(request, session, topic="order.updated")
+
+
+async def _handle_order_webhook(
+    request: Request,
+    session: AsyncSession,
+    *,
+    topic: str,
+) -> JSONResponse:
     body = await request.body()
     signature = request.headers.get("X-WC-Webhook-Signature")
     if signature is None and re.fullmatch(rb"webhook_id=[0-9]+", body):
@@ -104,13 +126,36 @@ async def post_order_created_webhook(
     if not verify_webhook_signature(body, signature, webhook_secret):
         raise HTTPException(status_code=401, detail="Invalid WooCommerce webhook signature")
 
-    topic = request.headers.get("X-WC-Webhook-Topic")
-    if topic and topic != "order.created":
+    received_topic = request.headers.get("X-WC-Webhook-Topic")
+    if received_topic and received_topic != topic:
         raise HTTPException(status_code=400, detail="Unexpected WooCommerce webhook topic")
 
     try:
-        payload = WooOrder.model_validate_json(body)
+        schema = WooOrderUpdate if topic == "order.updated" else WooOrder
+        payload = schema.model_validate_json(body)
     except ValidationError as error:
+        try:
+            document = json.loads(body)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            payload_keys: list[str] = []
+            upstream_error_code = None
+            upstream_status = None
+        else:
+            payload_keys = sorted(document) if isinstance(document, dict) else [type(document).__name__]
+            error_data = document.get("data") if isinstance(document, dict) else None
+            upstream_error_code = document.get("code") if isinstance(document, dict) else None
+            upstream_status = error_data.get("status") if isinstance(error_data, dict) else None
+        logger.warning(
+            "Rejected WooCommerce %s payload; top-level keys: %s; upstream error code/status: %s/%s; validation errors: %s",
+            topic,
+            payload_keys,
+            upstream_error_code,
+            upstream_status,
+            [
+                {"loc": list(issue["loc"]), "type": issue["type"]}
+                for issue in error.errors(include_input=False)
+            ],
+        )
         raise HTTPException(status_code=422, detail="Invalid WooCommerce order payload") from error
 
     event_metadata = {
@@ -121,15 +166,32 @@ async def post_order_created_webhook(
         "event": request.headers.get("X-WC-Webhook-Event", "")[:100],
     }
     try:
-        order_id, created = await receive_order(session, source, payload, event_metadata)
+        result = await process_order_event(
+            session, source, payload, event_metadata, is_update=topic == "order.updated"
+        )
     except ValueError as error:
         raise HTTPException(status_code=422, detail="Invalid order amount") from error
+    except WooCommerceOrderConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except InventoryBalanceError as error:
+        raise HTTPException(status_code=409, detail="Inventory balance conflicts with reservation") from error
+    except OrderNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Imported order not found") from error
 
+    reservation = result.reservation
     return JSONResponse(
-        status_code=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        status_code=status.HTTP_201_CREATED if result.created else status.HTTP_200_OK,
         content={
-            "order_id": str(order_id),
+            "order_id": str(result.order_id),
             "external_order_id": str(payload.id),
-            "created": created,
+            "created": result.created,
+            "ignored": result.ignored,
+            "reservation": {
+                "id": str(reservation.id),
+                "status": reservation.status,
+                "failure_code": reservation.failure_code,
+                "failure_details": reservation.failure_details,
+                "items": [item.model_dump(mode="json") for item in reservation.items],
+            } if reservation is not None else None,
         },
     )

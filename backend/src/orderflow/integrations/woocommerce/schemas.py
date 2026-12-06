@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -62,9 +63,10 @@ class WooOrderItem(WooCommercePayload):
 class WooOrder(WooCommercePayload):
     id: int = Field(gt=0)
     number: str | None = None
-    status: str = "pending"
+    status: str = Field(default="pending", min_length=1, max_length=30)
     currency: str = Field(default="USD", min_length=3, max_length=3)
     total: Decimal
+    date_modified_gmt: datetime | None = None
     billing: WooBilling = Field(default_factory=WooBilling)
     line_items: list[WooOrderItem] = Field(default_factory=list)
 
@@ -72,3 +74,17 @@ class WooOrder(WooCommercePayload):
     @classmethod
     def uppercase_currency(cls, value: str) -> str:
         return value.upper()
+
+    @field_validator("date_modified_gmt")
+    @classmethod
+    def modified_at_in_utc(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        # WooCommerce sends GMT dates without an explicit timezone suffix.
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
+
+
+class WooOrderUpdate(WooOrder):
+    date_modified_gmt: datetime
