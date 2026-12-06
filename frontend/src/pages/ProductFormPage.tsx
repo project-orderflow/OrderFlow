@@ -91,7 +91,7 @@ function ProductForm({ initial, id, canDelete }: { initial?: ProductInput; id?: 
       onOk={() => deletion.mutate(id)}
       onCancel={() => setDeleteOpen(false)}
     >
-      <Typography.Paragraph>Товар «{initial?.name}» будет удалён без возможности восстановления.</Typography.Paragraph>
+      <Typography.Paragraph>Товар «{initial?.name}» будет удалён из каталога OrderFlow. Если он есть в WooCommerce, следующая синхронизация вернёт его.</Typography.Paragraph>
       {deletion.error && <Alert type="error" showIcon title={getDeleteError(deletion.error)} />}
     </Modal>}
   </Space>;

@@ -1,12 +1,12 @@
 import asyncio
 from collections.abc import Awaitable, Callable
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import delete, select
 
 from orderflow.main import app
-from orderflow.modules.catalog.models import Product
+from orderflow.modules.catalog.models import ExternalProduct, Product
 from orderflow.modules.identity.models import RefreshToken, Role, User
 from orderflow.modules.identity.security import hash_password
 from orderflow.shared.db.session import SessionFactory, engine
@@ -15,7 +15,7 @@ from orderflow.shared.db.session import SessionFactory, engine
 CatalogCase = Callable[[AsyncClient, str, str, str, str, str], Awaitable[None]]
 
 
-def test_admin_can_create_read_and_update_products() -> None:
+def test_admin_can_create_read_update_and_delete_products() -> None:
     async def scenario(
         client: AsyncClient,
         admin_email: str,
@@ -60,6 +60,18 @@ def test_admin_can_create_read_and_update_products() -> None:
         assert patch_response.json()["name"] == "Updated product"
         assert patch_response.json()["price"] == "24.50"
         assert patch_response.json()["active"] is False
+
+        async with SessionFactory.begin() as session:
+            session.add(ExternalProduct(
+                product_id=UUID(product["id"]),
+                external_system="woocommerce://test.example",
+                external_product_id=product["id"],
+            ))
+
+        removed = await client.delete(f"/products/{product['id']}", headers=headers)
+        assert removed.status_code == 204
+        assert (await client.get(f"/products/{product['id']}", headers=headers)).status_code == 404
+        assert (await client.delete(f"/products/{product['id']}", headers=headers)).status_code == 404
 
     asyncio.run(_run_catalog_case(scenario))
 
@@ -113,6 +125,7 @@ def test_operator_can_read_but_cannot_modify_products() -> None:
             json={"active": False},
         )
         assert patch_forbidden_response.status_code == 403
+        assert (await client.delete(f"/products/{product_id}", headers=operator_headers)).status_code == 403
 
     asyncio.run(_run_catalog_case(scenario))
 
@@ -163,7 +176,7 @@ def test_product_validation_and_sku_conflicts() -> None:
 
 
 async def _run_catalog_case(case: CatalogCase) -> None:
-    sku_prefix = f"TEST-{uuid4().hex}"
+    sku_prefix = f"TEST-{uuid4().hex}".upper()
     admin_email, admin_password, admin_id = await _create_test_user("ADMIN")
     operator_email, operator_password, operator_id = await _create_test_user("OPERATOR")
     try:
@@ -211,6 +224,8 @@ async def _delete_test_records(sku_prefix: str, user_ids: list[int]) -> None:
             delete(RefreshToken).where(RefreshToken.user_id.in_(user_ids))
         )
         await session.execute(delete(User).where(User.id.in_(user_ids)))
+        product_ids = select(Product.id).where(Product.sku.like(f"{sku_prefix}%"))
+        await session.execute(delete(ExternalProduct).where(ExternalProduct.product_id.in_(product_ids)))
         await session.execute(
             delete(Product).where(Product.sku.like(f"{sku_prefix}%"))
         )

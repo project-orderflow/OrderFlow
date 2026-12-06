@@ -2,7 +2,8 @@ import hashlib
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import String, all_, any_, bindparam, delete, select
+from sqlalchemy.dialects.postgresql import ARRAY, UUID as PostgreSQLUUID
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -43,13 +44,23 @@ async def sync_products(
     session: AsyncSession,
     source: str,
     products: list[WooProduct],
+    *,
+    replace_catalog: bool = False,
 ) -> dict[str, int]:
     created = 0
     updated = 0
     skipped = 0
+    removed = 0
+    remote_ids = {str(product.id) for product in products if product.status != "trash"}
 
     try:
+        if replace_catalog:
+            removed = await _remove_missing_products(session, source, remote_ids)
+            removed += await _remove_other_catalog_products(session, source)
+
         for external_product in products:
+            if external_product.status == "trash":
+                continue
             name = external_product.name.strip()
             price = external_product.price
             if (
@@ -122,12 +133,67 @@ async def sync_products(
             else:
                 mapping.external_sku = external_sku
 
+        if not replace_catalog:
+            removed = await _remove_missing_products(session, source, remote_ids)
         await session.commit()
     except IntegrityError as error:
         await session.rollback()
         raise WooCommerceSyncConflictError from error
 
-    return {"created": created, "updated": updated, "skipped": skipped}
+    return {"created": created, "updated": updated, "skipped": skipped, "removed": removed}
+
+
+async def _remove_other_catalog_products(session: AsyncSession, source: str) -> int:
+    has_store_mapping = (
+        select(ExternalProduct.id)
+        .where(
+            ExternalProduct.product_id == Product.id,
+            ExternalProduct.external_system == source,
+            ExternalProduct.external_product_id.is_not(None),
+        )
+        .correlate(Product)
+        .exists()
+    )
+    other_ids = select(Product.id).where(~has_store_mapping)
+    await session.execute(delete(ExternalProduct).where(ExternalProduct.product_id.in_(other_ids)))
+    deleted_ids = await session.scalars(
+        delete(Product).where(~has_store_mapping).returning(Product.id)
+    )
+    return len(deleted_ids.all())
+
+
+async def _remove_missing_products(
+    session: AsyncSession, source: str, remote_ids: set[str],
+) -> int:
+    ids = bindparam("remote_ids", list(remote_ids), type_=ARRAY(String))
+    detached_product_ids = (
+        await session.scalars(
+            delete(ExternalProduct)
+            .where(
+                ExternalProduct.external_system == source,
+                ExternalProduct.external_product_id.is_not(None),
+                ExternalProduct.external_product_id != all_(ids),
+            )
+            .returning(ExternalProduct.product_id)
+        )
+    ).all()
+    if not detached_product_ids:
+        return 0
+
+    detached_ids = bindparam(
+        "detached_ids", list(set(detached_product_ids)), type_=ARRAY(PostgreSQLUUID(as_uuid=True))
+    )
+    has_other_mapping = (
+        select(ExternalProduct.id).where(ExternalProduct.product_id == Product.id).exists()
+    )
+    deleted_ids = (
+        await session.scalars(
+            delete(Product)
+            .where(Product.id == any_(detached_ids), ~has_other_mapping)
+            .returning(Product.id)
+        )
+    ).all()
+    return len(deleted_ids)
 
 
 async def receive_order(

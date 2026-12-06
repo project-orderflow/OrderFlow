@@ -12,6 +12,7 @@ services:
 
     # Переменные окружения для backend
     environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
       # Backend подключается к PostgreSQL по имени сервиса "postgres"
       DATABASE_URL: ${DATABASE_URL}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set in .env}

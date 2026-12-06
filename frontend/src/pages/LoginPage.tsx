@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AuthCard } from '../shared/auth/AuthCard';
 import { ApiError, fetchApi } from '../shared/api/client';
 import { getToken, isTokenPair, setSession, subscribeToken } from '../shared/auth/token';
+import { demoOrdersPath, showLocalOrdersInDev } from '../entities/order/localMode';
 export function LoginPage() {
   const token = useSyncExternalStore(subscribeToken, getToken);
   const location = useLocation();
@@ -42,6 +43,11 @@ export function LoginPage() {
       <Typography.Paragraph style={{ marginTop: 16, marginBottom: 0 }}>
         Нет аккаунта? <Link to="/register" state={{ from }}>Создать аккаунт</Link>
       </Typography.Paragraph>
+      {showLocalOrdersInDev && (
+        <Typography.Paragraph style={{ marginTop: 8, marginBottom: 0 }}>
+          <Link to={demoOrdersPath}>Проверить заказы без БД</Link>
+        </Typography.Paragraph>
+      )}
     </AuthCard>
   );
 }

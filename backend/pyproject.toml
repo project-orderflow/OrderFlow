@@ -13,6 +13,7 @@ dependencies = [
     "PyJWT",
     "sqlalchemy[asyncio]>=2.0",
     "asyncpg",
+    "cryptography",
     "oauthlib",
     "alembic"
 ]

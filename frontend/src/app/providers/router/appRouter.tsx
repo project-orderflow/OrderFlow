@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import type { RouteObject } from 'react-router-dom';
 import { LoginPage } from '../../../pages/LoginPage';
 import { RegisterPage } from '../../../pages/RegisterPage';
 import { UnauthorizedPage } from '../../../pages/UnauthorizedPage';
@@ -9,15 +10,34 @@ import { MainLayout } from '../../../widgets/layout/ui/MainLayout';
 import { DashboardPage } from '../../../pages/DashboardPage';
 import { OrdersPage } from '../../../pages/OrdersPage';
 import { OrderDetailPage } from '../../../pages/OrderDetailPage';
-import { InventoryPage } from '../../../pages/InventoryPage';
 import { FulfillmentQueuePage } from '../../../pages/FulfillmentQueuePage';
 import { ProblemsPage } from '../../../pages/ProblemsPage';
 import { SettingsPage } from '../../../pages/SettingsPage';
+import { isOfflineOrdersMode, showLocalOrdersInDev } from '../../../entities/order/localMode';
+import { InventoryLayout, LegacyLocalOrders, OrderCreateRoute, OrdersLayout } from './DemoLayouts';
 
-export const appRouter = createBrowserRouter([
+const ordersRoute: RouteObject = {
+  path: '/orders',
+  element: <OrdersLayout />,
+  children: [
+    { index: true, element: <OrdersPage /> },
+    { path: ':id', element: <OrderDetailPage /> },
+    ...(isOfflineOrdersMode || showLocalOrdersInDev ? [{ path: 'new', element: <OrderCreateRoute /> }] : []),
+  ],
+};
+const inventoryRoute: RouteObject = { path: '/inventory', element: <InventoryLayout /> };
+
+export const appRouter = createBrowserRouter(isOfflineOrdersMode ? [
+  ordersRoute,
+  inventoryRoute,
+  { path: '*', element: <Navigate to="/orders" replace /> },
+] : [
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
   { path: '/unauthorized', element: <UnauthorizedPage /> },
+  ordersRoute,
+  inventoryRoute,
+  ...(showLocalOrdersInDev ? [{ path: '/local/orders/:id?', element: <LegacyLocalOrders /> }] : []),
   { element: <RequireAuth />, children: [
   {
     path: '/',
@@ -28,9 +48,6 @@ export const appRouter = createBrowserRouter([
       { path: '/products/:id/edit', element: <ProductFormPage /> },
       { path: '/dashboard', element: <Navigate to="/" replace /> },
       { path: '/', element: <DashboardPage /> },
-      { path: '/orders', element: <OrdersPage /> },
-      { path: '/orders/:id', element: <OrderDetailPage /> },
-      { path: '/inventory', element: <InventoryPage /> },
       { path: '/picking', element: <FulfillmentQueuePage key="picking" stage="picking" /> },
       { path: '/packing', element: <FulfillmentQueuePage key="packing" stage="packing" /> },
       { path: '/problems', element: <ProblemsPage /> },

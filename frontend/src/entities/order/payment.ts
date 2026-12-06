@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { fetchApi } from '../../shared/api/client';
+import { fetchApi } from '../../shared/api/client.ts';
 
 export const paymentSchema = z.object({
   amount: z.number().nonnegative(),

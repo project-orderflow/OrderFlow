@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
 import { Alert, Button, Spin } from 'antd';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { demoOrdersPath, showLocalOrdersInDev } from '../../../entities/order/localMode';
 import { useSession, useSignOut } from '../../../shared/auth/session';
 import { ApiError } from '../../../shared/api/client';
-export function RequireAuth() {
+export function RequireAuth({ children }: { children?: ReactNode }) {
   const session = useSession();
   const signOut = useSignOut();
   const location = useLocation();
@@ -13,6 +15,7 @@ export function RequireAuth() {
     <Alert type="error" title="Не удалось восстановить сессию. Проверьте соединение и повторите попытку." />
     <Button onClick={() => void session.refetch()} loading={session.isFetching}>Повторить</Button>
     <Button onClick={signOut}>Выйти</Button>
+    {showLocalOrdersInDev && <Link to={demoOrdersPath}>Проверить заказы без БД</Link>}
   </div>;
-  return <Outlet />;
+  return children ?? <Outlet />;
 }

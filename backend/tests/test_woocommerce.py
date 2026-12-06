@@ -4,9 +4,12 @@ import hashlib
 import hmac
 from decimal import Decimal
 from uuid import uuid4
+from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 
 from orderflow.integrations.woocommerce.adapter import (
@@ -14,12 +17,73 @@ from orderflow.integrations.woocommerce.adapter import (
     WooCommerceAdapter,
     get_store_source_key,
 )
-from orderflow.integrations.woocommerce.schemas import WooOrder, WooProduct
+from orderflow.integrations.woocommerce import router as connection_routes
+from orderflow.integrations.woocommerce.schemas import ConnectStoreRequest, WooOrder, WooProduct
 from orderflow.integrations.woocommerce.security import verify_webhook_signature
 from orderflow.integrations.woocommerce.service import receive_order, sync_products
+from orderflow.main import app
 from orderflow.modules.catalog.models import ExternalProduct, Product
 from orderflow.modules.orders.models import ExternalOrder, Order, OrderItem
+from orderflow.shared.config import Settings
 from orderflow.shared.db.session import SessionFactory, engine
+
+
+def test_store_connection_requires_authentication() -> None:
+    with TestClient(app) as client:
+        assert client.get("/integrations/woocommerce/connection").status_code == 401
+        assert client.post("/integrations/woocommerce/connection", json={
+            "base_url": "http://wordpress",
+            "consumer_key": "ck_" + "a" * 40,
+            "consumer_secret": "cs_" + "b" * 40,
+        }).status_code == 401
+
+
+def test_connect_store_saves_only_after_store_accepts_credentials(monkeypatch) -> None:
+    settings = Settings(
+        environment="development",
+        database_url="postgresql+asyncpg://example",
+        jwt_secret_key="test-secret",
+    )
+    monkeypatch.setattr(connection_routes, "get_settings", lambda: settings)
+    fetch = AsyncMock()
+    save = AsyncMock()
+    sync = AsyncMock(return_value={"created": 1, "updated": 0, "skipped": 0, "removed": 0})
+    lock = AsyncMock()
+    monkeypatch.setattr(connection_routes, "_fetch_store_products", fetch)
+    monkeypatch.setattr(connection_routes, "save_connection", save)
+    monkeypatch.setattr(connection_routes, "sync_products", sync)
+    monkeypatch.setattr(connection_routes, "lock_catalog_sync", lock)
+
+    payload = ConnectStoreRequest(
+        base_url="http://wordpress",
+        consumer_key="ck_" + "a" * 40,
+        consumer_secret="cs_" + "b" * 40,
+    )
+
+    async def scenario() -> None:
+        async with SessionFactory() as session:
+            disallowed = payload.model_copy(update={"base_url": "https://other.example"})
+            with pytest.raises(HTTPException) as error:
+                await connection_routes.connect_woocommerce_store(disallowed, session, None)
+            assert error.value.status_code == 400
+            fetch.assert_not_awaited()
+            lock.assert_not_awaited()
+
+            fetch.side_effect = HTTPException(status_code=502)
+            with pytest.raises(HTTPException):
+                await connection_routes.connect_woocommerce_store(payload, session, None)
+            save.assert_not_awaited()
+            sync.assert_not_awaited()
+
+            fetch.side_effect = None
+            products = [WooProduct(id=123, name="Product", price="5.00")]
+            fetch.return_value = products
+            result = await connection_routes.connect_woocommerce_store(payload, session, None)
+            save.assert_awaited_once()
+            sync.assert_awaited_once_with(session, "woocommerce://wordpress", products)
+            assert result.created == 1
+
+    asyncio.run(scenario())
 
 
 def test_source_key_is_store_specific_and_excludes_api_suffix() -> None:
@@ -162,14 +226,14 @@ def test_product_sync_upserts_by_source_and_external_id() -> None:
                     source,
                     [WooProduct(id=external_id, sku=sku.lower(), name="Imported", price="10.00")],
                 )
-                assert first == {"created": 1, "updated": 0, "skipped": 0}
+                assert first == {"created": 1, "updated": 0, "skipped": 0, "removed": 0}
 
                 second = await sync_products(
                     session,
                     source,
                     [WooProduct(id=external_id, sku=sku, name="Updated", price="12.50")],
                 )
-                assert second == {"created": 0, "updated": 1, "skipped": 0}
+                assert second == {"created": 0, "updated": 1, "skipped": 0, "removed": 0}
                 product = await session.scalar(select(Product).where(Product.sku == sku))
                 assert product is not None
                 assert product.name == "Updated"
@@ -183,6 +247,45 @@ def test_product_sync_upserts_by_source_and_external_id() -> None:
                     delete(Product).where(Product.sku == sku)
                 )
                 await cleanup_session.commit()
+            await engine.dispose()
+
+    asyncio.run(scenario())
+
+
+def test_product_sync_removes_missing_items_only_from_current_store() -> None:
+    async def scenario() -> None:
+        prefix = f"WC-TEST-{uuid4().hex[:16]}".upper()
+        source = f"woocommerce://{prefix.lower()}.example"
+        other_source = f"woocommerce://other-{prefix.lower()}.example"
+        missing = WooProduct(id=1, sku=f"{prefix}-OLD", name="Deleted", price="10")
+        shared = WooProduct(id=2, sku=f"{prefix}-SHARED", name="Shared", price="10")
+        unchanged = WooProduct(id=3, sku=f"{prefix}-KEEP", name="Keep", price="10")
+        manual_sku = f"{prefix}-MANUAL"
+        try:
+            async with SessionFactory() as session:
+                session.add(Product(sku=manual_sku, name="Manual", price=Decimal("5")))
+                await sync_products(session, source, [missing, shared, unchanged])
+                await sync_products(session, other_source, [shared])
+
+                # An invalid price prevents an update, but the product is still present in WooCommerce.
+                invalid = unchanged.model_copy(update={"price": None})
+                trashed = missing.model_copy(update={"status": "trash"})
+                result = await sync_products(session, source, [invalid, trashed])
+                assert result == {"created": 0, "updated": 0, "skipped": 1, "removed": 1}
+                skus = await session.scalars(select(Product.sku).where(Product.sku.like(f"{prefix}%")))
+                assert set(skus) == {manual_sku, shared.sku, unchanged.sku}
+                remaining = await session.scalars(
+                    select(ExternalProduct.external_product_id).where(ExternalProduct.external_system == source)
+                )
+                assert list(remaining) == ["3"]
+                assert (await sync_products(session, source, []))["removed"] == 1
+                assert (await sync_products(session, source, []))["removed"] == 0
+        finally:
+            async with SessionFactory.begin() as session:
+                await session.execute(delete(ExternalProduct).where(
+                    ExternalProduct.external_system.in_([source, other_source])
+                ))
+                await session.execute(delete(Product).where(Product.sku.like(f"{prefix}%")))
             await engine.dispose()
 
     asyncio.run(scenario())
