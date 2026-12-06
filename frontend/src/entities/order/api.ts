@@ -1,6 +1,12 @@
 import { z } from 'zod';
-import { fetchApi } from '../../shared/api/client';
-import { paymentSchema } from './payment';
+import { fetchApi, fetchApiResponse } from '../../shared/api/client.ts';
+import { paymentSchema } from './payment.ts';
+
+const API_PAGE_SIZE = 100;
+const amountSchema = z.union([
+  z.number(),
+  z.string().regex(/^-?\d+(?:\.\d+)?$/).transform(Number).pipe(z.number()),
+]);
 
 const orderSchema = z.object({
   id: z.union([z.string().min(1), z.number()]),
@@ -47,17 +53,37 @@ const orderDetailSchema = orderSchema.extend({
     unit_price: z.number(),
     total: z.number(),
   })),
-  subtotal: z.number().nullish(),
-  shipping: z.number().nullish(),
-  discount: z.number().nullish(),
-  tax: z.number().nullish(),
+  subtotal: amountSchema.nullish(),
+  shipping: amountSchema.nullish(),
+  discount: amountSchema.nullish(),
+  tax: amountSchema.nullish(),
 });
 
 export type OrderDetail = z.infer<typeof orderDetailSchema>;
 
+function paginationNumber(header: string | null): number | undefined {
+  if (header === null || !/^\d+$/.test(header)) return undefined;
+  const value = Number(header);
+  return Number.isSafeInteger(value) ? value : undefined;
+}
+
 export async function fetchOrders(signal?: AbortSignal): Promise<Order[]> {
-  const response = await fetchApi<unknown>('/orders', { signal });
-  return ordersSchema.parse(response);
+  const orders = new Map<string, Order>();
+  for (let page = 1; ; page++) {
+    signal?.throwIfAborted();
+    const response = await fetchApiResponse(`/orders?page=${page}&page_size=${API_PAGE_SIZE}`, { signal });
+    const batch = ordersSchema.parse(await response.json());
+    const previousSize = orders.size;
+    for (const order of batch) {
+      const id = String(order.id);
+      if (!orders.has(id)) orders.set(id, order);
+    }
+
+    const pageSize = paginationNumber(response.headers.get('X-Page-Size')) || API_PAGE_SIZE;
+    const total = paginationNumber(response.headers.get('X-Total-Count'));
+    const lastPage = total === undefined ? batch.length < pageSize : page >= Math.ceil(total / pageSize);
+    if (lastPage || orders.size === previousSize) return [...orders.values()];
+  }
 }
 
 export async function fetchOrderDetail(id: string, signal?: AbortSignal): Promise<OrderDetail> {

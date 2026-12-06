@@ -7,13 +7,28 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import SecretStr, ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
+from cryptography.fernet import InvalidToken
 
 from orderflow.integrations.woocommerce.adapter import (
     WooCommerceAPIError,
     WooCommerceAdapter,
     get_store_source_key,
 )
-from orderflow.integrations.woocommerce.schemas import WooOrder, WooOrderUpdate
+from orderflow.integrations.woocommerce.connection import (
+    allowed_store_urls,
+    get_saved_adapter,
+    get_saved_connection,
+    save_connection,
+)
+from orderflow.integrations.woocommerce.schemas import (
+    CatalogSyncResponse,
+    ConnectStoreRequest,
+    FullCatalogSyncRequest,
+    StoreConnectionResponse,
+    WooOrder,
+    WooOrderUpdate,
+    WooProduct,
+)
 from orderflow.integrations.woocommerce.security import verify_webhook_signature
 from orderflow.integrations.woocommerce.service import (
     WooCommerceOrderConflictError,
@@ -21,6 +36,7 @@ from orderflow.integrations.woocommerce.service import (
     process_order_event,
     sync_products,
 )
+from orderflow.modules.catalog.service import lock_catalog_sync
 from orderflow.modules.identity.dependencies import require_roles
 from orderflow.modules.inventory.service import InventoryBalanceError, OrderNotFoundError
 from orderflow.shared.config import get_settings
@@ -59,25 +75,104 @@ def get_woocommerce_adapter() -> WooCommerceAdapter:
     return WooCommerceAdapter(base_url, consumer_key, consumer_secret)
 
 
-@router.post("/integrations/woocommerce/sync/products")
+@router.get("/integrations/woocommerce/connection", response_model=StoreConnectionResponse)
+async def get_woocommerce_connection(
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(admin_access),
+) -> StoreConnectionResponse:
+    allowed_urls = allowed_store_urls(get_settings())
+    connection = await get_saved_connection(session)
+    if connection is not None:
+        base_url = connection.base_url if connection.base_url in allowed_urls else None
+    else:
+        try:
+            base_url = get_woocommerce_adapter().base_url.rstrip("/")
+        except HTTPException:
+            base_url = None
+    return StoreConnectionResponse(base_url=base_url, allowed_urls=allowed_urls)
+
+
+@router.post("/integrations/woocommerce/connection", response_model=CatalogSyncResponse)
+async def connect_woocommerce_store(
+    payload: ConnectStoreRequest,
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(admin_access),
+) -> CatalogSyncResponse:
+    settings = get_settings()
+    base_url = payload.base_url.strip().rstrip("/")
+    if base_url not in allowed_store_urls(settings):
+        raise HTTPException(status_code=400, detail="WooCommerce store URL is not configured")
+    key = payload.consumer_key.get_secret_value().strip()
+    secret = payload.consumer_secret.get_secret_value().strip()
+    if not re.fullmatch(r"ck_[0-9a-fA-F]{40}", key) or not re.fullmatch(r"cs_[0-9a-fA-F]{40}", secret):
+        raise HTTPException(status_code=400, detail="Invalid WooCommerce API key format")
+
+    adapter = WooCommerceAdapter(base_url, key, secret)
+    await lock_catalog_sync(session)
+    products = await _fetch_store_products(adapter)
+    await save_connection(session, settings, base_url, key, secret)
+    return await _sync_store_products(session, adapter, products)
+
+
+@router.post("/integrations/woocommerce/sync/products", response_model=CatalogSyncResponse)
 async def post_sync_products(
     session: AsyncSession = Depends(get_db_session),
     _: object = Depends(admin_access),
-) -> dict[str, object]:
-    adapter = get_woocommerce_adapter()
-    source = get_store_source_key(adapter.base_url)
+) -> CatalogSyncResponse:
+    await lock_catalog_sync(session)
+    adapter = await _get_active_woocommerce_adapter(session)
+    return await _sync_store_products(session, adapter, await _fetch_store_products(adapter))
+
+
+@router.post("/integrations/woocommerce/sync/products/full", response_model=CatalogSyncResponse)
+async def post_full_sync_products(
+    payload: FullCatalogSyncRequest,
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(admin_access),
+) -> CatalogSyncResponse:
+    await lock_catalog_sync(session)
+    adapter = await _get_active_woocommerce_adapter(session)
+    if payload.base_url.rstrip("/") != adapter.base_url.rstrip("/"):
+        raise HTTPException(status_code=409, detail="WooCommerce store connection has changed")
+    products = await _fetch_store_products(adapter)
+    return await _sync_store_products(session, adapter, products, replace_catalog=True)
+
+
+async def _get_active_woocommerce_adapter(session: AsyncSession) -> WooCommerceAdapter:
+    settings = get_settings()
+    connection = await get_saved_connection(session)
+    if connection is None:
+        return get_woocommerce_adapter()
+    if connection.base_url not in allowed_store_urls(settings):
+        raise HTTPException(status_code=503, detail="WooCommerce store URL is not configured")
     try:
-        products = await adapter.fetch_products()
-        counts = await sync_products(session, source, products)
+        return get_saved_adapter(connection, settings)
+    except InvalidToken as error:
+        raise HTTPException(status_code=503, detail="Reconnect the WooCommerce store") from error
+
+
+async def _fetch_store_products(adapter: WooCommerceAdapter) -> list[WooProduct]:
+    try:
+        return await adapter.fetch_products()
     except WooCommerceAPIError as error:
         raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+async def _sync_store_products(
+    session: AsyncSession, adapter: WooCommerceAdapter, products: list[WooProduct],
+    *,
+    replace_catalog: bool = False,
+) -> CatalogSyncResponse:
+    source = get_store_source_key(adapter.base_url)
+    try:
+        counts = await sync_products(session, source, products, replace_catalog=replace_catalog)
     except WooCommerceSyncConflictError as error:
         raise HTTPException(
             status_code=409,
             detail="WooCommerce products conflict with the local catalog",
         ) from error
 
-    return {"source": source, **counts}
+    return CatalogSyncResponse(source=source, **counts)
 
 
 @router.post("/webhooks/woocommerce/order-created")

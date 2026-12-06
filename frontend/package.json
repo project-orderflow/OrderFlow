@@ -7,6 +7,9 @@
     "test:run": "node --test tests/*.test.mjs",
     "dev": "vite",
     "dev:local": "vite --mode local-api",
+    "dev:offline": "vite --mode offline-orders --host 127.0.0.1 --port 5174 --strictPort",
+    "check": "npm run lint && npm run test:run && npm run build",
+    "check:api": "node scripts/check-api.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

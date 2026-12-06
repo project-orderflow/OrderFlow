@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Button, Card, Col, Descriptions, Empty, Result, Row, Space, Spin, Table, Tag, Typography } from 'antd';
@@ -6,6 +6,8 @@ import type { TableColumnsType } from 'antd';
 import { Link, useParams } from 'react-router-dom';
 import { fetchOrderDetail } from '../entities/order/api';
 import type { OrderDetail } from '../entities/order/api';
+import { readBrowserOrders, toDemoOrderDetail } from '../entities/order/local';
+import { demoOrdersPath, serverOrdersPath, useDemoOrders } from '../entities/order/localMode';
 import { createTestPayment } from '../entities/order/payment';
 import { getStockErrorMessage } from '../entities/inventory/stockErrors';
 import { ApiError } from '../shared/api/client';
@@ -50,7 +52,7 @@ function getOrderKey(sessionKey: string | null, orderId?: string) {
   return ['order', sessionKey, orderId] as const;
 }
 
-function OrderSummary({ order, paymentCard }: { order: OrderDetail; paymentCard: ReactNode }) {
+function OrderSummary({ order, paymentCard, demo = false }: { order: OrderDetail; paymentCard?: ReactNode; demo?: boolean }) {
   const isWooCommerce = order.source.trim().toLowerCase() === 'woocommerce';
   const reservation = reservationLabels.get(order.reservation_status?.toLowerCase() ?? '');
   const reservationError = getStockErrorMessage(order.reservation_error);
@@ -119,12 +121,34 @@ function OrderSummary({ order, paymentCard }: { order: OrderDetail; paymentCard:
           { key: 'total', label: 'Итого', children: <Typography.Text strong>{amountFormat.format(order.total)}</Typography.Text> },
         ]} />
       </Card>
-      <OrderTimelineCard events={order.events} />
+      {!demo && <OrderTimelineCard events={order.events} />}
     </Space>
   );
 }
 
 export function OrderDetailPage() {
+  const demo = useDemoOrders();
+  return demo ? <DemoOrderDetailPage /> : <ServerOrderDetailPage />;
+}
+
+function DemoOrderDetailPage() {
+  const { id } = useParams();
+  const [orders] = useState(readBrowserOrders);
+  const backLink = <Link to={demoOrdersPath}>К списку заказов</Link>;
+
+  if (!orders) return <Result status="error" title="Не удалось прочитать тестовые заказы" extra={backLink} />;
+  const order = orders.find(item => item.id === id);
+  if (!order) return <Result status="404" title="Заказ не найден" extra={backLink} />;
+
+  return (
+    <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
+      {backLink}
+      <OrderSummary order={toDemoOrderDetail(order)} demo />
+    </Space>
+  );
+}
+
+function ServerOrderDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { sessionKey } = useSession();
   const queryClient = useQueryClient();
@@ -177,7 +201,7 @@ export function OrderDetailPage() {
 
   if (status === 403) return <UnauthorizedPage />;
 
-  const backLink = <Link to="/orders">К списку заказов</Link>;
+  const backLink = <Link to={serverOrdersPath}>К списку заказов</Link>;
   if (!id || status === 404) return <Result status="404" title="Заказ не найден" extra={backLink} />;
 
   const order = query.data;

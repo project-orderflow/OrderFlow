@@ -1,7 +1,6 @@
 import { Alert, Button, Empty, Space, Table, Tag, Typography } from 'antd';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import { productsApi } from '../entities/product/api';
+import { Link, useNavigate } from 'react-router-dom';
+import { useProducts } from '../entities/product/useProducts';
 import { canManageProducts } from '../entities/product/model';
 import type { Product } from '../entities/product/model';
 import { useSession } from '../shared/auth/session';
@@ -10,12 +9,14 @@ import { UnauthorizedPage } from './UnauthorizedPage';
 
 export function ProductsPage() {
   const { data: user, sessionKey } = useSession();
-  const query = useQuery({ queryKey: ['products', sessionKey], queryFn: ({ signal }) => productsApi.list(signal), retry: false });
+  const navigate = useNavigate();
+  const query = useProducts(sessionKey);
   if (query.error instanceof ApiError && query.error.status === 403) return <UnauthorizedPage />;
   return <Space orientation="vertical" style={{ width: '100%' }} size="large">
     <Space wrap>
       <Typography.Title level={2} style={{ margin: 0 }}>Товары</Typography.Title>
       {canManageProducts(user, 'create') && <Link to="/products/new"><Button type="primary">Создать товар</Button></Link>}
+      {user?.role === 'ADMIN' && <Button onClick={() => navigate('/settings?tab=integrations')}>WooCommerce</Button>}
     </Space>
     {query.isError ? <Alert type="error" showIcon title="Не удалось загрузить товары" action={<Button loading={query.isFetching} onClick={() => void query.refetch()}>Повторить</Button>} /> :
       <Table<Product> rowKey="id" dataSource={query.data} loading={query.isPending} scroll={{ x: 720 }}
