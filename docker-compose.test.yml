@@ -1,0 +1,37 @@
+name: orderflow-test
+
+services:
+  postgres-test:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: orderflow_test
+      POSTGRES_PASSWORD: orderflow_test_only
+      POSTGRES_DB: orderflow_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orderflow_test -d orderflow_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - orderflow_test_postgres_data:/var/lib/postgresql/data
+
+  backend-test:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.test
+    environment:
+      DATABASE_URL: postgresql+asyncpg://orderflow_test:orderflow_test_only@postgres-test:5432/orderflow_test
+      JWT_SECRET_KEY: local-only-test-signing-secret-0123456789abcdef
+      ORDERFLOW_DEMO_PASSWORD: OrderFlowTest!2026
+      ORDERFLOW_TEST_MODE: "1"
+      ENVIRONMENT: test
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - python -m alembic upgrade head && python -m orderflow.seed && python -m pytest -q
+
+volumes:
+  orderflow_test_postgres_data:
