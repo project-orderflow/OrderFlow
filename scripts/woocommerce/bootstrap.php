@@ -89,36 +89,40 @@ if (($args[0] ?? '') === 'webhook') {
         WP_CLI::error('WOOCOMMERCE_WEBHOOK_SECRET is empty.');
     }
 
-    $delivery_url = 'http://backend:8000/webhooks/woocommerce/order-created';
-    $webhook = null;
     $webhook_store = WC_Data_Store::load('webhook');
-    foreach ($webhook_store->get_webhooks_ids() as $existing_webhook_id) {
-        $candidate = wc_get_webhook($existing_webhook_id);
-        if (
-            $candidate->get_delivery_url() === $delivery_url
-            && $candidate->get_topic() === 'order.created'
-        ) {
-            $webhook = $candidate;
-            break;
+    foreach (['created', 'updated'] as $event) {
+        $topic = 'order.' . $event;
+        $delivery_url = 'http://backend:8000/webhooks/woocommerce/order-' . $event;
+        $webhook = null;
+        foreach ($webhook_store->get_webhooks_ids() as $existing_webhook_id) {
+            $candidate = wc_get_webhook($existing_webhook_id);
+            if (
+                $candidate->get_delivery_url() === $delivery_url
+                && $candidate->get_topic() === $topic
+            ) {
+                $webhook = $candidate;
+                break;
+            }
         }
-    }
 
-    if (!$webhook) {
-        $webhook = new WC_Webhook();
-    }
-    $webhook->set_name('OrderFlow order created');
-    $webhook->set_status('active');
-    $webhook->set_topic('order.created');
-    $webhook->set_delivery_url($delivery_url);
-    $webhook->set_secret($secret);
-    $webhook->set_api_version('wp_api_v3');
-    $webhook_id = $webhook->save();
+        if (!$webhook) {
+            $webhook = new WC_Webhook();
+        }
+        $webhook->set_name('OrderFlow order ' . $event);
+        $webhook->set_status('active');
+        $webhook->set_topic($topic);
+        $webhook->set_delivery_url($delivery_url);
+        $webhook->set_secret($secret);
+        $webhook->set_user_id($admin_id);
+        $webhook->set_api_version('wp_api_v3');
+        $webhook_id = $webhook->save();
 
-    if (!$webhook_id) {
-        WP_CLI::error('Could not create or update the OrderFlow order webhook.');
-    }
+        if (!$webhook_id) {
+            WP_CLI::error('Could not create or update the OrderFlow order webhook.');
+        }
 
-    WP_CLI::log(sprintf('OrderFlow order.created webhook is active (ID %d).', $webhook_id));
+        WP_CLI::log(sprintf('OrderFlow %s webhook is active (ID %d).', $topic, $webhook_id));
+    }
     return;
 }
 

@@ -80,7 +80,12 @@ def test_connect_store_saves_only_after_store_accepts_credentials(monkeypatch) -
             fetch.return_value = products
             result = await connection_routes.connect_woocommerce_store(payload, session, None)
             save.assert_awaited_once()
-            sync.assert_awaited_once_with(session, "woocommerce://wordpress", products)
+            sync.assert_awaited_once_with(
+                session,
+                "woocommerce://wordpress",
+                products,
+                replace_catalog=False,
+            )
             assert result.created == 1
 
     asyncio.run(scenario())
