@@ -83,6 +83,45 @@ if (!$admins) {
 $admin_id = (int) $admins[0];
 wp_set_current_user($admin_id);
 
+if (($args[0] ?? '') === 'webhook') {
+    $secret = getenv('WOOCOMMERCE_WEBHOOK_SECRET');
+    if (!is_string($secret) || trim($secret) === '') {
+        WP_CLI::error('WOOCOMMERCE_WEBHOOK_SECRET is empty.');
+    }
+
+    $delivery_url = 'http://backend:8000/webhooks/woocommerce/order-created';
+    $webhook = null;
+    $webhook_store = WC_Data_Store::load('webhook');
+    foreach ($webhook_store->get_webhooks_ids() as $existing_webhook_id) {
+        $candidate = wc_get_webhook($existing_webhook_id);
+        if (
+            $candidate->get_delivery_url() === $delivery_url
+            && $candidate->get_topic() === 'order.created'
+        ) {
+            $webhook = $candidate;
+            break;
+        }
+    }
+
+    if (!$webhook) {
+        $webhook = new WC_Webhook();
+    }
+    $webhook->set_name('OrderFlow order created');
+    $webhook->set_status('active');
+    $webhook->set_topic('order.created');
+    $webhook->set_delivery_url($delivery_url);
+    $webhook->set_secret($secret);
+    $webhook->set_api_version('wp_api_v3');
+    $webhook_id = $webhook->save();
+
+    if (!$webhook_id) {
+        WP_CLI::error('Could not create or update the OrderFlow order webhook.');
+    }
+
+    WP_CLI::log(sprintf('OrderFlow order.created webhook is active (ID %d).', $webhook_id));
+    return;
+}
+
 if ($managed && !get_option('orderflow_sample_catalog_imported')) {
     orderflow_import_sample_catalog();
     update_option('woocommerce_coming_soon', 'no');

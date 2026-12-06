@@ -8,12 +8,20 @@ services:
       MYSQL_PASSWORD: ${WC_DB_PASSWORD:?Set WC_DB_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${WC_DB_ROOT_PASSWORD:?Set WC_DB_ROOT_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null"]
+      test:
+        [
+          "CMD-SHELL",
+          'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e ''SELECT 1'' >/dev/null',
+        ]
       interval: 5s
       timeout: 5s
       retries: 24
     volumes:
       - woocommerce_db_data:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - mysql
 
   wordpress:
     build: ./scripts/woocommerce
@@ -29,12 +37,46 @@ services:
       WORDPRESS_DB_PASSWORD: ${WC_DB_PASSWORD}
       WORDPRESS_DB_NAME: wordpress
       WC_ADMIN_PASSWORD: ${WC_ADMIN_PASSWORD:-}
+      WOOCOMMERCE_WEBHOOK_SECRET: ${WOOCOMMERCE_WEBHOOK_SECRET:?Set WOOCOMMERCE_WEBHOOK_SECRET}
     volumes:
       - wordpress_data:/var/www/html
       - ./sample_products.csv:/opt/orderflow/sample_products.csv:ro
+      - ./scripts/woocommerce/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
     networks:
       - default
       - integrations
+
+  woocommerce-webhook-worker:
+    image: orderflow-shop-wordpress
+    restart: unless-stopped
+    user: www-data
+    working_dir: /var/www/html
+    depends_on:
+      wordpress:
+        condition: service_started
+    environment:
+      HOME: /tmp
+      WP_CLI_CONFIG_PATH: /opt/orderflow/wp-cli.yml
+      WORDPRESS_DB_HOST: woocommerce-db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${WC_DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./scripts/woocommerce/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+    networks:
+      - default
+      - integrations
+    command:
+      - sh
+      - -c
+      - |
+        until php -d memory_limit=512M /usr/local/bin/wp --path=/var/www/html core is-installed --skip-plugins --skip-themes >/dev/null 2>&1; do sleep 5; done
+        while true; do
+          echo "Checking the WooCommerce webhook queue..."
+          php -d memory_limit=512M /usr/local/bin/wp --path=/var/www/html action-scheduler run --batch-size=100 --batches=1 --hooks=woocommerce_deliver_webhook_async
+          sleep 60
+        done
 
 volumes:
   woocommerce_db_data:
