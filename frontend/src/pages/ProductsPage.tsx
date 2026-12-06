@@ -1,7 +1,6 @@
 import { Alert, Button, Empty, Space, Table, Tag, Typography } from 'antd';
-import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { productsApi } from '../entities/product/api';
+import { useProducts } from '../entities/product/useProducts';
 import { canManageProducts } from '../entities/product/model';
 import type { Product } from '../entities/product/model';
 import { useSession } from '../shared/auth/session';
@@ -11,7 +10,7 @@ import { UnauthorizedPage } from './UnauthorizedPage';
 export function ProductsPage() {
   const { data: user, sessionKey } = useSession();
   const navigate = useNavigate();
-  const query = useQuery({ queryKey: ['products', sessionKey], queryFn: ({ signal }) => productsApi.list(signal), retry: false });
+  const query = useProducts(sessionKey);
   if (query.error instanceof ApiError && query.error.status === 403) return <UnauthorizedPage />;
   return <Space orientation="vertical" style={{ width: '100%' }} size="large">
     <Space wrap>
