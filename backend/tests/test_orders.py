@@ -84,8 +84,19 @@ def test_orders_api_lists_filters_paginates_and_returns_details() -> None:
                     }
                 ]
 
+                missing_reservation = await client.get(
+                    f"/orders/{order_ids[0]}/reservation",
+                    headers=headers,
+                )
+                assert missing_reservation.status_code == 404
+
                 missing_order = await client.get(f"/orders/{uuid4()}", headers=headers)
                 assert missing_order.status_code == 404
+                missing_order_reservation = await client.get(
+                    f"/orders/{uuid4()}/reservation",
+                    headers=headers,
+                )
+                assert missing_order_reservation.status_code == 404
 
                 invalid_page = await client.get("/orders?page=0", headers=headers)
                 assert invalid_page.status_code == 422
@@ -139,6 +150,19 @@ def test_order_detail_returns_reservation_status_and_allocations() -> None:
                         order_id=order.id,
                         status=reservation_status,
                         failure_code=failure_code,
+                        failure_details=(
+                            [
+                                {
+                                    "product_id": str(product.id),
+                                    "sku": product.sku,
+                                    "name": product.name,
+                                    "requested": 2,
+                                    "available": 1,
+                                }
+                            ]
+                            if reservation_status == "FAILED"
+                            else None
+                        ),
                     )
                     session.add(reservation)
                     await session.flush()
@@ -156,6 +180,11 @@ def test_order_detail_returns_reservation_status_and_allocations() -> None:
 
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://test") as client:
+                unauthenticated_reservation = await client.get(
+                    f"/orders/{order_ids['ACTIVE']}/reservation"
+                )
+                assert unauthenticated_reservation.status_code == 401
+
                 login_response = await client.post(
                     "/auth/login",
                     json={"email": email, "password": password},
@@ -173,6 +202,33 @@ def test_order_detail_returns_reservation_status_and_allocations() -> None:
                     assert response.json()["reservation_status"] == api_status
                     assert response.json()["reservation_error"] == error_code
                     assert response.json()["items"][0]["reserved_quantity"] == quantity
+
+                    reservation_response = await client.get(
+                        f"/orders/{order_ids[stored_status]}/reservation",
+                        headers=headers,
+                    )
+                    assert reservation_response.status_code == 200
+                    reservation = reservation_response.json()
+                    assert reservation["order_id"] == str(order_ids[stored_status])
+                    assert reservation["status"] == stored_status
+                    assert reservation["failure_code"] == error_code
+                    assert "created" not in reservation
+                    if stored_status == "FAILED":
+                        assert reservation["items"] == []
+                        assert reservation["failure_details"] == [
+                            {
+                                "product_id": str(product.id),
+                                "sku": product.sku,
+                                "name": product.name,
+                                "requested": 2,
+                                "available": 1,
+                            }
+                        ]
+                    else:
+                        assert reservation["failure_details"] is None
+                        assert reservation["items"][0]["order_item_id"] == response.json()["items"][0]["id"]
+                        assert reservation["items"][0]["product_id"] == str(product.id)
+                        assert reservation["items"][0]["quantity"] == 2
         finally:
             async with SessionFactory() as session:
                 if order_ids:
