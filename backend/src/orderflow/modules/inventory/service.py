@@ -216,6 +216,54 @@ async def get_order_reservation(
     return _reservation_response(reservation, list(items), created=False)
 
 
+async def release_order_reservation(
+    session: AsyncSession,
+    order_id: UUID,
+) -> ReservationResponse:
+    """Release an order's active stock hold inside the caller's transaction."""
+    return await _close_reservation(session, order_id, consume=False)
+
+
+async def consume_order_reservation(
+    session: AsyncSession,
+    order_id: UUID,
+) -> ReservationResponse:
+    """Consume an order's active stock hold inside the caller's transaction."""
+    return await _close_reservation(session, order_id, consume=True)
+
+
+async def flag_payment_reservation_exception(
+    session: AsyncSession,
+    order_id: UUID,
+    *,
+    failure_code: str,
+    failure_details: list[dict[str, object]],
+) -> ReservationResponse:
+    reservation = await session.scalar(
+        select(Reservation).where(Reservation.order_id == order_id).with_for_update()
+    )
+    created = reservation is None
+    if reservation is None:
+        reservation = Reservation(
+            order_id=order_id,
+            status="FAILED",
+            failure_code=failure_code,
+            failure_details=failure_details,
+        )
+        session.add(reservation)
+        await session.flush()
+    else:
+        reservation.failure_code = failure_code
+        reservation.failure_details = failure_details
+
+    items = await session.scalars(
+        select(ReservationItem)
+        .where(ReservationItem.reservation_id == reservation.id)
+        .order_by(ReservationItem.order_item_id)
+    )
+    return _reservation_response(reservation, list(items), created=created)
+
+
 async def _close_reservation(
     session: AsyncSession,
     order_id: UUID,

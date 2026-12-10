@@ -9,6 +9,7 @@ from orderflow.modules.inventory.models import (
     ReservationItem,
 )
 from orderflow.modules.orders.models import ExternalOrder, Order, OrderItem
+from orderflow.modules.payments.models import Payment
 
 __all__ = [
     "AuditEvent",
@@ -18,6 +19,7 @@ __all__ = [
     "InventoryMovement",
     "Order",
     "OrderItem",
+    "Payment",
     "Product",
     "Reservation",
     "ReservationItem",
