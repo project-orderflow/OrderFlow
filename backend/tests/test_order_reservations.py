@@ -8,6 +8,7 @@ from orderflow.modules.catalog.models import Product
 from orderflow.modules.inventory.models import Inventory, InventoryMovement, Reservation, ReservationItem
 from orderflow.modules.inventory.service import (
     OrderNotFoundError,
+    receive_inventory,
     reserve_order,
 )
 from orderflow.modules.orders.models import Order, OrderItem
@@ -116,6 +117,172 @@ def test_only_one_of_fifty_orders_can_reserve_the_last_unit() -> None:
                 ) == 1
         finally:
             await _cleanup([product], orders)
+
+    asyncio.run(scenario())
+
+
+def test_concurrent_receipt_and_reservation_keep_balances_and_ledger_consistent() -> None:
+    async def scenario() -> None:
+        product = _product()
+        order = _order([(product, 4)])
+        try:
+            await _save_setup([product], [order], {product.id: 0})
+            async with SessionFactory() as session:
+                initial_receipt = await receive_inventory(session, product.id, 10)
+                assert initial_receipt is not None
+
+            async def receive() -> int:
+                async with SessionFactory() as session:
+                    result = await receive_inventory(session, product.id, 5)
+                    assert result is not None
+                    return result.received_quantity
+
+            async def reserve() -> str:
+                async with SessionFactory() as session:
+                    result = await reserve_order(session, order.id)
+                    return result.status
+
+            received_quantity, reservation_status = await asyncio.gather(receive(), reserve())
+            assert received_quantity == 5
+            assert reservation_status == "ACTIVE"
+
+            async with SessionFactory() as session:
+                inventory = await session.get(Inventory, product.id)
+                assert inventory is not None
+                assert inventory.on_hand == 15
+                assert inventory.reserved == 4
+                assert inventory.on_hand - inventory.reserved == 11
+
+                movement_rows = await session.execute(
+                    select(
+                        InventoryMovement.movement_type,
+                        func.sum(InventoryMovement.quantity),
+                    )
+                    .where(InventoryMovement.product_id == product.id)
+                    .group_by(InventoryMovement.movement_type)
+                )
+                movement_totals = dict(movement_rows.all())
+                assert movement_totals == {"RECEIVE": 15, "RESERVE": 4}
+        finally:
+            await _cleanup([product], [order])
+
+    asyncio.run(scenario())
+
+
+def test_varied_orders_reserve_exact_stock_and_ledger_matches_balances() -> None:
+    async def scenario() -> None:
+        product = _product()
+        orders = [_order([(product, quantity)]) for quantity in (10, 20, 30, 40)]
+        shortage_order = _order([(product, 1)])
+        all_orders = [*orders, shortage_order]
+        try:
+            await _save_setup([product], orders, {product.id: 0})
+            await _save_setup([], [shortage_order], {})
+            async with SessionFactory() as session:
+                initial_receipt = await receive_inventory(session, product.id, 100)
+                assert initial_receipt is not None
+
+            async def reserve(order_id: UUID) -> str:
+                async with SessionFactory() as session:
+                    result = await reserve_order(session, order_id)
+                    return result.status
+
+            statuses = await asyncio.gather(*(reserve(order.id) for order in orders))
+            assert statuses == ["ACTIVE"] * 4
+
+            async with SessionFactory() as session:
+                inventory = await session.get(Inventory, product.id)
+                assert inventory is not None
+                assert inventory.on_hand == 100
+                assert inventory.reserved == 100
+                assert inventory.on_hand - inventory.reserved == 0
+
+                movement_rows = await session.execute(
+                    select(
+                        InventoryMovement.movement_type,
+                        func.sum(InventoryMovement.quantity),
+                    )
+                    .where(InventoryMovement.product_id == product.id)
+                    .group_by(InventoryMovement.movement_type)
+                )
+                movement_totals = dict(movement_rows.all())
+                assert movement_totals == {"RECEIVE": 100, "RESERVE": 100}
+
+            async with SessionFactory() as session:
+                shortage = await reserve_order(session, shortage_order.id)
+                assert shortage.status == "FAILED"
+                assert shortage.failure_code == "OUT_OF_STOCK"
+
+            async with SessionFactory() as session:
+                assert await session.scalar(
+                    select(func.count(InventoryMovement.id)).where(
+                        InventoryMovement.order_id == shortage_order.id
+                    )
+                ) == 0
+                inventory = await session.get(Inventory, product.id)
+                assert inventory is not None
+                assert (inventory.on_hand, inventory.reserved) == (100, 100)
+        finally:
+            await _cleanup([product], all_orders)
+
+    asyncio.run(scenario())
+
+
+def test_failure_after_stock_changes_rolls_back_reservation_and_ledger() -> None:
+    async def scenario() -> None:
+        product = _product()
+        order = _order([(product, 2)])
+        try:
+            await _save_setup([product], [order], {product.id: 0})
+            async with SessionFactory() as session:
+                initial_receipt = await receive_inventory(session, product.id, 5)
+                assert initial_receipt is not None
+
+            async with SessionFactory() as session:
+                original_flush = session.flush
+
+                async def fail_after_reservation_changes(*args, **kwargs):
+                    has_reservation_items = any(
+                        isinstance(record, ReservationItem) for record in session.new
+                    )
+                    has_movements = any(
+                        isinstance(record, InventoryMovement) for record in session.new
+                    )
+                    has_inventory_changes = any(
+                        isinstance(record, Inventory) for record in session.dirty
+                    )
+                    if has_reservation_items and has_movements and has_inventory_changes:
+                        raise RuntimeError("simulated failure before transaction commit")
+                    await original_flush(*args, **kwargs)
+
+                session.flush = fail_after_reservation_changes
+                try:
+                    await reserve_order(session, order.id)
+                except RuntimeError as error:
+                    assert str(error) == "simulated failure before transaction commit"
+                else:
+                    raise AssertionError("Expected the reservation transaction to fail")
+
+            async with SessionFactory() as session:
+                inventory = await session.get(Inventory, product.id)
+                assert inventory is not None
+                assert (inventory.on_hand, inventory.reserved) == (5, 0)
+                assert await session.scalar(
+                    select(func.count(Reservation.id)).where(Reservation.order_id == order.id)
+                ) == 0
+                movement_rows = list(
+                    await session.scalars(
+                        select(InventoryMovement).where(
+                            InventoryMovement.product_id == product.id
+                        )
+                    )
+                )
+                assert [
+                    (movement.movement_type, movement.quantity)
+                    for movement in movement_rows
+                ] == [("RECEIVE", 5)]
+        finally:
+            await _cleanup([product], [order])
 
     asyncio.run(scenario())
 

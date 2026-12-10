@@ -4,6 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from orderflow.modules.identity.dependencies import require_roles
+from orderflow.modules.inventory.schemas import ReservationDetailsResponse
+from orderflow.modules.inventory.service import get_order_reservation
 from orderflow.modules.orders.schemas import OrderDetailResponse, OrderListItemResponse
 from orderflow.modules.orders.service import get_order, list_orders
 from orderflow.shared.db.session import get_db_session
@@ -51,3 +53,15 @@ async def get_order_by_id(
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")
     return OrderDetailResponse.model_validate(order)
+
+
+@router.get("/{order_id}/reservation", response_model=ReservationDetailsResponse)
+async def get_order_reservation_by_id(
+    order_id: UUID,
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(read_order_access),
+) -> ReservationDetailsResponse:
+    reservation = await get_order_reservation(session, order_id)
+    if reservation is None:
+        raise HTTPException(status_code=404, detail="Order reservation not found")
+    return reservation

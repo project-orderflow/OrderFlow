@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -36,17 +36,34 @@ class InventoryReceiveResponse(InventoryItemResponse):
     movement_id: int
 
 
+class InventoryMovementResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    product_id: UUID
+    movement_type: Literal[
+        "RECEIVE", "RESERVE", "RELEASE", "PICK", "RETURN", "RESTOCK", "WRITE_OFF"
+    ]
+    quantity: int
+    order_id: UUID | None
+    reservation_id: UUID | None
+    created_at: datetime
+
+
 class ReservationItemResponse(BaseModel):
     order_item_id: int
     product_id: UUID
     quantity: int
 
 
-class ReservationResponse(BaseModel):
+class ReservationDetailsResponse(BaseModel):
     id: UUID
     order_id: UUID
     status: str
     items: list[ReservationItemResponse]
-    created: bool
     failure_code: str | None = None
     failure_details: list[dict[str, object]] | None = None
+
+
+class ReservationResponse(ReservationDetailsResponse):
+    created: bool

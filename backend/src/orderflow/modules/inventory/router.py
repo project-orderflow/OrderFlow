@@ -1,17 +1,19 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from orderflow.modules.identity.dependencies import require_roles
 from orderflow.modules.inventory.schemas import (
     InventoryItemResponse,
+    InventoryMovementResponse,
     InventoryReceiptRequest,
     InventoryReceiveRequest,
     InventoryReceiveResponse,
 )
 from orderflow.modules.inventory.service import (
     list_inventory,
+    list_inventory_movements,
     receive_inventory,
     receive_inventory_by_sku,
 )
@@ -29,6 +31,31 @@ async def get_inventory(
     _: object = Depends(read_inventory_access),
 ) -> list[InventoryItemResponse]:
     return await list_inventory(session)
+
+
+@router.get("/{product_id}/movements", response_model=list[InventoryMovementResponse])
+async def get_inventory_movements(
+    product_id: UUID,
+    response: Response,
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=100),
+    session: AsyncSession = Depends(get_db_session),
+    _: object = Depends(read_inventory_access),
+) -> list[InventoryMovementResponse]:
+    result = await list_inventory_movements(
+        session,
+        product_id,
+        page=page,
+        page_size=page_size,
+    )
+    if result is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    movements, total_count = result
+    response.headers["X-Total-Count"] = str(total_count)
+    response.headers["X-Page"] = str(page)
+    response.headers["X-Page-Size"] = str(page_size)
+    return [InventoryMovementResponse.model_validate(movement) for movement in movements]
 
 
 @router.post(

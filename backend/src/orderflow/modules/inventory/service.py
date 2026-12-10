@@ -50,6 +50,34 @@ async def list_inventory(session: AsyncSession) -> list[InventoryItemResponse]:
     return result
 
 
+async def list_inventory_movements(
+    session: AsyncSession,
+    product_id: UUID,
+    *,
+    page: int,
+    page_size: int,
+) -> tuple[list[InventoryMovement], int] | None:
+    product_exists = await session.scalar(
+        select(Product.id).where(Product.id == product_id)
+    )
+    if product_exists is None:
+        return None
+
+    total_count = await session.scalar(
+        select(func.count(InventoryMovement.id)).where(
+            InventoryMovement.product_id == product_id
+        )
+    ) or 0
+    movements = await session.scalars(
+        select(InventoryMovement)
+        .where(InventoryMovement.product_id == product_id)
+        .order_by(InventoryMovement.created_at.desc(), InventoryMovement.id.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    return list(movements), total_count
+
+
 async def receive_inventory(
     session: AsyncSession,
     product_id: UUID,
