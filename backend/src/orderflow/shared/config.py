@@ -19,6 +19,10 @@ class Settings(BaseSettings):
   woocommerce_consumer_secret: SecretStr | None = None
   woocommerce_webhook_secret: SecretStr | None = None
 
+  yookassa_shop_id: str | None = None
+  yookassa_secret_key: SecretStr | None = None
+  yookassa_return_url: str = "http://localhost/"
+
   model_config = SettingsConfigDict(
     env_file="../.env",
     env_file_encoding="utf-8",
