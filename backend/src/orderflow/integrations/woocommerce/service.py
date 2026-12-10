@@ -15,11 +15,14 @@ from orderflow.modules.catalog.models import ExternalProduct, Product
 from orderflow.modules.inventory.schemas import ReservationResponse
 from orderflow.modules.inventory.service import (
     RELEASING_ORDER_STATUSES,
+    RESERVABLE_ORDER_STATUSES,
     OrderNotFoundError,
     apply_order_reservation,
     get_order_reservation,
 )
 from orderflow.modules.orders.models import ExternalOrder, Order, OrderItem
+from orderflow.modules.payments.models import Payment
+from orderflow.modules.payments.service import reconcile_succeeded_payment
 
 
 CENT = Decimal("0.01")
@@ -314,11 +317,13 @@ async def process_order_event(
     *,
     is_update: bool,
 ) -> WooOrderEventResult:
+    event_metadata = {**event_metadata, "upstream_status": payload.status[:30]}
     order_id, created = await receive_order(session, source, payload, event_metadata)
     # Import is idempotent; a duplicate lookup may have left a read transaction open.
     if session.in_transaction():
         await session.rollback()
 
+    allow_paid_exception_resolution = False
     async with session.begin():
         order = await session.scalar(
             select(Order)
@@ -336,13 +341,24 @@ async def process_order_event(
             if modified_at is None:
                 raise ValueError("Order updates require date_modified_gmt")
             previous_version = external_order.external_modified_at
+            allow_paid_exception_resolution = (
+                payload.status in RESERVABLE_ORDER_STATUSES
+                and (previous_version is None or modified_at > previous_version)
+            )
             if previous_version is not None:
                 if modified_at < previous_version:
                     return WooOrderEventResult(
                         order_id, False, await get_order_reservation(session, order_id),
                         ignored=True,
                     )
-                if modified_at == previous_version and payload.status != order.status:
+                previous_upstream_status = external_order.raw_event_metadata.get(
+                    "upstream_status"
+                )
+                if (
+                    modified_at == previous_version
+                    and payload.status != order.status
+                    and payload.status != previous_upstream_status
+                ):
                     # GMT timestamps have second precision. Do not guess event order
                     # when two conflicting statuses have exactly the same version.
                     raise WooCommerceOrderConflictError(
@@ -374,7 +390,26 @@ async def process_order_event(
 
         # Duplicate order.created deliveries use the stored current status; an old
         # creation event must never reactivate a cancelled/completed reservation.
-        reservation = await apply_order_reservation(session, order)
+        latest_payment_status = await session.scalar(
+            select(Payment.status)
+            .where(
+                Payment.order_id == order.id,
+                Payment.provider == "yookassa",
+            )
+            .order_by(Payment.created_at.desc(), Payment.id.desc())
+            .limit(1)
+        )
+        if latest_payment_status == "succeeded":
+            reservation = await reconcile_succeeded_payment(
+                session,
+                order,
+                allow_exception_resolution=allow_paid_exception_resolution,
+            )
+        elif latest_payment_status == "canceled" and not is_update:
+            # A duplicate order.created must not reopen a hold released by payment cancel.
+            reservation = await get_order_reservation(session, order.id)
+        else:
+            reservation = await apply_order_reservation(session, order)
         return WooOrderEventResult(order_id, created, reservation)
 
 

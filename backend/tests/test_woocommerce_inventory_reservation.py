@@ -19,6 +19,8 @@ from orderflow.main import app
 from orderflow.modules.catalog.models import Product
 from orderflow.modules.inventory.models import Inventory, InventoryMovement, Reservation, ReservationItem
 from orderflow.modules.orders.models import ExternalOrder, Order, OrderItem
+from orderflow.modules.payments.models import Payment
+from orderflow.modules.inventory.service import release_order_reservation
 from orderflow.shared.db.session import SessionFactory, engine
 
 
@@ -219,6 +221,101 @@ def test_processing_and_on_hold_keep_stock_reserved(monkeypatch) -> None:
             order_id = UUID(first.json()["order_id"])
             assert await _movement_count(session, order_id, "RESERVE") == 1
             assert await _movement_count(session, order_id, "PICK") == 0
+
+    asyncio.run(_run_lifecycle_case(monkeypatch, scenario))
+
+
+def test_woocommerce_cancellation_does_not_release_a_paid_order(monkeypatch) -> None:
+    async def scenario(client, products) -> None:
+        payload = _payload(_external_id(), products[0], 2)
+        first = await _send_webhook(client, payload)
+        assert first.status_code == 201
+        order_id = UUID(first.json()["order_id"])
+        async with SessionFactory() as session:
+            session.add(
+                Payment(
+                    order_id=order_id,
+                    provider="yookassa",
+                    external_payment_id=f"paid-{uuid4().hex}",
+                    status="succeeded",
+                    amount=Decimal("20.00"),
+                    currency="USD",
+                    idempotency_key=f"paid-order-{uuid4().hex}",
+                    return_url="http://localhost/",
+                    confirmation_url="https://yoomoney.example/confirm",
+                    is_test=True,
+                )
+            )
+            await session.commit()
+
+        cancellation = _updated(payload, "cancelled", 10)
+        first_update = await _send_webhook(client, cancellation, "updated")
+        replay = await _send_webhook(client, cancellation, "updated")
+        created_replay = await _send_webhook(client, payload)
+        assert first_update.status_code == 200
+        assert replay.status_code == 200
+        assert created_replay.status_code == 200
+        assert first_update.json()["reservation"]["failure_code"] == (
+            "PAYMENT_SUCCEEDED_FOR_CLOSED_ORDER"
+        )
+        assert created_replay.json()["reservation"]["failure_code"] == (
+            "PAYMENT_SUCCEEDED_FOR_CLOSED_ORDER"
+        )
+        async with SessionFactory() as session:
+            order = await session.get(Order, order_id)
+            reservation = await session.scalar(
+                select(Reservation).where(Reservation.order_id == order_id)
+            )
+            inventory = await session.get(Inventory, products[0].id)
+            assert order is not None and order.status == "on-hold"
+            assert reservation is not None and reservation.status == "ACTIVE"
+            assert reservation.failure_code == "PAYMENT_SUCCEEDED_FOR_CLOSED_ORDER"
+            assert inventory is not None and (inventory.on_hand, inventory.reserved) == (5, 2)
+            assert await _movement_count(session, order_id, "RESERVE") == 1
+            assert await _movement_count(session, order_id, "RELEASE") == 0
+
+    asyncio.run(_run_lifecycle_case(monkeypatch, scenario))
+
+
+def test_duplicate_created_event_does_not_reopen_canceled_payment_reservation(monkeypatch) -> None:
+    async def scenario(client, products) -> None:
+        payload = _payload(_external_id(), products[0], 2)
+        first = await _send_webhook(client, payload)
+        assert first.status_code == 201
+        order_id = UUID(first.json()["order_id"])
+        async with SessionFactory() as session:
+            async with session.begin():
+                order = await session.scalar(
+                    select(Order).where(Order.id == order_id).with_for_update()
+                )
+                assert order is not None
+                order.status = "pending"
+                session.add(
+                    Payment(
+                        order_id=order_id,
+                        provider="yookassa",
+                        external_payment_id=f"canceled-{uuid4().hex}",
+                        status="canceled",
+                        amount=Decimal("20.00"),
+                        currency="USD",
+                        idempotency_key=f"canceled-order-{uuid4().hex}",
+                        return_url="http://localhost/",
+                        confirmation_url="https://yoomoney.example/confirm",
+                        is_test=True,
+                    )
+                )
+                await release_order_reservation(session, order_id)
+
+        replay = await _send_webhook(client, payload)
+        assert replay.status_code == 200
+        assert replay.json()["reservation"]["status"] == "RELEASED"
+        async with SessionFactory() as session:
+            order = await session.get(Order, order_id)
+            inventory = await session.get(Inventory, products[0].id)
+            assert order is not None and order.status == "pending"
+            assert inventory is not None and (inventory.on_hand, inventory.reserved) == (5, 0)
+            assert await _movement_count(session, order_id, "RESERVE") == 1
+            assert await _movement_count(session, order_id, "RELEASE") == 1
 
     asyncio.run(_run_lifecycle_case(monkeypatch, scenario))
 
@@ -493,6 +590,7 @@ async def _run_lifecycle_case(
                 order_ids = list(await session.scalars(
                     select(ExternalOrder.order_id).where(ExternalOrder.external_system == source)
                 ))
+                await session.execute(delete(Payment).where(Payment.order_id.in_(order_ids)))
                 await session.execute(delete(InventoryMovement).where(InventoryMovement.order_id.in_(order_ids)))
                 await session.execute(delete(ReservationItem).where(ReservationItem.reservation_id.in_(
                     select(Reservation.id).where(Reservation.order_id.in_(order_ids))
