@@ -147,7 +147,7 @@ try {
         }
 
         if ($localIntegration) {
-            Write-Host "Настраиваю активный webhook WooCommerce для новых заказов..." -ForegroundColor Cyan
+            Write-Host "Настраиваю webhook WooCommerce для создания и обновления заказов..." -ForegroundColor Cyan
             & docker @shopCompose exec -T --user www-data wordpress env HOME=/tmp sh /opt/orderflow/bootstrap.sh webhook
             if ($LASTEXITCODE -ne 0) {
                 throw "Не удалось настроить webhook. Проверьте WOOCOMMERCE_WEBHOOK_SECRET и логи WooCommerce."

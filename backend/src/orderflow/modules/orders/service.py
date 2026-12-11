@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from orderflow.modules.inventory.models import Reservation
 from orderflow.modules.orders.models import ExternalOrder, Order
 
 
@@ -44,9 +45,32 @@ async def get_order(session: AsyncSession, order_id: UUID) -> dict[str, object] 
         return None
 
     external_order = order.external_order
+    reservation = await session.scalar(
+        select(Reservation)
+        .options(selectinload(Reservation.items))
+        .where(Reservation.order_id == order.id)
+    )
+    reserved_quantities = (
+        {item.order_item_id: item.quantity for item in reservation.items}
+        if reservation is not None
+        else {}
+    )
+    reservation_status = (
+        {
+            "ACTIVE": "reserved",
+            "FAILED": "failed",
+            "RELEASED": "released",
+            "CONSUMED": "consumed",
+        }.get(reservation.status, "not_reserved")
+        if reservation is not None
+        else "not_reserved"
+    )
+
     return {
         **_to_list_item(order),
         "external_id": external_order.external_order_id if external_order else None,
+        "reservation_status": reservation_status,
+        "reservation_error": reservation.failure_code if reservation is not None else None,
         "customer": {
             "name": order.customer_name or order.customer_email or "Покупатель не указан",
             "email": order.customer_email,
@@ -58,7 +82,7 @@ async def get_order(session: AsyncSession, order_id: UUID) -> dict[str, object] 
                 "name": item.name,
                 "sku": item.external_sku,
                 "quantity": item.quantity,
-                "reserved_quantity": None,
+                "reserved_quantity": reserved_quantities.get(item.id, 0),
                 "unit_price": float(item.unit_price),
                 "total": float(item.line_total),
             }

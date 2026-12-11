@@ -8,7 +8,10 @@ $matches_orderflow_webhook = static function ($host, $url) {
         && ($parts['scheme'] ?? '') === 'http'
         && ($parts['host'] ?? '') === 'backend'
         && (int) ($parts['port'] ?? 0) === 8000
-        && ($parts['path'] ?? '') === '/webhooks/woocommerce/order-created';
+        && in_array($parts['path'] ?? '', [
+            '/webhooks/woocommerce/order-created',
+            '/webhooks/woocommerce/order-updated',
+        ], true);
 };
 
 add_filter(

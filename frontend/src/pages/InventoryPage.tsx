@@ -130,7 +130,7 @@ export function InventoryPage() {
   if (status === 403) return <UnauthorizedPage />;
 
   const missingInventoryApi = status === 404;
-  const canReceive = !missingInventoryApi && Boolean(query.data) &&
+  const canReceive = !missingInventoryApi && query.data !== undefined &&
     (user?.role === 'ADMIN' || user?.role === 'WAREHOUSE');
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>

@@ -1,4 +1,6 @@
 import hashlib
+from collections import Counter
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from uuid import UUID, uuid4
 
@@ -10,7 +12,17 @@ from sqlalchemy.orm import selectinload
 
 from orderflow.integrations.woocommerce.schemas import WooOrder, WooProduct
 from orderflow.modules.catalog.models import ExternalProduct, Product
+from orderflow.modules.inventory.schemas import ReservationResponse
+from orderflow.modules.inventory.service import (
+    RELEASING_ORDER_STATUSES,
+    RESERVABLE_ORDER_STATUSES,
+    OrderNotFoundError,
+    apply_order_reservation,
+    get_order_reservation,
+)
 from orderflow.modules.orders.models import ExternalOrder, Order, OrderItem
+from orderflow.modules.payments.models import Payment
+from orderflow.modules.payments.service import reconcile_succeeded_payment
 
 
 CENT = Decimal("0.01")
@@ -19,6 +31,18 @@ MAX_PRICE = Decimal("9999999999.99")
 
 class WooCommerceSyncConflictError(Exception):
     pass
+
+
+class WooCommerceOrderConflictError(Exception):
+    pass
+
+
+@dataclass
+class WooOrderEventResult:
+    order_id: UUID
+    created: bool
+    reservation: ReservationResponse | None
+    ignored: bool = False
 
 
 def _money(value: Decimal) -> Decimal:
@@ -267,6 +291,7 @@ async def receive_order(
                 external_system=source,
                 external_order_id=external_id,
                 raw_event_metadata=event_metadata,
+                external_modified_at=payload.date_modified_gmt,
             )
         )
         await session.commit()
@@ -282,6 +307,110 @@ async def receive_order(
         if duplicate_id is not None:
             return duplicate_id, False
         raise
+
+
+async def process_order_event(
+    session: AsyncSession,
+    source: str,
+    payload: WooOrder,
+    event_metadata: dict[str, str],
+    *,
+    is_update: bool,
+) -> WooOrderEventResult:
+    event_metadata = {**event_metadata, "upstream_status": payload.status[:30]}
+    order_id, created = await receive_order(session, source, payload, event_metadata)
+    # Import is idempotent; a duplicate lookup may have left a read transaction open.
+    if session.in_transaction():
+        await session.rollback()
+
+    allow_paid_exception_resolution = False
+    async with session.begin():
+        order = await session.scalar(
+            select(Order)
+            .options(selectinload(Order.items), selectinload(Order.external_order))
+            .where(Order.id == order_id)
+            .with_for_update()
+        )
+        if order is None:
+            raise OrderNotFoundError
+        external_order = order.external_order
+        assert external_order is not None
+
+        if is_update and not created:
+            modified_at = payload.date_modified_gmt
+            if modified_at is None:
+                raise ValueError("Order updates require date_modified_gmt")
+            previous_version = external_order.external_modified_at
+            allow_paid_exception_resolution = (
+                payload.status in RESERVABLE_ORDER_STATUSES
+                and (previous_version is None or modified_at > previous_version)
+            )
+            if previous_version is not None:
+                if modified_at < previous_version:
+                    return WooOrderEventResult(
+                        order_id, False, await get_order_reservation(session, order_id),
+                        ignored=True,
+                    )
+                previous_upstream_status = external_order.raw_event_metadata.get(
+                    "upstream_status"
+                )
+                if (
+                    modified_at == previous_version
+                    and payload.status != order.status
+                    and payload.status != previous_upstream_status
+                ):
+                    # GMT timestamps have second precision. Do not guess event order
+                    # when two conflicting statuses have exactly the same version.
+                    raise WooCommerceOrderConflictError(
+                        "Conflicting order statuses have the same date_modified_gmt"
+                    )
+
+            if payload.status not in RELEASING_ORDER_STATUSES:
+                stored_items = Counter(
+                    (item.external_product_id, item.external_sku, item.quantity)
+                    for item in order.items
+                )
+                incoming_items = Counter(
+                    (
+                        str(item.product_id or item.variation_id)
+                        if item.product_id or item.variation_id else None,
+                        _normalized_sku(item.sku),
+                        item.quantity,
+                    )
+                    for item in payload.line_items
+                )
+                if stored_items != incoming_items:
+                    raise WooCommerceOrderConflictError(
+                        "Changing imported order items is not supported; cancel and create a new order"
+                    )
+
+            order.status = payload.status[:30]
+            external_order.external_modified_at = modified_at
+            external_order.raw_event_metadata = event_metadata
+
+        # Duplicate order.created deliveries use the stored current status; an old
+        # creation event must never reactivate a cancelled/completed reservation.
+        latest_payment_status = await session.scalar(
+            select(Payment.status)
+            .where(
+                Payment.order_id == order.id,
+                Payment.provider == "yookassa",
+            )
+            .order_by(Payment.created_at.desc(), Payment.id.desc())
+            .limit(1)
+        )
+        if latest_payment_status == "succeeded":
+            reservation = await reconcile_succeeded_payment(
+                session,
+                order,
+                allow_exception_resolution=allow_paid_exception_resolution,
+            )
+        elif latest_payment_status == "canceled" and not is_update:
+            # A duplicate order.created must not reopen a hold released by payment cancel.
+            reservation = await get_order_reservation(session, order.id)
+        else:
+            reservation = await apply_order_reservation(session, order)
+        return WooOrderEventResult(order_id, created, reservation)
 
 
 async def _find_local_product(

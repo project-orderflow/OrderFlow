@@ -1,5 +1,6 @@
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -27,13 +28,17 @@ class OrderItemResponse(BaseModel):
     name: str
     sku: str | None
     quantity: int
-    reserved_quantity: int | None = None
+    reserved_quantity: int
     unit_price: float
     total: float
 
 
 class OrderDetailResponse(OrderListItemResponse):
     external_id: str | None = None
+    reservation_status: Literal[
+        "reserved", "failed", "released", "consumed", "not_reserved"
+    ]
+    reservation_error: str | None = None
     customer: OrderCustomerResponse
     items: list[OrderItemResponse]
     subtotal: Decimal | None = None
