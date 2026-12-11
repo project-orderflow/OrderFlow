@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { Alert, Button, Card, Empty, Form, Input, InputNumber, Select, Space, Table, Tag, Typography } from 'antd';
+import { Alert, Button, Card, Empty, Form, Input, InputNumber, Modal, Select, Space, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { fetchInventory, receiveStock } from '../entities/inventory/api';
-import type { InventoryItem, StockReceipt } from '../entities/inventory/api';
+import type { InventoryItem, ServerInventoryItem, StockReceipt } from '../entities/inventory/api';
 import { getStockErrorMessage } from '../entities/inventory/stockErrors';
 import { useLocalInventory } from '../entities/inventory/useLocalInventory';
 import { demoInventoryPath, demoOrdersPath, showLocalOrdersInDev } from '../entities/order/localMode';
@@ -12,13 +12,14 @@ import { useDemoCatalog, useProducts } from '../entities/product/useProducts';
 import { ApiError } from '../shared/api/client';
 import { useSession } from '../shared/auth/session';
 import { DemoCatalogStatus } from './DemoCatalogStatus';
+import { InventoryMovements } from './InventoryMovements';
 import { LocalStockReceiptForm } from './LocalStockReceiptForm';
 import { UnauthorizedPage } from './UnauthorizedPage';
 
 const LOW_STOCK_THRESHOLD = 5;
 const PAGE_SIZE = 10;
 
-const columns: TableColumnsType<InventoryItem> = [
+const inventoryColumns = <T extends InventoryItem,>(): TableColumnsType<T> => [
   { title: 'SKU', dataIndex: 'sku' },
   { title: 'Название', dataIndex: 'name' },
   { title: 'Фактический остаток', dataIndex: 'on_hand', align: 'right' },
@@ -37,6 +38,8 @@ const columns: TableColumnsType<InventoryItem> = [
 
 function ReceiptForm({ inventoryKey }: { inventoryKey: readonly ['inventory', string | null] }) {
   const [form] = Form.useForm<StockReceipt>();
+  const [draftReceipt, setDraftReceipt] = useState<StockReceipt>();
+  const submitting = useRef(false);
   const client = useQueryClient();
   const catalog = useProducts(inventoryKey[1]);
   const products = catalog.isError ? [] : catalog.data ?? [];
@@ -45,29 +48,36 @@ function ReceiptForm({ inventoryKey }: { inventoryKey: readonly ['inventory', st
     retry: false,
     onSuccess: async () => {
       form.resetFields();
-      await client.invalidateQueries({ queryKey: inventoryKey });
+      await Promise.all([
+        client.invalidateQueries({ queryKey: inventoryKey, exact: true }),
+        client.invalidateQueries({ queryKey: ['inventory-movements', inventoryKey[1]] }),
+      ]);
     },
   });
-  const error = receipt.error instanceof ApiError ? receipt.error : undefined;
-  const errorMessage = error?.status === 403
-    ? 'У вас нет прав на приёмку товара.'
-    : error?.status === 404
-      ? 'Товар с таким SKU не найден.'
-      : getStockErrorMessage(error?.code) ?? 'Не удалось подтвердить приёмку. Проверьте остаток перед повторной отправкой.';
+  function submit({ sku, quantity }: StockReceipt) {
+    if (submitting.current) return;
+    setDraftReceipt(undefined);
+    if (!products.some(product => product.sku === sku)) {
+      form.setFields([{ name: 'sku', errors: ['Выберите товар из актуального каталога'] }]);
+      return;
+    }
+    submitting.current = true;
+    void receipt.mutateAsync({ sku, quantity })
+      .catch(() => undefined)
+      .finally(() => { submitting.current = false; });
+  }
 
   return (
     <Card title="Ручная приёмка">
       {catalog.isError && <Alert showIcon type="error" title="Не удалось загрузить каталог товаров"
         action={<Button loading={catalog.isFetching} onClick={() => void catalog.refetch()}>Повторить</Button>} />}
-      {receipt.isSuccess && <Alert type="success" showIcon title="Товар принят на склад" />}
-      {receipt.isError && <Alert type="error" showIcon title={errorMessage} />}
+      {receipt.isSuccess && <Alert type="success" showIcon title={`Товар принят на склад. Принято: ${receipt.data.received_quantity} шт.`} />}
+      {receipt.isError && <Alert type="error" showIcon title={getReceiptErrorMessage(receipt.error)} />}
       <Form<StockReceipt>
         form={form}
         layout="vertical"
         disabled={receipt.isPending}
-        onFinish={({ sku, quantity }) => {
-          if (!receipt.isPending && products.some(product => product.sku === sku)) receipt.mutate({ sku, quantity });
-        }}
+        onFinish={setDraftReceipt}
         style={{ maxWidth: 400 }}
       >
         <Form.Item name="sku" label="Товар из каталога" rules={[{ required: true, message: 'Выберите товар из каталога' }]}>
@@ -82,12 +92,31 @@ function ReceiptForm({ inventoryKey }: { inventoryKey: readonly ['inventory', st
         </Form.Item>
         <Button type="primary" htmlType="submit" loading={receipt.isPending} disabled={!products.length}>Принять товар</Button>
       </Form>
+      <Modal title="Подтвердить приёмку" open={Boolean(draftReceipt)} okText="Принять" cancelText="Отмена"
+        onCancel={() => setDraftReceipt(undefined)} onOk={() => { if (draftReceipt) submit(draftReceipt); }}>
+        {draftReceipt && <Typography.Text>{draftReceipt.sku} · {draftReceipt.quantity} шт.</Typography.Text>}
+      </Modal>
     </Card>
   );
 }
 
+function getReceiptErrorMessage(error: unknown) {
+  if (error instanceof ApiError) {
+    switch (error.status) {
+      case 401: return 'Сессия истекла. Войдите снова, чтобы принять товар.';
+      case 403: return 'У вас нет прав на приёмку товара.';
+      case 404: return 'Товар с таким SKU не найден.';
+      case 422: return 'Проверьте SKU и укажите положительное целое количество.';
+    }
+    const stockError = getStockErrorMessage(error.code);
+    if (stockError) return stockError;
+  }
+  return 'Не удалось подтвердить приёмку. Проверьте остаток перед повторной отправкой.';
+}
+
 export function InventoryPage() {
   const { data: user, sessionKey } = useSession();
+  const [movementItem, setMovementItem] = useState<ServerInventoryItem>();
   const inventoryKey = ['inventory', sessionKey] as const;
   const query = useQuery({
     queryKey: inventoryKey,
@@ -97,19 +126,20 @@ export function InventoryPage() {
 
   if (query.error instanceof ApiError && query.error.status === 403) return <UnauthorizedPage />;
 
-  const canReceive = user?.permissions
-    ? user.permissions.includes('inventory:receive')
-    : (user?.roles ?? [user?.role]).some(role => role === 'admin' || role === 'manager' || role === 'operator');
+  const canReceive = user?.role === 'ADMIN' || user?.role === 'WAREHOUSE';
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <Space wrap>
         <Typography.Title level={2} style={{ margin: 0 }}>Склад</Typography.Title>
+        <Button loading={query.isFetching} onClick={() => void query.refetch()}>Обновить</Button>
         {showLocalOrdersInDev && <Link to={demoInventoryPath}>К тестовому складу</Link>}
       </Space>
-      {query.isError ? (
-        <Alert type="error" showIcon title="Не удалось загрузить остатки"
-          action={<Button loading={query.isFetching} onClick={() => void query.refetch()}>Повторить</Button>} />
-      ) : <InventoryTable items={query.data ?? []} loading={query.isPending} />}
+      {query.isError && <Alert type={query.data ? 'warning' : 'error'} showIcon
+        title={query.data ? 'Не удалось обновить остатки. Показаны последние загруженные данные.' : 'Не удалось загрузить остатки'} />}
+      {(query.data || query.isPending) && <InventoryTable items={query.data ?? []} loading={query.isPending}
+        onHistory={setMovementItem} />}
+      {movementItem && <InventoryMovements key={movementItem.product_id} item={movementItem} sessionKey={sessionKey}
+        onClose={() => setMovementItem(undefined)} />}
       {canReceive && <ReceiptForm inventoryKey={inventoryKey} />}
     </Space>
   );
@@ -135,7 +165,9 @@ export function DemoInventoryPage() {
   );
 }
 
-function InventoryTable({ items, loading = false }: { items: InventoryItem[]; loading?: boolean }) {
+function InventoryTable<T extends InventoryItem>({ items, loading = false, onHistory }: {
+  items: T[]; loading?: boolean; onHistory?: (item: T) => void;
+}) {
   const [search, setSearch] = useState('');
   const [availability, setAvailability] = useState<'available' | 'unavailable'>();
   const [page, setPage] = useState(1);
@@ -145,6 +177,7 @@ function InventoryTable({ items, loading = false }: { items: InventoryItem[]; lo
     (!availability || (item.available > 0) === (availability === 'available')),
   );
   const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)));
+  const columns = inventoryColumns<T>();
 
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
@@ -157,10 +190,15 @@ function InventoryTable({ items, loading = false }: { items: InventoryItem[]; lo
             { value: 'available', label: 'В наличии' },
             { value: 'unavailable', label: 'Нет в наличии' },
           ]} />
+        {(search || availability) && <Button onClick={() => { setSearch(''); setAvailability(undefined); setPage(1); }}>
+          Сбросить фильтры
+        </Button>}
       </Space>
-      <Table<InventoryItem>
+      <Table<T>
         rowKey="sku"
-        columns={columns}
+        columns={onHistory ? [...columns, {
+          title: 'Действия', key: 'history', render: (_, item) => <Button onClick={() => onHistory(item)}>История движений</Button>,
+        }] : columns}
         dataSource={filtered}
         loading={loading}
         scroll={{ x: 700 }}

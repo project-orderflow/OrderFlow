@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { fetchApi, fetchApiResponse } from '../../shared/api/client.ts';
-import { paymentSchema } from './payment.ts';
 
 const API_PAGE_SIZE = 100;
 const amountSchema = z.union([
@@ -34,11 +33,9 @@ export type OrderEvent = z.infer<typeof orderEventSchema>;
 
 const orderDetailSchema = orderSchema.extend({
   events: z.array(orderEventSchema).nullish(),
-  payment: paymentSchema.nullish(),
-  can_create_test_payment: z.boolean().optional(),
   external_id: z.union([z.string().min(1), z.number()]).nullish(),
-  reservation_status: z.string().min(1).nullish(),
-  reservation_error: z.string().nullish(),
+  reservation_status: z.enum(['reserved', 'failed', 'released', 'consumed', 'not_reserved']),
+  reservation_error: z.string().nullable(),
   customer: z.object({
     name: z.string().min(1),
     email: z.string().nullish(),
@@ -48,8 +45,8 @@ const orderDetailSchema = orderSchema.extend({
     id: orderSchema.shape.id,
     name: z.string().min(1),
     sku: z.string().nullish(),
-    quantity: z.number().int().positive(),
-    reserved_quantity: z.number().int().nonnegative().nullish(),
+    quantity: z.number().int(),
+    reserved_quantity: z.number().int().nonnegative(),
     unit_price: z.number(),
     total: z.number(),
   })),
@@ -60,6 +57,23 @@ const orderDetailSchema = orderSchema.extend({
 });
 
 export type OrderDetail = z.infer<typeof orderDetailSchema>;
+
+const reservationDetailsSchema = z.object({
+  failure_code: z.string().nullish(),
+  failure_details: z.array(z.object({
+    order_item_id: z.number().int().optional(),
+    sku: z.string().nullish(),
+    name: z.string().nullish(),
+    requested: z.number().int().optional(),
+    available: z.number().int().optional(),
+    quantity: z.number().int().optional(),
+  })).nullish(),
+});
+
+export async function fetchOrderReservation(id: string, signal?: AbortSignal) {
+  const response = await fetchApi<unknown>(`/orders/${encodeURIComponent(id)}/reservation`, { signal });
+  return reservationDetailsSchema.parse(response);
+}
 
 function paginationNumber(header: string | null): number | undefined {
   if (header === null || !/^\d+$/.test(header)) return undefined;

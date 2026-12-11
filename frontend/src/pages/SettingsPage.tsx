@@ -7,6 +7,7 @@ import { getDisplayName, useSession } from '../shared/auth/session';
 import type { User } from '../shared/auth/session';
 import { getSessionKey } from '../shared/auth/token';
 import { WooCommerceSettings } from './WooCommerceSettings';
+import { SystemInfo } from './SystemInfo';
 
 const roleLabels: Record<string, string> = {
   ADMIN: 'Администратор',
@@ -147,15 +148,17 @@ export function SettingsPage() {
   return (
     <Flex vertical gap={16} style={{ maxWidth: 600 }}>
       <Typography.Title level={2} style={{ margin: 0 }}>Настройки</Typography.Title>
-      {canConnectStore && sessionKey ? (
-        <Tabs activeKey={params.get('tab') === 'integrations' ? 'integrations' : 'profile'}
-          onChange={(key) => setParams(key === 'integrations' ? { tab: key } : {})}
-          items={[
-            { key: 'profile', label: 'Профиль', children: profile },
+      <Tabs activeKey={params.get('tab') === 'about' ? 'about' :
+        canConnectStore && params.get('tab') === 'integrations' ? 'integrations' : 'profile'}
+        onChange={key => setParams(key === 'profile' ? {} : { tab: key })}
+        items={[
+          { key: 'profile', label: 'Профиль', children: profile },
+          ...(canConnectStore && sessionKey ? [
             { key: 'integrations', label: 'Интеграции', children: <WooCommerceSettings key={sessionKey} sessionKey={sessionKey} /> },
-          ]}
-        />
-      ) : profile}
+          ] : []),
+          { key: 'about', label: 'О системе', children: <SystemInfo /> },
+        ]}
+      />
     </Flex>
   );
 }

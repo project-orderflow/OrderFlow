@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert, Button, Empty, Input, Select, Space, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { fetchOrders } from '../entities/order/api';
@@ -22,11 +22,12 @@ const amountFormat = new Intl.NumberFormat('ru-RU', {
 });
 const dateFormat = new Intl.DateTimeFormat('ru-RU');
 const calendarDateFormat = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC' });
+const updateTimeFormat = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'medium' });
 
-const orderColumns = (search: string): TableColumnsType<Order> => [
+const orderColumns = (search: string, ordersSearch: string): TableColumnsType<Order> => [
   { title: 'Номер', dataIndex: 'number', render: (number: Order['number'], order) => (
     <Space orientation="vertical" size={0}>
-      <Link to={`/orders/${encodeURIComponent(order.id)}${search}`}>{number}</Link>
+      <Link to={`/orders/${encodeURIComponent(order.id)}${search}`} state={{ ordersSearch }}>{number}</Link>
       {order.external_number != null && String(order.external_number) !== String(number) && (
         <Typography.Text type="secondary">Внешний № {order.external_number}</Typography.Text>
       )}
@@ -94,7 +95,15 @@ function ServerOrdersPage() {
     <OrdersList
       orders={query.data}
       loading={query.isPending && query.isFetching}
-      actions={showLocalOrdersInDev && <Link to={demoOrdersPath}>Проверить заказы без БД</Link>}
+      actions={
+        <>
+          <Button loading={query.isFetching} onClick={() => void query.refetch()}>Обновить заказы</Button>
+          {query.dataUpdatedAt > 0 && <Typography.Text type="secondary">
+            Последняя загрузка {updateTimeFormat.format(query.dataUpdatedAt)}
+          </Typography.Text>}
+          {showLocalOrdersInDev && <Link to={demoOrdersPath}>Проверить заказы без БД</Link>}
+        </>
+      }
       notice={query.isError && (
         <Alert
           type={query.data ? 'warning' : 'error'}
@@ -103,7 +112,6 @@ function ServerOrdersPage() {
             ? 'Не удалось обновить заказы. Показан последний загруженный список.'
             : 'Не удалось загрузить заказы'}
           description={missingOrdersApi ? 'В запущенной версии backend нет API заказов.' : undefined}
-          action={<Button loading={query.isFetching} onClick={() => void query.refetch()}>Повторить</Button>}
         />
       )}
     />
@@ -119,10 +127,12 @@ interface OrdersListProps {
 }
 
 function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: OrdersListProps) {
-  const [externalNumber, setExternalNumber] = useState('');
-  const [status, setStatus] = useState<string>();
-  const [source, setSource] = useState<string>();
-  const [page, setPage] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const externalNumber = params.get('external') ?? '';
+  const status = params.get('status') ?? undefined;
+  const source = params.get('source') ?? undefined;
+  const requestedPage = Number(params.get('page'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const allOrders = orders ?? [];
   const search = externalNumber.trim().toLowerCase();
   const filteredOrders = allOrders.filter(order =>
@@ -134,16 +144,28 @@ function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: Order
   const currentPage = Math.min(page, Math.max(1, Math.ceil(filteredOrders.length / PAGE_SIZE)));
 
   function resetFilters() {
-    setExternalNumber('');
-    setStatus(undefined);
-    setSource(undefined);
-    setPage(1);
+    setParams(previous => {
+      const next = new URLSearchParams(previous);
+      for (const key of ['external', 'status', 'source', 'page']) next.delete(key);
+      return next;
+    }, { replace: true });
+  }
+
+  function updateFilter(key: string, value?: string) {
+    setParams(previous => {
+      const next = new URLSearchParams(previous);
+      next.delete('page');
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    }, { replace: true });
   }
 
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <Space wrap>
         <Typography.Title level={2} style={{ margin: 0 }}>Заказы</Typography.Title>
+        {orders && <Typography.Text type="secondary">Найдено заказов: {filteredOrders.length}</Typography.Text>}
         {actions}
       </Space>
       <Space wrap>
@@ -152,7 +174,7 @@ function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: Order
           aria-label="Поиск по внешнему номеру"
           placeholder="Внешний номер"
           value={externalNumber}
-          onChange={event => { setExternalNumber(event.target.value); setPage(1); }}
+          onChange={event => updateFilter('external', event.target.value)}
         />
         <Select
           allowClear
@@ -161,7 +183,7 @@ function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: Order
           style={{ minWidth: 150 }}
           value={status}
           options={filterOptions(allOrders, 'status')}
-          onChange={value => { setStatus(value); setPage(1); }}
+          onChange={value => updateFilter('status', value)}
         />
         <Select
           allowClear
@@ -170,7 +192,7 @@ function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: Order
           style={{ minWidth: 150 }}
           value={source}
           options={filterOptions(allOrders, 'source')}
-          onChange={value => { setSource(value); setPage(1); }}
+          onChange={value => updateFilter('source', value)}
         />
         {hasFilters && <Button onClick={resetFilters}>Сбросить фильтры</Button>}
       </Space>
@@ -178,11 +200,18 @@ function OrdersList({ orders, loading, actions, notice, linkSearch = '' }: Order
       {(orders || loading) && (
         <Table<Order>
           rowKey="id"
-          columns={orderColumns(linkSearch)}
+          columns={orderColumns(linkSearch, params.toString())}
           dataSource={filteredOrders}
           loading={loading}
           scroll={{ x: 760 }}
-          pagination={{ current: currentPage, pageSize: PAGE_SIZE, onChange: setPage, showSizeChanger: false }}
+          pagination={{ current: currentPage, pageSize: PAGE_SIZE, showSizeChanger: false, onChange: nextPage => {
+            setParams(previous => {
+              const next = new URLSearchParams(previous);
+              if (nextPage > 1) next.set('page', String(nextPage));
+              else next.delete('page');
+              return next;
+            }, { replace: true });
+          } }}
           locale={{
             emptyText: !orders ? null : (
               <Empty description={orders.length === 0 ? 'Заказов пока нет' : 'Заказы по заданным условиям не найдены'}>

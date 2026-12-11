@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchOrderDetail, fetchOrders } from '../src/entities/order/api.ts';
+import { fetchOrderDetail, fetchOrderReservation, fetchOrders } from '../src/entities/order/api.ts';
 
 const originalFetch = globalThis.fetch;
 const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
@@ -74,7 +74,9 @@ test('reads details with a customer object and decimal totals from the API', asy
     return Response.json({
       ...order(1),
       customer: { name: 'Покупатель', email: 'buyer@example.test', phone: null },
-      items: [{ id: 1, name: 'Товар', sku: 'WC-1', quantity: 1, unit_price: 10, total: 10 }],
+      reservation_status: 'reserved',
+      reservation_error: null,
+      items: [{ id: 1, name: 'Товар', sku: 'WC-1', quantity: 1, reserved_quantity: 1, unit_price: 10, total: 10 }],
       subtotal: '10.00',
       shipping: '2.50',
       discount: null,
@@ -87,4 +89,56 @@ test('reads details with a customer object and decimal totals from the API', asy
   assert.equal(detail.subtotal, 10);
   assert.equal(detail.shipping, 2.5);
   assert.equal(detail.discount, null);
+});
+
+test('reads all reservation states without discarding historical quantities', async () => {
+  for (const [status, quantity, code] of [
+    ['reserved', 2, null],
+    ['failed', 0, 'OUT_OF_STOCK'],
+    ['released', 2, null],
+    ['consumed', 2, null],
+    ['not_reserved', 0, null],
+  ]) {
+    globalThis.fetch = async () => Response.json({
+      ...order(1),
+      status: status === 'released' ? 'cancelled' : 'processing',
+      customer: { name: 'Покупатель' },
+      reservation_status: status,
+      reservation_error: code,
+      items: [{ id: 123, name: 'Альбом', quantity: 2, reserved_quantity: quantity, unit_price: 5, total: 10 }],
+    });
+
+    const detail = await fetchOrderDetail('order-1');
+    assert.equal(detail.reservation_status, status);
+    assert.equal(detail.reservation_error, code);
+    assert.equal(detail.items[0].reserved_quantity, quantity);
+  }
+});
+
+test('reads reservation shortage details from the dedicated order endpoint', async () => {
+  const details = [{ sku: 'WOO-ALBUM', name: 'Альбом', requested: 5, available: 2 }];
+  globalThis.fetch = async url => {
+    assert.ok(url.endsWith('/orders/order-1/reservation'));
+    return Response.json({ failure_code: 'OUT_OF_STOCK', failure_details: details });
+  };
+  assert.deepEqual(await fetchOrderReservation('order-1'), { failure_code: 'OUT_OF_STOCK', failure_details: details });
+});
+
+test('rejects unknown reservation states and missing or invalid allocated quantities', async () => {
+  const item = { id: 123, name: 'Альбом', quantity: 2, reserved_quantity: 0, unit_price: 5, total: 10 };
+  const detail = {
+    ...order(1),
+    customer: { name: 'Покупатель' },
+    reservation_status: 'not_reserved',
+    reservation_error: null,
+    items: [item],
+  };
+  for (const patch of [
+    { reservation_status: 'pending' },
+    { reservation_error: undefined },
+    ...[undefined, null, -1, 0.5].map(reserved_quantity => ({ items: [{ ...item, reserved_quantity }] })),
+  ]) {
+    globalThis.fetch = async () => Response.json({ ...detail, ...patch });
+    await assert.rejects(fetchOrderDetail('order-1'), { name: 'ZodError' });
+  }
 });

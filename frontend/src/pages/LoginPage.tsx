@@ -12,6 +12,7 @@ export function LoginPage() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const from = location.state?.from;
+  const sessionExpired = location.state?.sessionExpired === true;
   const registeredEmail = typeof location.state?.registeredEmail === 'string' ? location.state.registeredEmail : undefined;
   const destination = typeof from === 'string' && /^\/(?!\/)/.test(from) && !from.startsWith('/login') && !from.startsWith('/unauthorized') ? from : '/';
   if (token) return <Navigate to={destination} replace />;
@@ -24,12 +25,15 @@ export function LoginPage() {
       navigate(destination, { replace: true });
     } catch (cause) {
       if (cause instanceof ApiError && cause.status === 403) navigate('/unauthorized', { replace: true });
-      else setError(cause instanceof ApiError && cause.status === 401 ? 'Неверный email или пароль.' : 'Не удалось войти. Попробуйте ещё раз.');
+      else if (cause instanceof ApiError && cause.status === 401) setError('Неверный email или пароль.');
+      else if (cause instanceof ApiError && cause.status === 429) setError('Слишком много попыток входа. Попробуйте позже.');
+      else setError('Не удалось войти. Попробуйте ещё раз.');
     } finally { setPending(false); }
   }
   return (
     <AuthCard title="Вход в OrderFlow">
       {registeredEmail && !error && <Alert type="success" showIcon title="Аккаунт создан. Войдите с новым паролем." style={{ marginBottom: 16 }} />}
+      {sessionExpired && !error && !registeredEmail && <Alert type="warning" showIcon title="Сессия истекла. Войдите снова." style={{ marginBottom: 16 }} />}
       {error && <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} />}
       <Form layout="vertical" onFinish={login} disabled={pending} requiredMark={false} initialValues={{ email: registeredEmail }}>
         <Form.Item name="email" label="Email" rules={[{ required: true, message: 'Введите email' }, { type: 'email', message: 'Введите корректный email' }]}>
@@ -42,6 +46,9 @@ export function LoginPage() {
       </Form>
       <Typography.Paragraph style={{ marginTop: 16, marginBottom: 0 }}>
         Нет аккаунта? <Link to="/register" state={{ from }}>Создать аккаунт</Link>
+      </Typography.Paragraph>
+      <Typography.Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>
+        Если не удаётся войти, обратитесь к администратору за восстановлением доступа.
       </Typography.Paragraph>
       {showLocalOrdersInDev && (
         <Typography.Paragraph style={{ marginTop: 8, marginBottom: 0 }}>

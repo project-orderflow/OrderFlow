@@ -3,6 +3,7 @@ import type { OrderPayment } from '../entities/order/payment';
 
 const paymentStatuses = {
   pending: { label: 'Ожидает оплаты', color: 'processing' },
+  waiting_for_capture: { label: 'Ожидает подтверждения', color: 'processing' },
   succeeded: { label: 'Оплачен', color: 'success' },
   canceled: { label: 'Отменён', color: 'default' },
   failed: { label: 'Не прошёл', color: 'error' },
@@ -27,13 +28,16 @@ interface Props {
   canCreate: boolean;
   busy: boolean;
   refreshing: boolean;
+  retrying: boolean;
   error?: string;
   onCreate: () => void;
+  onRefresh?: () => void;
+  refreshingStatus: boolean;
 }
 
-export function OrderPaymentCard({ payment, canCreate, busy, refreshing, error, onCreate }: Props) {
+export function OrderPaymentCard({ payment, canCreate, busy, refreshing, retrying, error, onCreate, onRefresh, refreshingStatus }: Props) {
   const status = payment && paymentStatuses[payment.status];
-  const confirmationUrl = payment?.status === 'pending' ? getConfirmationUrl(payment.confirmation_url) : undefined;
+  const confirmationUrl = payment?.test && payment.status === 'pending' ? getConfirmationUrl(payment.confirmation_url) : undefined;
   const amount = payment?.amount.toLocaleString('ru-RU', payment.currency
     ? { style: 'currency', currency: payment.currency }
     : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -47,22 +51,25 @@ export function OrderPaymentCard({ payment, canCreate, busy, refreshing, error, 
             { key: 'amount', label: 'Сумма', children: amount },
             { key: 'provider', label: 'Провайдер', children: payment.provider },
             { key: 'status', label: 'Статус', children: <Tag color={status.color}>{status.label}</Tag> },
-            { key: 'external-id', label: 'Внешний ID', children: payment.external_id ?? '—' },
+            { key: 'external-id', label: 'Внешний ID', children: payment.external_payment_id },
+            { key: 'mode', label: 'Режим', children: payment.test ? 'Тестовый' : 'Боевой' },
           ]} />
-        ) : <Typography.Text type="secondary">Платёж ещё не создан</Typography.Text>}
+        ) : <Typography.Text type="secondary">{retrying ? 'Результат попытки ещё не получен' : 'Нет сведений о платеже'}</Typography.Text>}
         {canCreate && (
           <Button type="primary" onClick={onCreate} loading={busy} disabled={refreshing}>
-            Создать тестовый платёж
+            {retrying ? 'Повторить запрос оплаты' : 'Создать тестовый платёж'}
           </Button>
         )}
         {confirmationUrl && (
-          <Button type="primary" href={confirmationUrl} disabled={refreshing}>
+          <Button type="primary" href={confirmationUrl} target="_blank" rel="noopener noreferrer" disabled={refreshing}>
             Перейти к тестовой оплате
           </Button>
         )}
-        {payment?.status === 'pending' && !confirmationUrl && (
+        {payment && !payment.test && <Alert type="warning" showIcon title="Backend вернул боевой платёж. Для демонстрации нужен тестовый магазин ЮKassa." />}
+        {payment?.test && payment.status === 'pending' && !confirmationUrl && (
           <Typography.Text type="secondary">Ссылка на оплату пока недоступна.</Typography.Text>
         )}
+        {onRefresh && <Button onClick={onRefresh} loading={refreshingStatus}>Обновить статус оплаты</Button>}
       </Space>
     </Card>
   );

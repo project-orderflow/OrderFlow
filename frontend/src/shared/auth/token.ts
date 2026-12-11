@@ -1,6 +1,7 @@
 const KEY = 'orderflow.session';
 const LEGACY_KEY = 'orderflow.accessToken';
 const listeners = new Set<() => void>();
+let sessionExpired = false;
 
 export interface TokenPair {
   access_token: string;
@@ -39,6 +40,7 @@ export function getStoredSession(): StoredSession | null {
 
 export const getToken = () => getStoredSession()?.access_token ?? null;
 export const getSessionKey = () => getStoredSession()?.id ?? null;
+export const wasSessionExpired = () => sessionExpired;
 
 export function isSameSession(left: StoredSession | null, right: StoredSession) {
   return left?.id === right.id && left.access_token === right.access_token && left.refresh_token === right.refresh_token;
@@ -52,12 +54,18 @@ function saveSession(session: StoredSession | null) {
 }
 
 export function setSession(tokens: TokenPair | null) {
+  sessionExpired = false;
   if (!tokens) {
     saveSession(null);
     return;
   }
   const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
   saveSession({ id, access_token: tokens.access_token, refresh_token: tokens.refresh_token });
+}
+
+export function expireSession() {
+  sessionExpired = true;
+  saveSession(null);
 }
 
 export function rotateSession(previous: StoredSession, tokens: TokenPair): StoredSession | null {

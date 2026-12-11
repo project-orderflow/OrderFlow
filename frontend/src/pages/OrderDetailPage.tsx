@@ -1,19 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Alert, Button, Card, Col, Descriptions, Empty, Result, Row, Space, Spin, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { Link, useParams } from 'react-router-dom';
-import { fetchOrderDetail } from '../entities/order/api';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { fetchOrderDetail, fetchOrderReservation } from '../entities/order/api';
 import type { OrderDetail } from '../entities/order/api';
 import { readBrowserOrders, toDemoOrderDetail } from '../entities/order/local';
 import { demoOrdersPath, serverOrdersPath, useDemoOrders } from '../entities/order/localMode';
-import { createTestPayment } from '../entities/order/payment';
 import { getStockErrorMessage } from '../entities/inventory/stockErrors';
 import { ApiError } from '../shared/api/client';
 import { useSession } from '../shared/auth/session';
 import { UnauthorizedPage } from './UnauthorizedPage';
-import { OrderPaymentCard } from './OrderPaymentCard';
+import { OrderPaymentPanel } from './OrderPaymentPanel';
 import { OrderTimelineCard } from './OrderTimelineCard';
 
 type OrderItem = OrderDetail['items'][number];
@@ -22,40 +21,41 @@ const amountFormat = new Intl.NumberFormat('ru-RU', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const orderDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' });
 
-const reservationLabels = new Map([
-  ['pending', { text: 'Ожидает резерва', color: 'processing' }],
-  ['reserved', { text: 'Зарезервирован', color: 'success' }],
-  ['partial', { text: 'Частично зарезервирован', color: 'warning' }],
-  ['not_reserved', { text: 'Не зарезервирован', color: 'default' }],
-  ['released', { text: 'Резерв снят', color: 'default' }],
-  ['failed', { text: 'Не удалось зарезервировать', color: 'error' }],
-]);
+const reservationLabels = {
+  reserved: { text: 'Зарезервирован', color: 'success' },
+  failed: { text: 'Не удалось зарезервировать', color: 'error' },
+  released: { text: 'Резерв снят', color: 'default' },
+  consumed: { text: 'Списан', color: 'default' },
+  not_reserved: { text: 'Резерв не создавался', color: 'default' },
+} satisfies Record<OrderDetail['reservation_status'], { text: string; color: string }>;
 
 const itemColumns: TableColumnsType<OrderItem> = [
   { title: 'Название', dataIndex: 'name' },
   { title: 'SKU', dataIndex: 'sku', render: (sku: OrderItem['sku']) => sku || '—' },
   { title: 'Количество', dataIndex: 'quantity', align: 'right' },
   {
-    title: 'Зарезервировано',
+    title: 'Выделено заказу',
     dataIndex: 'reserved_quantity',
     align: 'right',
-    render: (quantity: OrderItem['reserved_quantity']) => quantity ?? '—',
   },
   { title: 'Цена за единицу', dataIndex: 'unit_price', align: 'right', render: (value: number) => amountFormat.format(value) },
   { title: 'Сумма', dataIndex: 'total', align: 'right', render: (value: number) => amountFormat.format(value) },
 ];
 
-const PAYMENT_REFRESH_INTERVAL_MS = 5_000;
+const RESERVATION_REFRESH_INTERVAL_MS = 10_000;
 
 function getOrderKey(sessionKey: string | null, orderId?: string) {
   return ['order', sessionKey, orderId] as const;
 }
 
-function OrderSummary({ order, paymentCard, demo = false }: { order: OrderDetail; paymentCard?: ReactNode; demo?: boolean }) {
+function OrderSummary({ order, paymentCard, reservationDetails, demo = false }: {
+  order: OrderDetail; paymentCard?: ReactNode; reservationDetails?: ReactNode; demo?: boolean;
+}) {
   const isWooCommerce = order.source.trim().toLowerCase() === 'woocommerce';
-  const reservation = reservationLabels.get(order.reservation_status?.toLowerCase() ?? '');
-  const reservationError = getStockErrorMessage(order.reservation_error);
+  const reservation = reservationLabels[order.reservation_status];
+  const hasHistoricalReservation = order.reservation_status === 'released' || order.reservation_status === 'consumed';
   const amounts = [
     { label: 'Стоимость товаров', value: order.subtotal },
     { label: 'Доставка', value: order.shipping },
@@ -83,6 +83,8 @@ function OrderSummary({ order, paymentCard, demo = false }: { order: OrderDetail
           <Card title="Источник">
             <Descriptions column={1} items={[
               { key: 'source', label: 'Канал', children: isWooCommerce ? <Tag color="purple">WooCommerce</Tag> : order.source },
+              { key: 'id', label: 'Внутренний ID', children: order.id },
+              { key: 'date', label: 'Дата заказа', children: orderDate.format(new Date(order.created_at)) },
               { key: 'external-id', label: 'Внешний ID', children: order.external_id ?? '—' },
               ...(order.external_number != null
                 ? [{ key: 'external-number', label: 'Внешний номер', children: order.external_number }]
@@ -95,13 +97,18 @@ function OrderSummary({ order, paymentCard, demo = false }: { order: OrderDetail
         <Space orientation="vertical" style={{ width: '100%' }}>
           <Space wrap>
             <Typography.Text strong>Статус резерва</Typography.Text>
-            <Tag color={reservation?.color}>
-              {reservation?.text ?? (order.reservation_status ? 'Неизвестный статус' : 'Нет данных')}
-            </Tag>
+            <Tag color={reservation.color}>{reservation.text}</Tag>
           </Space>
-          {reservationError && (
-            <Alert type="warning" showIcon title="Проблема с резервом" description={reservationError} />
+          {hasHistoricalReservation && <Typography.Text type="secondary">В таблице показано количество, выделенное ранее.</Typography.Text>}
+          {order.reservation_error !== null && (
+            <Alert type="warning" showIcon title="Проблема с резервом" description={
+              <Space orientation="vertical" size={4}>
+                <Typography.Text>{getStockErrorMessage(order.reservation_error) ?? 'Сервер сообщил об ошибке резервирования.'}</Typography.Text>
+                <Typography.Text code>{order.reservation_error}</Typography.Text>
+              </Space>
+            } />
           )}
+          {reservationDetails}
           <Table<OrderItem>
             rowKey="id"
             columns={itemColumns}
@@ -131,10 +138,48 @@ export function OrderDetailPage() {
   return demo ? <DemoOrderDetailPage /> : <ServerOrderDetailPage />;
 }
 
+function OrdersBackLink({ demo = false }: { demo?: boolean }) {
+  const { state } = useLocation();
+  const search = new URLSearchParams(typeof state?.ordersSearch === 'string' ? state.ordersSearch : '');
+  const destination = demo ? demoOrdersPath : serverOrdersPath;
+  for (const [key, value] of new URLSearchParams(destination.split('?')[1])) search.set(key, value);
+  return <Link to={{ pathname: destination.split('?')[0], search: search.toString() }}>К списку заказов</Link>;
+}
+
+function ReservationFailure({ id, sessionKey, code }: { id: string; sessionKey: string | null; code: string | null }) {
+  const query = useQuery({
+    queryKey: ['order-reservation', sessionKey, id, code],
+    queryFn: ({ signal }) => fetchOrderReservation(id, signal),
+    retry: false,
+  });
+  if (query.isPending) return <Spin size="small" aria-label="Загрузка подробностей резерва" />;
+  if (query.isError) {
+    const status = query.error instanceof ApiError ? query.error.status : undefined;
+    return <Alert type="warning" showIcon
+      title={status === 404 ? 'Подробности резерва недоступны' : status === 403 ? 'Нет доступа к подробностям резерва' : 'Не удалось загрузить подробности резерва'}
+      action={status !== 404 && status !== 403 ? <Button loading={query.isFetching} onClick={() => void query.refetch()}>Повторить</Button> : undefined} />;
+  }
+  const details = query.data.failure_details ?? [];
+  if (!details.length) return null;
+  return (
+    <ul style={{ margin: 0 }}>
+      {details.map((item, index) => (
+        <li key={index}>
+          {item.name || item.sku || (item.order_item_id != null ? `Позиция № ${item.order_item_id}` : 'Позиция заказа')}
+          {item.sku && item.name ? ` (${item.sku})` : ''}
+          {item.requested != null ? ` · Требуется ${item.requested} шт.` : ''}
+          {item.available != null ? ` · Доступно ${item.available} шт.` : ''}
+          {item.quantity != null ? ` · Количество в заказе ${item.quantity}` : ''}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function DemoOrderDetailPage() {
   const { id } = useParams();
   const [orders] = useState(readBrowserOrders);
-  const backLink = <Link to={demoOrdersPath}>К списку заказов</Link>;
+  const backLink = <OrdersBackLink demo />;
 
   if (!orders) return <Result status="error" title="Не удалось прочитать тестовые заказы" extra={backLink} />;
   const order = orders.find(item => item.id === id);
@@ -150,9 +195,7 @@ function DemoOrderDetailPage() {
 
 function ServerOrderDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { sessionKey } = useSession();
-  const queryClient = useQueryClient();
-  const creatingPayment = useRef(false);
+  const { sessionKey, data: user } = useSession();
   const query = useQuery({
     queryKey: getOrderKey(sessionKey, id),
     queryFn: ({ signal }) => fetchOrderDetail(id!, signal),
@@ -160,10 +203,10 @@ function ServerOrderDetailPage() {
     retry: false,
     refetchOnMount: 'always',
     refetchOnWindowFocus: ({ state }) => !hasTerminalOrderError(state.error),
-    refetchInterval: ({ state }) =>
-      state.data?.payment?.status === 'pending' && !hasTerminalOrderError(state.error)
-        ? PAYMENT_REFRESH_INTERVAL_MS
-        : false,
+    refetchInterval: ({ state }) => {
+      if (hasTerminalOrderError(state.error)) return false;
+      return state.data?.reservation_status === 'reserved' ? RESERVATION_REFRESH_INTERVAL_MS : false;
+    },
   });
   const { refetch } = query;
   useEffect(() => {
@@ -175,61 +218,15 @@ function ServerOrderDetailPage() {
     return () => window.removeEventListener('pageshow', refreshRestoredPage);
   }, [refetch]);
 
-  const createPayment = useMutation({
-    mutationFn: ({ orderId, returnUrl }: { orderId: string; returnUrl: string; sessionKey: string | null }) =>
-      createTestPayment(orderId, returnUrl),
-    retry: false,
-    onSuccess: async (payment, variables) => {
-      const queryKey = getOrderKey(variables.sessionKey, variables.orderId);
-      await queryClient.cancelQueries({ queryKey, exact: true });
-      queryClient.setQueryData<OrderDetail>(queryKey, order =>
-        order?.payment?.status === 'succeeded' || !order
-          ? order
-          : { ...order, payment, can_create_test_payment: false },
-      );
-      if (payment.status !== 'pending') {
-        await queryClient.invalidateQueries({ queryKey, exact: true });
-      }
-    },
-    onError: (_, variables) => queryClient.invalidateQueries({
-      queryKey: getOrderKey(variables.sessionKey, variables.orderId),
-      exact: true,
-    }),
-  });
   const status = query.error instanceof ApiError ? query.error.status : undefined;
   const stockError = query.error instanceof ApiError ? getStockErrorMessage(query.error.code) : undefined;
 
   if (status === 403) return <UnauthorizedPage />;
 
-  const backLink = <Link to={serverOrdersPath}>К списку заказов</Link>;
+  const backLink = <OrdersBackLink />;
   if (!id || status === 404) return <Result status="404" title="Заказ не найден" extra={backLink} />;
 
   const order = query.data;
-  const paymentStatus = order?.payment?.status;
-  const canCreate = order?.can_create_test_payment === true
-    && paymentStatus !== 'pending' && paymentStatus !== 'succeeded';
-  const hasPaymentError = createPayment.isError
-    && createPayment.variables?.orderId === id
-    && createPayment.variables.sessionKey === sessionKey;
-  const paymentErrorStatus = hasPaymentError && createPayment.error instanceof ApiError
-    ? createPayment.error.status
-    : undefined;
-  let paymentError: string | undefined;
-  if (hasPaymentError && paymentStatus !== 'succeeded') {
-    if (paymentErrorStatus === 403) paymentError = 'У вас нет прав на создание тестового платежа.';
-    else if (paymentErrorStatus === 409) paymentError = 'Создание платежа недоступно. Проверьте текущий статус оплаты.';
-    else paymentError = 'Не удалось подтвердить создание платежа. Проверьте текущий статус оплаты.';
-  }
-
-  function submitPayment(orderId: string) {
-    if (!canCreate || query.isFetching || query.isError || creatingPayment.current || paymentErrorStatus === 403) return;
-    creatingPayment.current = true;
-    const returnUrl = new URL(window.location.pathname, window.location.origin).href;
-    void createPayment.mutateAsync({ orderId, returnUrl, sessionKey })
-      .catch(() => undefined)
-      .finally(() => { creatingPayment.current = false; });
-  }
-
   return (
     <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
       {backLink}
@@ -246,15 +243,10 @@ function ServerOrderDetailPage() {
         <Spin tip="Загрузка заказа"><div style={{ minHeight: 160 }} /></Spin>
       )}
       {order && (
-        <OrderSummary order={order} paymentCard={
-          <OrderPaymentCard
-            payment={order.payment}
-            canCreate={canCreate && paymentErrorStatus !== 403}
-            busy={createPayment.isPending}
-            refreshing={query.isFetching || query.isError}
-            error={paymentError}
-            onCreate={() => submitPayment(id)}
-          />
+        <OrderSummary order={order} reservationDetails={order.reservation_status === 'failed' &&
+          <ReservationFailure id={id} sessionKey={sessionKey} code={order.reservation_error} />} paymentCard={
+          user && <OrderPaymentPanel key={`${sessionKey}:${id}`} order={order} accountId={user.id}
+            role={user.role} sessionKey={sessionKey} orderUnavailable={query.isError} />
         } />
       )}
     </Space>

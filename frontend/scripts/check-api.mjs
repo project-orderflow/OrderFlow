@@ -1,6 +1,7 @@
 import { API_URL, ApiError, fetchApi } from '../src/shared/api/client.ts';
 import { isTokenPair, setSession } from '../src/shared/auth/token.ts';
-import { fetchOrderDetail, fetchOrders } from '../src/entities/order/api.ts';
+import { fetchOrderDetail, fetchOrderReservation, fetchOrders } from '../src/entities/order/api.ts';
+import { fetchInventory, fetchInventoryMovements } from '../src/entities/inventory/api.ts';
 import { createProductsApi } from '../src/entities/product/api.ts';
 
 const target = new URL(process.argv[2] ?? 'http://127.0.0.1:8000');
@@ -74,11 +75,17 @@ if (paths) {
     ['delete', '/products/{id}'],
     ['get', '/orders'],
     ['get', '/orders/{id}'],
+    ['get', '/orders/{id}/reservation'],
+    ['post', '/orders/{id}/payments'],
+    ['get', '/inventory'],
+    ['post', '/inventory/receipts'],
+    ['get', '/inventory/{id}/movements'],
     ['get', '/integrations/woocommerce/connection'],
     ['post', '/integrations/woocommerce/connection'],
     ['post', '/integrations/woocommerce/sync/products'],
     ['post', '/integrations/woocommerce/sync/products/full'],
     ['post', '/webhooks/woocommerce/order-created'],
+    ['post', '/webhooks/woocommerce/order-updated'],
   ]) {
     await check(`Контракт ${method.toUpperCase()} ${path}`, () => {
       if (!paths[path]?.[method]) throw new Error('операция отсутствует в OpenAPI');
@@ -103,9 +110,18 @@ if (!email || !password) {
     if (user?.id == null || typeof user.email !== 'string') throw new Error('Неожиданный формат профиля.');
   });
   await check('GET /products через адаптер frontend', () => createProductsApi(true).list());
+  const inventory = await check('GET /inventory через адаптер frontend', () => fetchInventory());
+  if (inventory?.length) {
+    await check('GET /inventory/{id}/movements через адаптер frontend',
+      () => fetchInventoryMovements(inventory[0].product_id, 1));
+  }
   const orders = await check('GET /orders через адаптер frontend', () => fetchOrders());
   if (orders?.length) {
-    await check('GET /orders/{id} через адаптер frontend', () => fetchOrderDetail(String(orders[0].id)));
+    const id = String(orders[0].id);
+    const detail = await check('GET /orders/{id} через адаптер frontend', () => fetchOrderDetail(id));
+    if (detail && detail.reservation_status !== 'not_reserved') {
+      await check('GET /orders/{id}/reservation через адаптер frontend', () => fetchOrderReservation(id));
+    }
   } else if (orders) {
     console.log('SKIP  Карточка заказа. Серверный список пуст.');
   }

@@ -1,4 +1,5 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { Button, Result } from 'antd';
+import { createBrowserRouter, Link, Navigate } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { LoginPage } from '../../../pages/LoginPage';
 import { RegisterPage } from '../../../pages/RegisterPage';
@@ -55,4 +56,6 @@ export const appRouter = createBrowserRouter(isOfflineOrdersMode ? [
     ],
   },
   ] },
+  { path: '*', element: <Result status="404" title="Страница не найдена"
+    extra={<Link to="/"><Button type="primary">На главную</Button></Link>} /> },
 ]);

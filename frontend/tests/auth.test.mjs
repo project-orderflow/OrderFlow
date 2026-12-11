@@ -2,7 +2,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchApi, ApiError } from '../src/shared/api/client.ts';
 import { registerAccount } from '../src/shared/auth/registration.ts';
-import { getToken, getSessionKey, getStoredSession, setSession, subscribeToken } from '../src/shared/auth/token.ts';
+import { getToken, getSessionKey, getStoredSession, setSession, subscribeToken, wasSessionExpired } from '../src/shared/auth/token.ts';
 
 const tokens = access => ({ access_token: access, refresh_token: `refresh-${access}` });
 const signIn = access => setSession(tokens(access));
@@ -29,6 +29,7 @@ test('persists token and notifies subscribers on login, logout and other tabs', 
   event.key = 'orderflow.session';
   window.dispatchEvent(event);
   setSession(null);
+  assert.equal(wasSessionExpired(), false);
   assert.equal(getToken(), null);
   assert.equal(getStoredSession(), null);
   assert.equal(calls, 3);
@@ -60,6 +61,9 @@ test('a rejected refresh clears the current session', async () => {
   globalThis.fetch = async () => new Response(null, { status: 401 });
   await assert.rejects(fetchApi('/auth/me'), error => error instanceof ApiError && error.status === 401);
   assert.equal(getStoredSession(), null);
+  assert.equal(wasSessionExpired(), true);
+  signIn('recovered');
+  assert.equal(wasSessionExpired(), false);
 });
 
 test('a legacy access-only session signs out on expiry without calling refresh', async () => {
@@ -83,6 +87,7 @@ test('late 401 cannot invalidate a newer session', async () => {
   };
   await assert.rejects(fetchApi('/auth/me'));
   assert.equal(getToken(), 'new');
+  assert.equal(wasSessionExpired(), false);
 });
 
 test('403, server and network errors preserve the token for recovery', async () => {

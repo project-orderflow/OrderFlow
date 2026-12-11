@@ -1,4 +1,4 @@
-import { getStoredSession, isSameSession, isTokenPair, rotateSession, setSession } from '../auth/token.ts';
+import { expireSession, getStoredSession, isSameSession, isTokenPair, rotateSession } from '../auth/token.ts';
 import type { StoredSession } from '../auth/token.ts';
 export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:8080/api').replace(/\/$/, '');
 export class ApiError extends Error {
@@ -23,7 +23,7 @@ async function requestRefresh(previous: StoredSession): Promise<StoredSession> {
   const current = getActiveSession(previous.id);
   if (!isSameSession(current, previous)) return current;
   if (!current.refresh_token) {
-    setSession(null);
+    expireSession();
     throw new ApiError(401);
   }
 
@@ -38,13 +38,13 @@ async function requestRefresh(previous: StoredSession): Promise<StoredSession> {
   if (!isSameSession(latest, current)) return latest;
   if (!response.ok) {
     if ([401, 403, 422].includes(response.status)) {
-      setSession(null);
+      expireSession();
       throw new ApiError(401);
     }
     throw new ApiError(response.status);
   }
   if (!isTokenPair(data)) {
-    setSession(null);
+    expireSession();
     throw new ApiError(401);
   }
   const rotated = rotateSession(current, data);
@@ -85,7 +85,7 @@ export async function fetchApiResponse(endpoint: string, options?: RequestInit):
   }
   if (!response.ok) {
     if (response.status === 401 && requestSession && isSameSession(getStoredSession(), requestSession)) {
-      setSession(null);
+      expireSession();
     }
     const body: unknown = await response.json().catch(() => undefined);
     const code = body && typeof body === 'object' && 'code' in body && typeof body.code === 'string'

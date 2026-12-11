@@ -29,6 +29,7 @@ interface SyncResult {
 function storeLabel(url: string) {
   return url === 'http://wordpress' ? 'Локальный WooCommerce (http://localhost:8080)' : url;
 }
+const syncTime = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 
 function syncError(error: unknown, connecting: boolean, replacing: boolean) {
   if (error instanceof ApiError) {
@@ -58,6 +59,7 @@ export function WooCommerceSettings({ sessionKey }: { sessionKey: string }) {
   const [working, setWorking] = useState<'connect' | 'sync' | 'full'>();
   const [error, setError] = useState('');
   const [result, setResult] = useState<SyncResult>();
+  const [lastSync, setLastSync] = useState<number>();
 
   async function sync(credentials?: StoreCredentials, replaceUrl?: string) {
     if (getSessionKey() !== sessionKey || working) return;
@@ -85,6 +87,7 @@ export function WooCommerceSettings({ sessionKey }: { sessionKey: string }) {
       setOpen(false);
       setFullSyncStore(undefined);
       setResult(synced);
+      setLastSync(Date.now());
       await Promise.all([
         queryClient.invalidateQueries({ queryKey }),
         queryClient.invalidateQueries({ queryKey: ['products'] }),
@@ -126,6 +129,7 @@ export function WooCommerceSettings({ sessionKey }: { sessionKey: string }) {
     <Card title="WooCommerce">
       <Flex vertical gap={16}>
         <Typography.Text>{baseUrl ? storeLabel(baseUrl) : 'Магазин ещё не подключён.'}</Typography.Text>
+        {lastSync && <Typography.Text type="secondary">Последняя синхронизация на этой странице {syncTime.format(lastSync)}</Typography.Text>}
         {urls.length === 0 && <Alert type="info" showIcon title="Укажите адрес магазина в WOOCOMMERCE_BASE_URL." />}
         {!open && !fullSyncStore && error && <Alert type="error" showIcon title={error} />}
         {result && (
