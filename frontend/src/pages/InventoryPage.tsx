@@ -105,7 +105,9 @@ function getReceiptErrorMessage(error: unknown) {
     switch (error.status) {
       case 401: return 'Сессия истекла. Войдите снова, чтобы принять товар.';
       case 403: return 'У вас нет прав на приёмку товара.';
-      case 404: return 'Товар с таким SKU не найден.';
+      case 404: return error.detail === 'Product not found'
+        ? 'Товар с таким SKU не найден. Обновите каталог и выберите товар снова.'
+        : 'Сервер не нашёл маршрут приёмки. Проверьте версию Backend.';
       case 422: return 'Проверьте SKU и укажите положительное целое количество.';
     }
     const stockError = getStockErrorMessage(error.code);
@@ -124,9 +126,12 @@ export function InventoryPage() {
     retry: false,
   });
 
-  if (query.error instanceof ApiError && query.error.status === 403) return <UnauthorizedPage />;
+  const status = query.error instanceof ApiError ? query.error.status : undefined;
+  if (status === 403) return <UnauthorizedPage />;
 
-  const canReceive = user?.role === 'ADMIN' || user?.role === 'WAREHOUSE';
+  const missingInventoryApi = status === 404;
+  const canReceive = !missingInventoryApi && Boolean(query.data) &&
+    (user?.role === 'ADMIN' || user?.role === 'WAREHOUSE');
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <Space wrap>
@@ -135,7 +140,8 @@ export function InventoryPage() {
         {showLocalOrdersInDev && <Link to={demoInventoryPath}>К тестовому складу</Link>}
       </Space>
       {query.isError && <Alert type={query.data ? 'warning' : 'error'} showIcon
-        title={query.data ? 'Не удалось обновить остатки. Показаны последние загруженные данные.' : 'Не удалось загрузить остатки'} />}
+        title={query.data ? 'Не удалось обновить остатки. Показаны последние загруженные данные.' : 'Не удалось загрузить остатки'}
+        description={missingInventoryApi ? 'В запущенной версии Backend нет API склада. Обновите и пересоберите Backend, затем нажмите «Обновить».' : undefined} />}
       {(query.data || query.isPending) && <InventoryTable items={query.data ?? []} loading={query.isPending}
         onHistory={setMovementItem} />}
       {movementItem && <InventoryMovements key={movementItem.product_id} item={movementItem} sessionKey={sessionKey}

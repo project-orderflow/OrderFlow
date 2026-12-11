@@ -29,13 +29,14 @@ interface Props {
   busy: boolean;
   refreshing: boolean;
   retrying: boolean;
+  unavailableReason?: string;
   error?: string;
   onCreate: () => void;
   onRefresh?: () => void;
   refreshingStatus: boolean;
 }
 
-export function OrderPaymentCard({ payment, canCreate, busy, refreshing, retrying, error, onCreate, onRefresh, refreshingStatus }: Props) {
+export function OrderPaymentCard({ payment, canCreate, busy, refreshing, retrying, unavailableReason, error, onCreate, onRefresh, refreshingStatus }: Props) {
   const status = payment && paymentStatuses[payment.status];
   const confirmationUrl = payment?.test && payment.status === 'pending' ? getConfirmationUrl(payment.confirmation_url) : undefined;
   const amount = payment?.amount.toLocaleString('ru-RU', payment.currency
@@ -54,7 +55,9 @@ export function OrderPaymentCard({ payment, canCreate, busy, refreshing, retryin
             { key: 'external-id', label: 'Внешний ID', children: payment.external_payment_id },
             { key: 'mode', label: 'Режим', children: payment.test ? 'Тестовый' : 'Боевой' },
           ]} />
-        ) : <Typography.Text type="secondary">{retrying ? 'Результат попытки ещё не получен' : 'Нет сведений о платеже'}</Typography.Text>}
+        ) : <Typography.Text type="secondary">
+          {retrying ? 'Результат попытки ещё не получен' : unavailableReason ?? 'Нет сведений о платеже'}
+        </Typography.Text>}
         {canCreate && (
           <Button type="primary" onClick={onCreate} loading={busy} disabled={refreshing}>
             {retrying ? 'Повторить запрос оплаты' : 'Создать тестовый платёж'}

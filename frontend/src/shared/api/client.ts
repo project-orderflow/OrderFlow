@@ -4,10 +4,12 @@ export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:8080/
 export class ApiError extends Error {
   readonly status: number;
   readonly code?: string;
-  constructor(status: number, code?: string) {
+  readonly detail?: string;
+  constructor(status: number, code?: string, detail?: string) {
     super(`API Error: ${status}`);
     this.status = status;
     this.code = code;
+    this.detail = detail;
   }
 }
 let refreshFlight: { sessionId: string; promise: Promise<StoredSession> } | undefined;
@@ -88,10 +90,14 @@ export async function fetchApiResponse(endpoint: string, options?: RequestInit):
       expireSession();
     }
     const body: unknown = await response.json().catch(() => undefined);
-    const code = body && typeof body === 'object' && 'code' in body && typeof body.code === 'string'
-      ? body.code
+    const errorBody = body && typeof body === 'object' ? body : undefined;
+    const code = errorBody && 'code' in errorBody && typeof errorBody.code === 'string'
+      ? errorBody.code
       : undefined;
-    throw new ApiError(response.status, code);
+    const detail = errorBody && 'detail' in errorBody && typeof errorBody.detail === 'string'
+      ? errorBody.detail
+      : undefined;
+    throw new ApiError(response.status, code, detail);
   }
   return response;
 }

@@ -45,7 +45,8 @@ export function OrderPaymentPanel({ order, accountId, role, sessionKey, orderUna
   const attempt = parsePaymentAttempt(useSyncExternalStore(subscribeToPayments, readSnapshot));
   const payment = attempt?.payment;
   const canPay = role === 'ADMIN' || role === 'OPERATOR';
-  const eligible = order.reservation_status === 'reserved' && payableStatuses.has(order.status);
+  const payableStatus = payableStatuses.has(order.status);
+  const eligible = payableStatus && order.reservation_status === 'reserved';
   const pending = Boolean(payment?.test && isPendingPayment(payment));
   const [confirm, setConfirm] = useState(false);
   const [stoppedPollingKey, setStoppedPollingKey] = useState<string>();
@@ -113,10 +114,16 @@ export function OrderPaymentPanel({ order, accountId, role, sessionKey, orderUna
 
   const denied = create.error instanceof ApiError && [403, 409].includes(create.error.status);
   const canCreate = canPay && eligible && !denied && !isPendingPayment(payment) && payment?.status !== 'succeeded';
+  let unavailableReason: string | undefined;
+  if (canPay && !eligible) {
+    unavailableReason = payableStatus
+      ? 'Для создания тестового платежа нужен активный резерв товара.'
+      : 'В текущем статусе заказ недоступен для оплаты.';
+  }
   return (
     <>
       <OrderPaymentCard payment={payment} canCreate={canCreate} retrying={Boolean(attempt && !payment)}
-        busy={create.isPending} refreshing={orderUnavailable}
+        busy={create.isPending} refreshing={orderUnavailable} unavailableReason={unavailableReason}
         error={create.isError ? message(create.error) : status.isError ? 'Не удалось обновить статус. Показан последний ответ сервера.' : undefined}
         onCreate={() => setConfirm(true)}
         onRefresh={canPay && pending ? () => { void status.refetch(); } : undefined}

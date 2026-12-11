@@ -56,9 +56,15 @@ test('reads the requested stock movement page and its server total', async () =>
 });
 
 test('preserves the receipt error statuses for the form', async () => {
-  for (const status of [403, 404, 422]) {
-    globalThis.fetch = async () => Response.json({ detail: 'Receipt was rejected' }, { status });
+  for (const [status, detail] of [
+    [403, 'Forbidden'],
+    [404, 'Not Found'],
+    [404, 'Product not found'],
+    [422, [{ msg: 'Invalid quantity' }]],
+  ]) {
+    globalThis.fetch = async () => Response.json({ detail }, { status });
     await assert.rejects(receiveStock({ sku: 'WOO-ALBUM', quantity: 5 }),
-      error => error instanceof ApiError && error.status === status);
+      error => error instanceof ApiError && error.status === status &&
+        error.detail === (typeof detail === 'string' ? detail : undefined));
   }
 });
