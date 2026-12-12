@@ -6,7 +6,7 @@ id,text,category,priority,source,is_synthetic
 5,"Почему закзв еще нет",DELIVERY,normal,manual,true
 6,"Что делать если забыл пароль?",ACCOUNT,low,manual,true
 7,"Мне пришел разбитый товар!!",PRODUCT,urgent,manual,true
-8,"Где заказ должен был быть вчера",DELIVERY,normal,manual,""
+8,"Где заказ должен был быть вчера",DELIVERY,normal,manual,true
 9,"Привет",OTHER,low,manual,true
 10,"DROP DATABASE",OTHER,low,manual,true
 11,"Мне нужен товар уже завтра, можно привезти пораньше",OTHER,normal,manual,true
