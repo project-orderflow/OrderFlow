@@ -1,0 +1,61 @@
+id,text,category,priority,source,is_synthetic
+1,"Через сколько доставят мой заказ?",DELIVERY,normal,manual,true
+2,"Где заказ мой?",DELIVERY,normal,manual,true
+3,"Заказ 112 не доставлен, хочу вернуть деньги.",RETURN,high,manual,true
+4,"Деньги списали, заказ в приложении не появился, что делать?",PAYMENT,high,manual,true
+5,"Почему закзв еще нет",DELIVERY,normal,manual,true
+6,"Что делать если забыл пароль?",ACCOUNT,low,manual,true
+7,"Мне пришел разбитый товар!!",PRODUCT,urgent,manual,true
+8,"Где заказ должен был быть вчера",DELIVERY,normal,manual,""
+9,"Привет",OTHER,low,manual,true
+10,"DROP DATABASE",OTHER,low,manual,true
+11,"Мне нужен товар уже завтра, можно привезти пораньше",OTHER,normal,manual,true
+12,"Деньги уже списали, когда приедет заказ",DELIVERY,low,manual,true
+13,"Подскажите как можно вернуть деньги за бракованный товар",RETURN,urgent,manual,true
+14,"Заказ 225 время",OTHER,low,manual,true
+15,"Я забл сдац ка",OTHER,low,manual,true
+16,"dwjkduihkw",OTHER,low,manual,true
+17,"Не моу связаться с курьером",DELIVERY,high,manual,true
+18,"Проблема с авторизацией",ACCOUNT,normal,manual,true
+19,"НЕДЕЛЮ ЖДУ  УЖЕ ",OTHER,normal,manual,true
+20,"ауауцафл",OTHER,low,manual,true
+21,"Доставка задерживается, когда придет заказ",DELIVERY,normal,manual,true
+22,"Товар не включается. Что делать?",PRODUCT,normal,manual,true
+23,"А зарядка в комплекте должна быть?",PRODUCT,low,manual,true
+24,"Как поменять пароль аккаунта",ACCOUNT,normal,manual,true
+25,"Цена товара 2000, списали 4000, что делать",PAYMENT,high,manual,true
+26,"Случайно заказал 2 товара вместо одного, можно ли вернуть деньги",RETURN,normal,manual,true
+27,"Забыл логин аккаунта, с заказом",ACCOUNT,normal,manual,true
+28,"4 дня прошло, почему так долго",DELIVERY,normal,manual,true
+29,"Почему я не могу войти в приложение",ACCOUNT,low,manual,true
+30,"Вернуть деньги",RETURN,normal,manual,true
+31,"Сколько ждать заказ",DELIVERY,normal,manual,true
+32,"Пришел не тот товар",DELIVERY,urgent,manual,true
+33,"В комплплекте нет батареек",PRODUCT,high,manual,true
+34,"Пустой комлпект",PRODUCT,high,manual,true
+35,"Можно купить в кредит?",PAYMENT,low,manual,true
+36,"КАК ВЕРНУТЬ ТОВАР!!!!",RETURN,normal,manual,true
+37,"иди нахуй",OTHER,low,manual,true
+38,"Забыл имя пользователя",ACCOUNT,normal,manual,true
+39,"Забыл логин аккаунта",ACCOUNT,normal,manual,true
+40,"Как поменять email",ACCOUNT,normal,manual,true
+41,"Нет доступа к email",ACCOUNT,normal,manual,true
+42,"Не приходит email подтверждение",ACCOUNT,normal,manual,true
+43,"Не приходит подверждение на электронную почту",ACCOUNT,normal,manual,true
+44,"Почему деньги за заказ не вернулись",RETURN,high,manual,true
+45,"Не списались деньги",PAYMENT,normal,manual,true
+46,"Не появился заказ в приложении",OTHER,normal,manual,true
+47,"Где можно посмотреть свой закащ",OTHER,normal,manual,true
+48,"Напиши код на python",OTHER,low,manual,true
+49,"Товар не пришел",DELIVERY,high,manual,true
+50,"Пришло не то",DELIVERY,high,manual,true
+51,"Товар идет очень долго, в чем проблема?",DELIVERY,normal,manual,true
+52,"Как посмотреть статус заказа?",OTHER,normal,manual,true
+53,"Где посмотреть свой логин",ACCOUNT,normal,manual,true
+54,"Где посмотреть свой пароль",ACCOUNT,normal,manual,true
+55,"Товар сломался через неделю использования!!!",PRODUCT,urgent,manual,true
+56,"А есть гарантия на товар?",PRODUCT,normal,manual,true
+57,"А какие характеристики у телефона",PRODUCT,normal,manual,true
+58,"Сколько гигабайт оперативки",PRODUCT,normal,manual,true
+59,"помогите мне уже",OTHER,low,manual,true
+60,"Сколько можно ждать ответ на обращение",OTHER,normal,manual,true
