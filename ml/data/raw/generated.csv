@@ -239,3 +239,1203 @@ id,text,category,priority,source,is_synthetic
 298,"пришла смс что заказ в постамате а кода для получения нет",DELIVERY,high,generated,true
 299,"Хочу вернуть ковёр. Его для курьера нужно снова в плёнку замотать?",RETURN,normal,generated,true
 300,"Наволочки на фото квадратные, а в описании 50 на 70. Где верно?",PRODUCT,low,generated,true
+301,"А можно у водителя на складе перехватить по дороге?",DELIVERY,low,generated,true
+302,"Перехожу в банковское приложение, там сумма ноль",PAYMENT,normal,generated,true
+303,"а скока памяти у него",PRODUCT,normal,generated,true
+304,"подскажите вес с упоковкой",PRODUCT,normal,generated,true
+305,"Мне пункт на вокзале ближе, можно туда перекинуть?",DELIVERY,normal,generated,true
+306,"Вместо запрошенного возврата на карту вы выдали сертификат. Прошу перечислить деньги.",RETURN,high,generated,true
+307,"Штрихкод на сдачу исчез",RETURN,normal,generated,true
+308,"Сохранил адрес дома с ошибкой. Где поправить в личных данных?",ACCOUNT,normal,generated,true
+309,"А если связь в пункте не ловит, как мне там по коду платить?",PAYMENT,normal,generated,true
+310,"не получаеца заплатить сразу",PAYMENT,normal,generated,true
+311,"Груз в пути или ещё у вас?",DELIVERY,normal,generated,true
+312,"Мне бы объединить покупки с двух кабинетов в один",ACCOUNT,normal,generated,true
+313,"Мне по поводу заявки",OTHER,normal,generated,true
+314,"Серьёзно, за доставку дороже самого товара?",DELIVERY,normal,generated,true
+315,"А во двор вы заедете или встречать у шлагбаума?",DELIVERY,low,generated,true
+316,"Пишет, что я уже в системе",ACCOUNT,normal,generated,true
+317,"Почему с меня без спроса взяли за страховку?!",PAYMENT,high,generated,true
+318,"Подходит для индукции?",PRODUCT,low,generated,true
+319,"В карточке два разных состава. Прошу уточнить, содержится ли в продукте арахис.",PRODUCT,normal,generated,true
+320,"трек не обновляется",DELIVERY,normal,generated,true
+321,"Взяла на подарок, не угадала с запахом. Можно отнести назад?",RETURN,normal,generated,true
+322,"Только распаковали аккумулятор, он вздулся и горячий!",PRODUCT,urgent,generated,true
+323,"Вы там все уснули? Четвёртый день без ответа!",OTHER,high,generated,true
+324,"Посылку отдали не мне",DELIVERY,high,generated,true
+325,"Я дома с малышом, передайте чтоб в домофон не звонили",DELIVERY,normal,generated,true
+326,"смска для входа неприходит",ACCOUNT,normal,generated,true
+327,"Как сделать чтоб пароль у сына на планшете не запоминался?",ACCOUNT,normal,generated,true
+328,"сдал два товара денги пришли за один",RETURN,high,generated,true
+329,"Нужна наклейка на возврат",RETURN,normal,generated,true
+330,"Дайте телефон курьера",DELIVERY,normal,generated,true
+331,"Кто оплатит обратный путь?",RETURN,normal,generated,true
+332,"На моих глазах кто-то сменил почту и пароль, отключите чужой вход!",ACCOUNT,urgent,generated,true
+333,"Не узнаю это списание",PAYMENT,high,generated,true
+334,"Чехол идёт в наборе?",PRODUCT,normal,generated,true
+335,"Бухгалтерия обнаружила два списания по одному счёту за март. Нужен акт сверки.",PAYMENT,high,generated,true
+336,"поиск ваще не работет",OTHER,normal,generated,true
+337,"А до чего я в прошлый раз с вашим коллегой договорилась, у вас видно?",OTHER,normal,generated,true
+338,"уберите пажалуста бота",OTHER,normal,generated,true
+339,"Сменить логин где?",ACCOUNT,normal,generated,true
+340,"Простите, а где тут кнопку найти, чтобы вам фото показать?",OTHER,normal,generated,true
+341,"за один заказ сняли два раза, обе опирации вижу в банке",PAYMENT,high,generated,true
+342,"СБП не открывается",PAYMENT,normal,generated,true
+343,"У стула шатается спинка",PRODUCT,normal,generated,true
+344,"Перенесите на вечер",DELIVERY,normal,generated,true
+345,"У меня наушник один молчит, нужны оба для обмена?",RETURN,normal,generated,true
+346,"Вы мне как дадите знать что можно идти забирать?",DELIVERY,normal,generated,true
+347,"Регался ещё на работе, тот ящик давно отключили. Как перепривязать?",ACCOUNT,normal,generated,true
+348,"можна сдать без паспорта?",RETURN,normal,generated,true
+349,"На чеке 3 штуки, я брал две. За что доплатил?",PAYMENT,high,generated,true
+350,"Как убрать рассылку?",OTHER,normal,generated,true
+351,"Есть ли на территории магазина комната матери и ребёнка?",OTHER,low,generated,true
+352,"не отправляется отзвы с фото",OTHER,normal,generated,true
+353,"Прошу удалить дублирующий профиль, созданный при авторизации по номеру телефона.",ACCOUNT,normal,generated,true
+354,"Да заберите вы уже этот стол, он на всю прихожую!",RETURN,normal,generated,true
+355,"оплочено вчера а просит еще",PAYMENT,high,generated,true
+356,"На рост 180 штаны до щиколотки достанут?",PRODUCT,normal,generated,true
+357,"С телефона заходит, с ноутбука ругается на пароль",ACCOUNT,normal,generated,true
+358,"Вы опять снимаете по тысяче каждые пару минут, остановите это!",PAYMENT,urgent,generated,true
+359,"Для въезда на территорию БЦ необходимы данные автомобиля. Пришлите их за сутки до доставки.",DELIVERY,normal,generated,true
+360,"Мне банк пишет, что получатель недоступен",PAYMENT,normal,generated,true
+361,"Прошу указать НДС отдельной строкой в счёте на оплату.",PAYMENT,normal,generated,true
+362,"Я выбрал наличные, водитель с терминалом будет?",PAYMENT,normal,generated,true
+363,"курер сам атменил выезд я ждал весь день",DELIVERY,high,generated,true
+364,"Какой ещё бан?! Я только вчера зарегистрировался",ACCOUNT,high,generated,true
+365,"Вакансии есть?",OTHER,low,generated,true
+366,"Никак не могу принять условия регистрации, галочка не ставится",ACCOUNT,normal,generated,true
+367,"На складе приняли мой возврат 10 мая. Подскажите дату окончания проверки качества.",RETURN,normal,generated,true
+368,"Не грузятся картинки",OTHER,normal,generated,true
+369,"При смене фамилии в личном кабинете нужно ли прикладывать подтверждающий документ?",ACCOUNT,normal,generated,true
+370,"Я кошелёк на кассе забыл, магазин закрывают, позовите кассира срочно!",OTHER,urgent,generated,true
+371,"Как сдать лишнее?",RETURN,normal,generated,true
+372,"Да сколько раз мне вводить этот код от банка?!",PAYMENT,high,generated,true
+373,"Сброс пароля не работает",ACCOUNT,normal,generated,true
+374,"Поменяйте на чёрный",RETURN,normal,generated,true
+375,"У вас есть кто-нибудь кто за рекламу отвечает?",OTHER,normal,generated,true
+376,"У меня два аккаунта",ACCOUNT,normal,generated,true
+377,"Опять сайт лежит",OTHER,high,generated,true
+378,"Принимаете Мир?",PAYMENT,low,generated,true
+379,"Зафиксировано вручение в другом регионе. Прошу уточнить фактическое местонахождение груза.",DELIVERY,high,generated,true
+380,"Шестой день на таможне",DELIVERY,high,generated,true
+381,"Деньги за отказ где?",RETURN,high,generated,true
+382,"Купил в другом городе по пути домой. В своём смогу вернуть?",RETURN,normal,generated,true
+383,"не праходит мир",PAYMENT,normal,generated,true
+384,"Где выход из профиля?",ACCOUNT,normal,generated,true
+385,"Тут у вас администратор бывает? У меня жалоба на сотрудника",OTHER,normal,generated,true
+386,"Нужен чек в PDF",PAYMENT,normal,generated,true
+387,"Чек утерян, как вернуть?",RETURN,normal,generated,true
+388,"С карты ушло всё до копейки, хотя был выбран платёж частями",PAYMENT,high,generated,true
+389,"как связатся с вами",OTHER,normal,generated,true
+390,"помогите пожалуйста",OTHER,normal,generated,true
+391,"Экран весь в полосках",PRODUCT,normal,generated,true
+392,"А это точно та же модель что на видео в отзывах?",PRODUCT,normal,generated,true
+393,"Хотим провести у вас в магазине съёмку для местного журнала. С кем согласовать дату?",OTHER,normal,generated,true
+394,"Не тот индекс указал",DELIVERY,normal,generated,true
+395,"Обмен одобрили и пропали",RETURN,high,generated,true
+396,"скинте повторно счет на ип",PAYMENT,normal,generated,true
+397,"вазон пришол без дна",PRODUCT,normal,generated,true
+398,"Это натуральная кожа?",PRODUCT,normal,generated,true
+399,"Подскажите, включён ли подъём до квартиры в указанную стоимость доставки кухни?",DELIVERY,normal,generated,true
+400,"Помню только ник, как теперь к себе попасть?",ACCOUNT,normal,generated,true
+401,"Как дозвониться до вас?",OTHER,normal,generated,true
+402,"Есть сдача с пяти тысяч?",PAYMENT,normal,generated,true
+403,"Срок истёк, товара нет",DELIVERY,high,generated,true
+404,"нехватает колесика у тумбы",PRODUCT,normal,generated,true
+405,"Синий ещё есть?",PRODUCT,normal,generated,true
+406,"У вас карта с иностранным номером привяжется?",PAYMENT,normal,generated,true
+407,"Можно мне курьера на завтра за этими коробками, хочу всё сдать",RETURN,normal,generated,true
+408,"Мне бы отзыв свой поправить, там фото вверх ногами",OTHER,normal,generated,true
+409,"Нужна куртка как на фото у вас на главной, какой там артикул?",PRODUCT,normal,generated,true
+410,"када будет в пвз",DELIVERY,normal,generated,true
+411,"Как так, на фото дуб, а вживую рыжий пластик?",PRODUCT,normal,generated,true
+412,"Оплачу сейчас, а чек можно оформить на фирму?",PAYMENT,normal,generated,true
+413,"Фамилия у меня другая",ACCOUNT,normal,generated,true
+414,"Сколько дней на хранение?",DELIVERY,normal,generated,true
+415,"не могу атследить отправление",DELIVERY,normal,generated,true
+416,"Чек на почту не пришёл",PAYMENT,normal,generated,true
+417,"аааа ну что такое",OTHER,normal,generated,true
+418,"Пятый раз прохожу капчу для входа, издеваетесь?",ACCOUNT,normal,generated,true
+419,"плед порван прям по шву, заметил тока дома",PRODUCT,normal,generated,true
+420,"Забыл пароль, как быть?",ACCOUNT,normal,generated,true
+421,"Самолёт через два часа, водитель уехал с моим чемоданом. Срочно свяжитесь с ним!",DELIVERY,urgent,generated,true
+422,"Состав подскажите",PRODUCT,low,generated,true
+423,"Завтра на Сенной обычный график или сокращённый?",OTHER,low,generated,true
+424,"При оплате через браузер после подтверждения отображается ошибка 504. Уточните статус операции.",PAYMENT,normal,generated,true
+425,"Куда нести брак?",RETURN,normal,generated,true
+426,"Кабинет заблокирован",ACCOUNT,high,generated,true
+427,"Подскажите, действует ли скидка для постоянных клиентов в розничной сети?",OTHER,normal,generated,true
+428,"слетела учотка",ACCOUNT,normal,generated,true
+429,"Мне каждый раз по новой входить надо, так и должно быть?",ACCOUNT,normal,generated,true
+430,"В Крым шлёте?",DELIVERY,low,generated,true
+431,"До какого времени надо успеть внести деньги?",PAYMENT,normal,generated,true
+432,"Месяц как принял курьер, где мои пять тысяч?!",RETURN,high,generated,true
+433,"Отвязать старую симку",ACCOUNT,normal,generated,true
+434,"Набор приехал без креплений. Они вообще идут с ним?",PRODUCT,normal,generated,true
+435,"Можно на дачу привезти?",DELIVERY,normal,generated,true
+436,"Пропала история покупок",ACCOUNT,high,generated,true
+437,"платеж в обработке с утра",PAYMENT,normal,generated,true
+438,"Банк отклонил перевод",PAYMENT,normal,generated,true
+439,"В описании указано пять насадок, фактически их четыре. Проверьте комплектацию данной модели.",PRODUCT,normal,generated,true
+440,"Перезвоните мне",OTHER,normal,generated,true
+441,"в личном кабинете чужое иммя",ACCOUNT,normal,generated,true
+442,"платёж прошёл у вас?",PAYMENT,normal,generated,true
+443,"Меня слышно?",OTHER,normal,generated,true
+444,"По семейным обстоятельствам не смогу принять заказ 16 числа. Ближайшая удобная дата для меня 20-е.",DELIVERY,normal,generated,true
+445,"а с киви кошелка принимаете",PAYMENT,normal,generated,true
+446,"Из двух мест по накладной возвращаю одно. Как указать это в заявлении?",RETURN,normal,generated,true
+447,"Заказ будет получать другой человек. Прошу заранее списать сумму с привязанной карты.",PAYMENT,normal,generated,true
+448,"не пришол код от ячейки",DELIVERY,normal,generated,true
+449,"Не вижу кнопку оплаты",PAYMENT,normal,generated,true
+450,"У вас этот же чай только листовой бывает?",PRODUCT,normal,generated,true
+451,"Про бутылку нигде не сказано, протекает если в сумку положить?",PRODUCT,low,generated,true
+452,"Где ваш офис?",OTHER,low,generated,true
+453,"когда будет отгрузка",DELIVERY,normal,generated,true
+454,"Меняете уценёнку?",RETURN,low,generated,true
+455,"Для восстановления доступа требуется подтверждение по старому номеру. Предложите другой способ.",ACCOUNT,normal,generated,true
+456,"достафка в область платная?",DELIVERY,normal,generated,true
+457,"Пришла половина заказа. Остальное каким рейсом летит?",DELIVERY,normal,generated,true
+458,"Обмен без коробки возможен?",RETURN,low,generated,true
+459,"Ссылка на конкурс ведёт на пустую страницу",OTHER,normal,generated,true
+460,"Вот засада, уже карту другую взяла, всё равно отказ",PAYMENT,normal,generated,true
+461,"где вводить цыфры с оборота",PAYMENT,normal,generated,true
+462,"Повторите платёжную ссылку",PAYMENT,normal,generated,true
+463,"Всё уже оплачено. Когда коробки ко мне поедут?",DELIVERY,normal,generated,true
+464,"Опять «не оплачен»! Мне теперь выписку из банка везти?",PAYMENT,high,generated,true
+465,"Остались ботинки 39-го?",PRODUCT,normal,generated,true
+466,"Есть вариант без меха?",PRODUCT,normal,generated,true
+467,"Предусмотрен ли вход для нескольких сотрудников под одной учётной записью организации?",ACCOUNT,low,generated,true
+468,"Не вернули всю сумму",RETURN,high,generated,true
+469,"Что за ерунда, после восстановления пароля все заказы чужие!",ACCOUNT,high,generated,true
+470,"Где вводить промокод?",OTHER,normal,generated,true
+471,"Не доложили ремешок",PRODUCT,normal,generated,true
+472,"заказал не туда, отмените пожалуста",OTHER,normal,generated,true
+473,"Как сменить аватарку?",ACCOUNT,low,generated,true
+474,"Случайно ткнул доставку сегодня, дома никого нет",DELIVERY,normal,generated,true
+475,"Я на больничном, как продлить срок чтоб сдать ботинки?",RETURN,normal,generated,true
+476,"Код входа просрочен",ACCOUNT,normal,generated,true
+477,"Мне бы понять, влезет ли сюда лист А4 не сгибая",PRODUCT,normal,generated,true
+478,"Уже хватит переносить на завтра, скажите реальную дату",DELIVERY,high,generated,true
+479,"На упаковке с детским питанием срок годности истёк в прошлом месяце. Номер партии сохранился.",PRODUCT,high,generated,true
+480,"Меня интересует наличие сорока экземпляров книги в одинаковом переплёте.",PRODUCT,normal,generated,true
+481,"Плачу с маминой карты, ей код придёт?",PAYMENT,normal,generated,true
+482,"Есть такой же пенал для левшей?",PRODUCT,normal,generated,true
+483,"После оформления заявки на участие в акции мне не пришло подтверждение. Проверьте регистрацию в розыгрыше.",OTHER,normal,generated,true
+484,"обещали вернут в пятницу где деньги",RETURN,high,generated,true
+485,"есть зиленый в наличии?",PRODUCT,normal,generated,true
+486,"Третий отказ! Что вам ещё снять на видео для возврата?!",RETURN,high,generated,true
+487,"Передумала сдавать, как отозвать заявку?",RETURN,normal,generated,true
+488,"Рукава короткие. Есть вариант махнуть на размер больше?",RETURN,normal,generated,true
+489,"Пломба на месте, только пакет вскрыт. Обменяете?",RETURN,low,generated,true
+490,"У вас в муке моль, это вообще как?!",PRODUCT,high,generated,true
+491,"Коробку открыл — у кроссовок шнурки разного цвета",PRODUCT,normal,generated,true
+492,"Сняли лишние 500 р",PAYMENT,high,generated,true
+493,"забыла с какои почты заходила",ACCOUNT,normal,generated,true
+494,"скока ждать ответа",OTHER,normal,generated,true
+495,"Ошибка при регистрации",ACCOUNT,normal,generated,true
+496,"указал не тот телефн при создании учётки",ACCOUNT,normal,generated,true
+497,"Деньги пойдут туда же откуда платил или вводить реквизиты?",RETURN,normal,generated,true
+498,"Да что с этим приложением, само закрывается каждые две минуты!",OTHER,normal,generated,true
+499,"Можно ли отправить товар до почтового отделения в посёлке? Посылки туда привозят по четвергам.",DELIVERY,low,generated,true
+500,"потерял квитнацию можно копию",PAYMENT,normal,generated,true
+501,"Как же достали ваши акции по смс!",OTHER,normal,generated,true
+502,"У обмена есть крайний срок?",RETURN,low,generated,true
+503,"У меня после обновления меню на английском, как вернуть русский?",OTHER,normal,generated,true
+504,"Уточните внутренний диаметр резьбы у переходника, в описании указан только внешний.",PRODUCT,low,generated,true
+505,"Мне в магазине нагрубили при ребёнке. Дайте контакты руководителя!",OTHER,high,generated,true
+506,"Замените пункт выдачи",DELIVERY,normal,generated,true
+507,"обен на другой цвет возможен?",RETURN,normal,generated,true
+508,"Добавила по ошибке лишнюю позицию, как её из заказа убрать?",OTHER,normal,generated,true
+509,"Переслать бы в другой город, пока ещё не собрали",DELIVERY,normal,generated,true
+510,"Кофе горчит сильнее обычного. Состав поменяли?",PRODUCT,normal,generated,true
+511,"Заявку отклонили без причин",RETURN,high,generated,true
+512,"Прошу возместить стоимость покупки на новые реквизиты в связи с закрытием счёта.",RETURN,normal,generated,true
+513,"вернте хотя бы за разбитые банки",RETURN,normal,generated,true
+514,"Предоплата обязательна?",PAYMENT,low,generated,true
+515,"Когда ждать возмещение?",RETURN,normal,generated,true
+516,"Работаем по договору с отсрочкой. Можно выставить единый счёт за неделю?",PAYMENT,low,generated,true
+517,"Не хочу получать пуши по ночам, куда нажать?",OTHER,normal,generated,true
+518,"помогите сменить адресс пока не поздно",DELIVERY,normal,generated,true
+519,"Товар с витрины?",PRODUCT,normal,generated,true
+520,"Попросил дочку помочь, теперь всё работает, закрывайте заявку",OTHER,normal,generated,true
+521,"Наличку берёте?",PAYMENT,low,generated,true
+522,"как оформить вазврат через сайт",RETURN,normal,generated,true
+523,"заказ опаздывает уже третий ден",DELIVERY,normal,generated,true
+524,"пачему пароль не подходит",ACCOUNT,normal,generated,true
+525,"А почему пакет с носками везут дольше чем шкаф?",DELIVERY,normal,generated,true
+526,"Код из письма вставляю сразу, а он как будто старый",ACCOUNT,normal,generated,true
+527,"Чат завис",OTHER,normal,generated,true
+528,"Это за пару или штуку?",PRODUCT,low,generated,true
+529,"Ну и зачем мне скидка? Замените чайник, он течёт!",RETURN,normal,generated,true
+530,"Какая у него мощность?",PRODUCT,low,generated,true
+531,"Заказ отменили сами, а деньги уже неделю у вас. Когда отдадите?",RETURN,high,generated,true
+532,"Ох, ввела код и всё сначала. Я когда-нибудь попаду в кабинет?",ACCOUNT,normal,generated,true
+533,"Оплачено, а счёт висит",PAYMENT,high,generated,true
+534,"Корзина пропала",OTHER,normal,generated,true
+535,"Треснуло стекло у духовки",PRODUCT,high,generated,true
+536,"По карте машина уже час у соседнего дома. Что там?",DELIVERY,high,generated,true
+537,"Почту можно не указывать?",ACCOUNT,low,generated,true
+538,"Я вас с обеда у окна жду, где машина?!",DELIVERY,high,generated,true
+539,"Человека в чат можно?",OTHER,normal,generated,true
+540,"Посылка потерялась, лучше верните на карту, новую не высылайте",RETURN,normal,generated,true
+541,"Рассрочку не одобрили",PAYMENT,normal,generated,true
+542,"Я через соцсеть заходила, теперь её нет. Можно завести пароль?",ACCOUNT,normal,generated,true
+543,"А где вторая посылка?",DELIVERY,normal,generated,true
+544,"Нам нужен будет грузчик, холодильник тяжёлый",DELIVERY,normal,generated,true
+545,"Подлежит ли обмену постельное бельё в невскрытой заводской упаковке?",RETURN,low,generated,true
+546,"Профиль чужой открылся",ACCOUNT,high,generated,true
+547,"Фото не совпадает с цветом",PRODUCT,normal,generated,true
+548,"Есть беспроцентный кредит?",PAYMENT,low,generated,true
+549,"А я могу перенести на другую симку всё вместе с заказами?",ACCOUNT,normal,generated,true
+550,"куда делись баллы за пакупку",OTHER,normal,generated,true
+551,"Дайте адрес для возврата",RETURN,normal,generated,true
+552,"Отмените заказ целиком",OTHER,normal,generated,true
+553,"Получил уведомление об авторизации из другой страны. Прошу проверить активные сеансы.",ACCOUNT,high,generated,true
+554,"Есть вход через Яндекс?",ACCOUNT,low,generated,true
+555,"Курьер далеко ещё?",DELIVERY,normal,generated,true
+556,"В пачке на три штуки меньше",PRODUCT,normal,generated,true
+557,"Замените 42 на 44",RETURN,normal,generated,true
+558,"как зайти если симка утерена",ACCOUNT,normal,generated,true
+559,"Молния заедает",PRODUCT,normal,generated,true
+560,"Не пускает по телефону",ACCOUNT,normal,generated,true
+561,"Сколько стоит самовывоз?",DELIVERY,low,generated,true
+562,"На новой сковородке чёрное пятно, это нормально?",PRODUCT,normal,generated,true
+563,"Пахнет горелым пластиком, всего один раз включили",PRODUCT,high,generated,true
+564,"Через 20 минут истечёт срок возврата, а код недействителен. Помогите сейчас!",RETURN,urgent,generated,true
+565,"пришлите бланк на заменну",RETURN,normal,generated,true
+566,"Мне бы номер накладной",DELIVERY,normal,generated,true
+567,"Где найти размерную сетку?",PRODUCT,low,generated,true
+568,"Я уже фотки брака скинула, как теперь заказать замену?",RETURN,normal,generated,true
+569,"Как можно было оставить посылку под дождём у калитки без звонка?",DELIVERY,high,generated,true
+570,"Мы хотим у вас продавать свечи, кому написать?",OTHER,normal,generated,true
+571,"от какова возраста игрушка",PRODUCT,normal,generated,true
+572,"Карту не даёт выбрать",PAYMENT,normal,generated,true
+573,"Спасибо, разобрался",OTHER,low,generated,true
+574,"эта куртка маломерит каг поменять",RETURN,normal,generated,true
+575,"Вы в праздники развозите?",DELIVERY,low,generated,true
+576,"Хочу сдать кеды",RETURN,normal,generated,true
+577,"На кассе можно телефоном приложить?",PAYMENT,low,generated,true
+578,"А плед примут обратно?",RETURN,normal,generated,true
+579,"Дважды пробили молоко",PAYMENT,high,generated,true
+580,"У меня в профиле вдруг поменялась дата рождения и город. Кто это сделал?",ACCOUNT,high,generated,true
+581,"Потерял доступ к почте",ACCOUNT,normal,generated,true
+582,"Как платить по QR?",PAYMENT,low,generated,true
+583,"Как закинуть часть с бонусного счёта, а остаток с карты?",PAYMENT,normal,generated,true
+584,"С телефона в каталоге вместо цен прочерки, у всех так?",OTHER,normal,generated,true
+585,"По фото стул вроде складной, по факту так?",PRODUCT,normal,generated,true
+586,"Как удалить учётку?",ACCOUNT,normal,generated,true
+587,"В каком разделе смотреть, дошла ли моя посылка с возвратом?",RETURN,normal,generated,true
+588,"сколько до Омска?",DELIVERY,normal,generated,true
+589,"У новой сумки за день обе ручки оторвались!",PRODUCT,high,generated,true
+590,"У меня смена до девяти, оставьте у охраны",DELIVERY,normal,generated,true
+591,"зарегестрироваться где?",ACCOUNT,normal,generated,true
+592,"При попытке загрузить снимок в чат появляется сообщение о превышении размера файла. Какой лимит?",OTHER,normal,generated,true
+593,"добрый вечер",OTHER,low,generated,true
+594,"Когда начислят баллы?",OTHER,normal,generated,true
+595,"А ширина какая?",PRODUCT,low,generated,true
+596,"До скольки вы открыты?",OTHER,low,generated,true
+597,"Куда вписать подъезд?",DELIVERY,normal,generated,true
+598,"Извините, но это какой-то кошмар. После душа всё полотенце на мне ворсом осталось",PRODUCT,normal,generated,true
+599,"Не могу создать профиль",ACCOUNT,normal,generated,true
+600,"Чайник странно гудит",PRODUCT,normal,generated,true
+601,"штрихкод бонусной карт не читается",OTHER,normal,generated,true
+602,"Приходят уведомления о входах одно за другим. Закройте все подключения, пока я меняю пароль!",ACCOUNT,urgent,generated,true
+603,"При попытке внести очередной взнос сервис сообщает об отсутствии договора. Как оплатить в срок?",PAYMENT,normal,generated,true
+604,"Кто у вас главный?",OTHER,low,generated,true
+605,"Вам нужны упаковщики?",OTHER,low,generated,true
+606,"Истёк токен входа",ACCOUNT,normal,generated,true
+607,"Какой класс защиты от воды?",PRODUCT,low,generated,true
+608,"Заявление о розыске принято две недели назад. Есть ли ответ от транспортной компании?",DELIVERY,high,generated,true
+609,"Списали после отмены",PAYMENT,high,generated,true
+610,"По выходным работаете?",OTHER,low,generated,true
+611,"Седьмой раз сканирую этот код, ну хоть бы что",PAYMENT,normal,generated,true
+612,"Заказ уже в моём городе?",DELIVERY,normal,generated,true
+613,"Только пароль придумал, а он уже «использовался ранее». Да как так?",ACCOUNT,normal,generated,true
+614,"раскладушка до скольки киллограм",PRODUCT,normal,generated,true
+615,"Придумаю ник сам?",ACCOUNT,low,generated,true
+616,"А войти теми же данными, что для магазина, на форуме получится?",ACCOUNT,normal,generated,true
+617,"Никак не получается указать двойную фамилию при регистрации, дефис не принимает",ACCOUNT,normal,generated,true
+618,"отправила назад а трек патеряла",RETURN,normal,generated,true
+619,"А можно у вас расплатиться картой рассрочки Халва?",PAYMENT,low,generated,true
+620,"Войти без СМС реально?",ACCOUNT,normal,generated,true
+621,"Будет какой-то звонок заранее или сразу у двери окажетесь?",DELIVERY,normal,generated,true
+622,"двухфакторка не пропускает после смени телефона",ACCOUNT,normal,generated,true
+623,"На рост 164 что выбрать?",PRODUCT,low,generated,true
+624,"В чеке вместо колонок пробили услугу. Как мне это в авансовый отчёт прикладывать?",PAYMENT,normal,generated,true
+625,"Я понять не могу, тут с симкой часы или им телефон всё время нужен?",PRODUCT,normal,generated,true
+626,"Пароль забылся напрочь",ACCOUNT,normal,generated,true
+627,"Где мой акт о возврате?",RETURN,normal,generated,true
+628,"Можете один раз по телефону объяснить? Я с чатом этим не разберусь",OTHER,normal,generated,true
+629,"не грузяца отзывы дальше первой страницы",OTHER,normal,generated,true
+630,"Просьба внести ИНН покупателя в чек и выслать исправленный экземпляр на электронную почту.",PAYMENT,normal,generated,true
+631,"Возврат одобрен в полном объёме. На расчётный счёт поступило на 650 рублей меньше, прошу проверить.",RETURN,high,generated,true
+632,"На флаконе и на коробке разные сроки годности. Прошу дать пояснение по качеству товара.",PRODUCT,high,generated,true
+633,"Мы на коляске ездим, этот чехол на такие колёса натянется?",PRODUCT,normal,generated,true
+634,"Дайте реквизиты кассы",PAYMENT,normal,generated,true
+635,"Вышибает при авторизации",ACCOUNT,normal,generated,true
+636,"Можно сдать в другом ПВЗ?",RETURN,normal,generated,true
+637,"Мой личный номер прямо в отзыве высветился, скройте его пожалуйста!",OTHER,high,generated,true
+638,"Хочу отозвать возврат",RETURN,normal,generated,true
+639,"От вас до банка уже ушёл перевод за сданную обувь? Банк просит дату",RETURN,normal,generated,true
+640,"Мне приходит подтверждение на смену почты, я ничего не меняла. Как это запретить?",ACCOUNT,high,generated,true
+641,"не выхдит зайти по qr",ACCOUNT,normal,generated,true
+642,"До оплаты бронь держится?",PAYMENT,normal,generated,true
+643,"Постамат пустой!",DELIVERY,normal,generated,true
+644,"Мне после вашего звонка оценку предлагали поставить, я случайно единицу ткнул. Исправите?",OTHER,normal,generated,true
+645,"Хочу отозвать запрос на удаление моего профиля. Оформил сегодня утром.",ACCOUNT,normal,generated,true
+646,"Соседка внизу говорит, что был курьер. Он сегодня ещё вернётся?",DELIVERY,normal,generated,true
+647,"Мою учётку взломали",ACCOUNT,high,generated,true
+648,"Этим чайником пользовались, там же накипь на дне!",PRODUCT,high,generated,true
+649,"тока одна ложка в наборе, а ещё две где",PRODUCT,normal,generated,true
+650,"Платёж ушёл от имени жены. Сможете найти по сумме и времени?",PAYMENT,normal,generated,true
+651,"че за списание в час ночи от вас",PAYMENT,high,generated,true
+652,"Стул в разобранном виде?",PRODUCT,normal,generated,true
+653,"Просьба подтвердить совместимость накопителя с ноутбуком серии T14 второго поколения.",PRODUCT,normal,generated,true
+654,"Физической карты с собой нет, с часов платёж пройдёт?",PAYMENT,normal,generated,true
+655,"как увиличить шрифт в приложении",OTHER,normal,generated,true
+656,"где взять чек если почту неправельно написал",PAYMENT,normal,generated,true
+657,"заказал на правую руку, нужна замена на левую. Как аформить?",RETURN,normal,generated,true
+658,"доставку на утро сдвинте пж",DELIVERY,normal,generated,true
+659,"вы в калининград самалетом или поездом?",DELIVERY,normal,generated,true
+660,"Удалял приложение, теперь при входе как с чистого листа. Мой профиль остался?",ACCOUNT,normal,generated,true
+661,"После входа в кабинет организации вижу реквизиты посторонней компании. Прошу восстановить корректный доступ.",ACCOUNT,high,generated,true
+662,"Предоставьте, пожалуйста, регистрационный номер моей претензии от 18 сентября.",OTHER,normal,generated,true
+663,"Надо доплатить 30 рублей, дайте нормальную ссылку без всей суммы",PAYMENT,normal,generated,true
+664,"Машина так и не доехала",DELIVERY,high,generated,true
+665,"На замену есть такой же?",RETURN,normal,generated,true
+666,"Делаю подарок и машинально вписал свой адрес. Как исправить на адрес именинника?",DELIVERY,normal,generated,true
+667,"Можно без рекламы?",OTHER,normal,generated,true
+668,"Хочу привязать карту Мир",PAYMENT,normal,generated,true
+669,"В приложении висит долг за вещь, которую я уже выкупила на кассе",PAYMENT,high,generated,true
+670,"Спасибо, вопрос снят",OTHER,normal,generated,true
+671,"От конечной электрички до нас 7 км грунтовки, доедете?",DELIVERY,low,generated,true
+672,"Поддержка до скольки?",OTHER,normal,generated,true
+673,"Можно ли стирать наполнитель подушки отдельно от съёмного чехла?",PRODUCT,low,generated,true
+674,"Я вам уже отправил товар, только потом увидел, что заявление осталось дома. Что делать?",RETURN,normal,generated,true
+675,"Крем не распечатывала, промахнулась с оттенком, можно поменять?",RETURN,low,generated,true
+676,"Не хватает листов в тетради",PRODUCT,normal,generated,true
+677,"Как закрыть рассрочку сразу?",PAYMENT,normal,generated,true
+678,"неверно вписала падъезд в заказ",DELIVERY,normal,generated,true
+679,"Ввожу номер без восьмёрки как в подсказке, а он всё равно красным горит",ACCOUNT,normal,generated,true
+680,"А в белом корпусе есть?",PRODUCT,normal,generated,true
+681,"Дом мой вообще в другом конце города, зачем посылку туда повезли?",DELIVERY,high,generated,true
+682,"А какой логин потом будет, мой телефон или почта?",ACCOUNT,low,generated,true
+683,"Банк не видит ваш QR",PAYMENT,normal,generated,true
+684,"Нужен новый код на сдачу",RETURN,normal,generated,true
+685,"Не видно мой отзыв",OTHER,normal,generated,true
+686,"Можно ли оформить заказ как гость, а потом подтянуть его в свой профиль?",ACCOUNT,normal,generated,true
+687,"Сколько берёт банк сверху?",PAYMENT,low,generated,true
+688,"тест связи 123",OTHER,normal,generated,true
+689,"Как упаковать посуду назад?",RETURN,normal,generated,true
+690,"Я уже все автобусы на картинке отметил, почему не пускаете дальше при регистрации?",ACCOUNT,normal,generated,true
+691,"Мех отстёгивается?",PRODUCT,low,generated,true
+692,"куда делись тавары из избранного",OTHER,normal,generated,true
+693,"Существуют ли ограничения по обмену товара с именной гравировкой?",RETURN,low,generated,true
+694,"Снять заказ с брони",OTHER,normal,generated,true
+695,"Я уже домой вернулась, а по карте заказ опять везут на работу",DELIVERY,high,generated,true
+696,"Терминал работает в ПВЗ?",PAYMENT,normal,generated,true
+697,"Вы издеваетесь, только что на кассе всё оплатил, а мне ещё и долг выставили!",PAYMENT,high,generated,true
+698,"розмер по бирке как у вас на сайте?",PRODUCT,normal,generated,true
+699,"Сайт на планшете расползается, половина кнопок за экраном",OTHER,normal,generated,true
+700,"Где мой электронный чек?",PAYMENT,normal,generated,true
+701,"Платил с другого номера",PAYMENT,normal,generated,true
+702,"Удалите мои данные",ACCOUNT,normal,generated,true
+703,"случайно зделал второй кабинет",ACCOUNT,normal,generated,true
+704,"У меня доступен только возврат, а как запросить замену?",RETURN,normal,generated,true
+705,"Подскажите, куда направить предложение по организации корпоративного мероприятия в вашем магазине.",OTHER,normal,generated,true
+706,"Это мини или полная версия?",PRODUCT,normal,generated,true
+707,"Покупка в подарок. Где отключить бумажный чек в пакете, электронного достаточно",PAYMENT,normal,generated,true
+708,"По моему треку едет чужой заказ в Сочи, а мой где?",DELIVERY,normal,generated,true
+709,"Не тянет пылесос",PRODUCT,normal,generated,true
+710,"Можно всю корзину жене отправить одной ссылкой? Она там сама повыбирает",OTHER,normal,generated,true
+711,"Как мне доказывать, что аккаунт мой, если до живого человека без авторизации не добраться?!",ACCOUNT,high,generated,true
+712,"Нужна копия документа о приёме товара от покупателя. Возврат сдавали 12 числа.",RETURN,normal,generated,true
+713,"как перерегестрировать кабинет на себя",ACCOUNT,normal,generated,true
+714,"Кассир при всех начал на меня кричать. Я хочу поговорить с директором!",OTHER,high,generated,true
+715,"Оставьте коробки за воротами, там под навесом сухо",DELIVERY,normal,generated,true
+716,"Нет кнопки регистрации",ACCOUNT,normal,generated,true
+717,"А есть фотка этого стола в разложенном виде рядом с человеком?",PRODUCT,normal,generated,true
+718,"Какой пункт в причинах выбрать, если просто разонравилось?",RETURN,normal,generated,true
+719,"На старом телефоне приложение открывается само. Как узнать, под чем я там вошёл?",ACCOUNT,normal,generated,true
+720,"У нас сломался пандус перед входом в ваш филиал. Передайте заявку ответственному за здание.",OTHER,normal,generated,true
+721,"Доступна ли регистрация с адресом электронной почты в домене .рф?",ACCOUNT,low,generated,true
+722,"Отказалась, чек возврата где?",RETURN,normal,generated,true
+723,"Для подтверждения личности мне предложено ввести код из приложения. Доступ к устройству утерян. Как быть?",ACCOUNT,normal,generated,true
+724,"Можно разбить на 4 взноса?",PAYMENT,normal,generated,true
+725,"Заберёте матрас назад?",RETURN,normal,generated,true
+726,"Фамилия не сохраняется",ACCOUNT,normal,generated,true
+727,"Письмо активации пустое",ACCOUNT,normal,generated,true
+728,"Просьба согласовать интервал доставки оборудования с 10 до 12 в любой рабочий день.",DELIVERY,normal,generated,true
+729,"Мне бы забрать обе части в один день, дождётесь пока вторая приедет?",DELIVERY,normal,generated,true
+730,"Доставка бывает ночью?",DELIVERY,low,generated,true
+731,"цена за 100 грам или за пачку",PRODUCT,normal,generated,true
+732,"Неделя прошла, блокировку обещали на сутки!",ACCOUNT,high,generated,true
+733,"Когда будет следующая акция на школьные товары, уже известно?",OTHER,normal,generated,true
+734,"Где найти карту маршрута?",DELIVERY,normal,generated,true
+735,"Уже минут пять кнопка «Отправить код повторно» серая, долго ещё?",ACCOUNT,normal,generated,true
+736,"В какой момент мои 990 рублей превратились в 1990?!",PAYMENT,high,generated,true
+737,"Сейчас опять пытаются списать 18 тысяч с моей карты! Отключите её у себя!",PAYMENT,urgent,generated,true
+738,"Куда исчезла заявка на обмен?",RETURN,high,generated,true
+739,"Сколько можно проверять одну рубашку? Когда будет решение по возврату?",RETURN,high,generated,true
+740,"А за два заказа курьеру можно одной суммой отдать?",PAYMENT,normal,generated,true
+741,"где мой трек намбер, письмо удалила",DELIVERY,normal,generated,true
+742,"деньги обещаны но досих пор нет зачисления",RETURN,high,generated,true
+743,"Свечка с запахом?",PRODUCT,low,generated,true
+744,"придут ли еще в продажу зонтты",PRODUCT,normal,generated,true
+745,"У вас сейчас сбой?",OTHER,normal,generated,true
+746,"это что за коммисия 150р сверху?",PAYMENT,normal,generated,true
+747,"У меня духовка узкая, противень по ручкам сколько сантиметров?",PRODUCT,normal,generated,true
+748,"В заявке указана неверная причина возврата. Можно ли исправить её до передачи посылки перевозчику?",RETURN,normal,generated,true
+749,"Канистра на боку в коробке лежала, вся жидкость вытекла",PRODUCT,normal,generated,true
+750,"На банке сверху выбито число. Это до какого или когда сделали?",PRODUCT,normal,generated,true
+751,"К электрозарядке на парковке как подъехать, там шлагбаум?",OTHER,low,generated,true
+752,"Где хранится мой адрес?",ACCOUNT,normal,generated,true
+753,"платил картой а пишет налчными",PAYMENT,normal,generated,true
+754,"Сказали, что на мой адрес только по средам. А на соседнюю улицу так же?",DELIVERY,normal,generated,true
+755,"Сын натыкал всякого, заказ в сборке. Успеете его отменить?",OTHER,normal,generated,true
+756,"Кто сменил мой логин?",ACCOUNT,high,generated,true
+757,"Да что мне с вашими баллами делать, я хочу вернуть свои деньги!",RETURN,normal,generated,true
+758,"Опоздаю к приезду курьера",DELIVERY,normal,generated,true
+759,"Слово «дом» в сохранённом адресе хочу заменить на «родители». Как это сделать?",ACCOUNT,normal,generated,true
+760,"вы тут ваще живые, час тишины уже",OTHER,normal,generated,true
+761,"где изменить данные учетки я их не нашол",ACCOUNT,normal,generated,true
+762,"Через полчаса уезжаю на вахту, у стойки отказывают в возврате из-за кода. Помогите!",RETURN,urgent,generated,true
+763,"Комплект без болтов пришёл",PRODUCT,normal,generated,true
+764,"отказался на касе где посмотреть срок выплаты",RETURN,normal,generated,true
+765,"Вскрыла заказ, у нового телефона в галерее чьи-то фото. Его уже продавали?",PRODUCT,high,generated,true
+766,"Перевод потерялся, банк отправил вам деньги, а в заказе долг",PAYMENT,high,generated,true
+767,"Баллы и карта вместе можно?",PAYMENT,normal,generated,true
+768,"Монетами расплатиться можно?",PAYMENT,low,generated,true
+769,"А деньги за пересылку?",RETURN,normal,generated,true
+770,"У кармана молния настоящая или для красоты пришита?",PRODUCT,normal,generated,true
+771,"Хотим заказать подарочные карты для коллектива. С кем обсудить индивидуальный дизайн?",OTHER,normal,generated,true
+772,"Как попасть в свой профиль?",ACCOUNT,normal,generated,true
+773,"не идет оплата в мобильном приложени",PAYMENT,normal,generated,true
+774,"Пустая корзина опять",OTHER,normal,generated,true
+775,"куда саобщить про ошибку на сайте",OTHER,normal,generated,true
+776,"Примете бракованный стул на обмен без ножек?",RETURN,normal,generated,true
+777,"Потерял ссылку на платёж",PAYMENT,normal,generated,true
+778,"Какой же это комплект, если в нём одной простыни на двуспальную кровать нет?",PRODUCT,normal,generated,true
+779,"Левый наушник тише",PRODUCT,normal,generated,true
+780,"Да отключите уже эту музыку на главной, у меня ребёнок проснулся!",OTHER,normal,generated,true
+781,"Я курьера слышу, а он меня нет. Передайте, что я у второго подъезда",DELIVERY,normal,generated,true
+782,"Мне поменяли дату без спроса",DELIVERY,normal,generated,true
+783,"Мне прислали взамен точно такой же брак. Теперь только возврат!",RETURN,high,generated,true
+784,"Хрупкое почтой возите?",DELIVERY,low,generated,true
+785,"Это пятый чат, и я сейчас по новой должен всё рассказывать?!",OTHER,high,generated,true
+786,"Я насчёт жалобы",OTHER,normal,generated,true
+787,"У вас в Белгороде есть магазин или только сайт?",OTHER,normal,generated,true
+788,"Хочу войти по отпечатку",ACCOUNT,normal,generated,true
+789,"дайте живого специалиста",OTHER,normal,generated,true
+790,"Внутри всё рассыпалось",PRODUCT,normal,generated,true
+791,"В кефире плесень",PRODUCT,high,generated,true
+792,"Я уже в двух банках проверил, счёт закрыт! Куда я должен переводить?",PAYMENT,high,generated,true
+793,"сделал возврат не на ту позицю",RETURN,normal,generated,true
+794,"Брал джинсы по акции две по цене одних. Одни велики, хочу обменять только их",RETURN,normal,generated,true
+795,"Письмо от вас странное",OTHER,normal,generated,true
+796,"Подруга покупала со своей карты, а сдавать пойду я. Ей надо со мной идти?",RETURN,normal,generated,true
+797,"Фильтр в цену входит?",PRODUCT,normal,generated,true
+798,"Нам необходимо двадцать светильников из одной партии. Есть такой остаток?",PRODUCT,normal,generated,true
+799,"А по безналу работаете?",PAYMENT,low,generated,true
+800,"На размер меньше поменяете?",RETURN,normal,generated,true
+801,"поменяйти на такую же только длиннее",RETURN,normal,generated,true
+802,"водитель спутал улици и уехал",DELIVERY,normal,generated,true
+803,"У меня пакет с вашего магазина порвался, в обычном чёрном примут вещи обратно?",RETURN,normal,generated,true
+804,"код для востановления уходит левому человеку",ACCOUNT,high,generated,true
+805,"Накладная состоит из трёх мест. В пункте выдали два. Уточните дату поступления третьего.",DELIVERY,normal,generated,true
+806,"Этот шнур ноутбук заряжает или только для передачи файлов?",PRODUCT,low,generated,true
+807,"как мне стереть свой коментарий у вас на сайте",OTHER,normal,generated,true
+808,"Ваш продавец скинул номер карты в чате. Это у вас так оплата устроена?",PAYMENT,normal,generated,true
+809,"Как можно было заблудиться, если я точку на карте поставил?!",DELIVERY,high,generated,true
+810,"Код приходит на старую сим",ACCOUNT,normal,generated,true
+811,"можно к вам на стажеровку",OTHER,normal,generated,true
+812,"Мне по заказу 8129",OTHER,normal,generated,true
+813,"Вчера висело «на сборке», сейчас «создан». Это я зря уже на пункт собрался?",DELIVERY,normal,generated,true
+814,"На входе висит объявление про переезд. Куда вы переезжаете?",OTHER,normal,generated,true
+815,"По звонку я выхожу, а водитель уже уехал, это как понимать?",DELIVERY,high,generated,true
+816,"Мы на днях уезжаем, можно как-то ускорить обмен чемодана?",RETURN,normal,generated,true
+817,"Заберу сам, отмените выезд",DELIVERY,normal,generated,true
+818,"Книги принимают обратно?",RETURN,low,generated,true
+819,"высата вместе с крышкой какая",PRODUCT,normal,generated,true
+820,"Вы бы видели, как подо мной ножка стула сложилась. Это на второй день!",PRODUCT,high,generated,true
+821,"Откуда в кедах песок?! Они вроде как новые",PRODUCT,normal,generated,true
+822,"ой не туда написал",OTHER,normal,generated,true
+823,"Каталог пуст в браузере",OTHER,normal,generated,true
+824,"В магазине на Невском ещё осталась коричневая краска номер 6?",PRODUCT,normal,generated,true
+825,"Доступ заморозили",ACCOUNT,normal,generated,true
+826,"Как добавить вторую почту?",ACCOUNT,normal,generated,true
+827,"Отвяжите гугл от профиля",ACCOUNT,normal,generated,true
+828,"При выгрузке моих данных обнаружила устаревшие паспортные сведения. Где их обновить?",ACCOUNT,normal,generated,true
+829,"отклоняет платёж изза лимита как разделить",PAYMENT,normal,generated,true
+830,"заказ неделю катается меж двумя складами, разберитес",DELIVERY,high,generated,true
+831,"Денежные средства зарезервированы дважды. Один из платежей прошу аннулировать до списания.",PAYMENT,high,generated,true
+832,"Переплата за экспресс ради завтрашнего дня? Он мне сегодня нужен!",DELIVERY,normal,generated,true
+833,"Как долго хранятся записи чатов с поддержкой?",OTHER,low,generated,true
+834,"Сломался шкафчик выдачи",DELIVERY,high,generated,true
+835,"Как указать доставку на проходную завода, если у неё нет номера дома?",DELIVERY,normal,generated,true
+836,"В наличии левый угол?",PRODUCT,normal,generated,true
+837,"У меня только крупные купюры",PAYMENT,normal,generated,true
+838,"Стойте, там на двери ошибочно указано «оставить», не оставляйте, у нас кражи в доме!",DELIVERY,urgent,generated,true
+839,"Может проще я разницу доплачу, а вы мне взамен пришлёте с памятью побольше?",RETURN,normal,generated,true
+840,"Для отчётности потребуется подтверждение оплаты по каждой позиции отдельно. Как это оформить?",PAYMENT,normal,generated,true
+841,"Под правую руку подойдёт?",PRODUCT,normal,generated,true
+842,"Продлите бронь в пункте",DELIVERY,normal,generated,true
+843,"Где задать пин для входа?",ACCOUNT,normal,generated,true
+844,"Отправьте в пункт на Южной, там удобнее забрать",DELIVERY,normal,generated,true
+845,"Сумма в чеке завышена",PAYMENT,high,generated,true
+846,"Напишите в мессенджер",OTHER,normal,generated,true
+847,"Украшения можно сдавать?",RETURN,low,generated,true
+848,"Мне при оформлении предлагают кредит, я хочу всю сумму сейчас. Куда нажать?",PAYMENT,normal,generated,true
+849,"Мне вчера девочка в чате дала ссылку, я закрыл и потерял. Можно историю достать?",OTHER,normal,generated,true
+850,"Отказ в оплате по СБП",PAYMENT,normal,generated,true
+851,"В спецификации указана допустимая погрешность в один градус. Два ваших термометра расходятся на пять.",PRODUCT,normal,generated,true
+852,"немогу подтвердить емайл",ACCOUNT,normal,generated,true
+853,"ручка тележки не фиксируеться",PRODUCT,normal,generated,true
+854,"До двери за доплату?",DELIVERY,normal,generated,true
+855,"Посылка ушла в другой ПВЗ",DELIVERY,normal,generated,true
+856,"Как вписать код домофона?",DELIVERY,normal,generated,true
+857,"Купон на скидку сгорел",OTHER,normal,generated,true
+858,"За коробку посуды удержали почти половину при возврате. Объясните расчёт",RETURN,high,generated,true
+859,"Мне уже зачислили за куртку, ещё шарф с ней сдавала. Его посмотрите тоже",RETURN,normal,generated,true
+860,"Как снять видео для отзыва прямо из вашего приложения?",OTHER,normal,generated,true
+861,"Ребёнок потерялся в вашем торговом зале на первом этаже! Срочно позовите администратора!",OTHER,urgent,generated,true
+862,"Кнопки западают",PRODUCT,normal,generated,true
+863,"Сдавал по гарантии пылесос, сказали дадут новый. Когда за ним приходить?",RETURN,normal,generated,true
+864,"Хочу деньги вместо ремонта",RETURN,normal,generated,true
+865,"Потерял талон на возврат",RETURN,normal,generated,true
+866,"Краска сходит на руки",PRODUCT,high,generated,true
+867,"Грузчик у вас есть?",DELIVERY,normal,generated,true
+868,"Вернуть можно по почте?",RETURN,normal,generated,true
+869,"как здать технику на проверку для возврата",RETURN,normal,generated,true
+870,"Пожалуйста, уточните, где в заявлении поставить отметку о возврате предоплаты за сборку.",RETURN,normal,generated,true
+871,"как палучить заказ без телефона в пункте",DELIVERY,normal,generated,true
+872,"Мне на рабочий аккаунт надо зайти, а он автоматом открывает личный",ACCOUNT,normal,generated,true
+873,"Кабель заискрил и оплётка горит, вы что мне продали?!",PRODUCT,urgent,generated,true
+874,"Я перевёл по номеру счёта, но про назначение забыл. Вы поймёте за какой заказ?",PAYMENT,normal,generated,true
+875,"внутри на подкладке разошолся шов",PRODUCT,normal,generated,true
+876,"Платил в рассрочку, сейчас оформил возврат. Следующий платёж отменится сам?",RETURN,normal,generated,true
+877,"Уточните, допускается ли оплата заказа по счёту третьим юридическим лицом.",PAYMENT,low,generated,true
+878,"Пока ждал код банка, страница перезагрузилась. Надо заново платить?",PAYMENT,normal,generated,true
+879,"Взяли ребёнку пазл, собрали, последнего кусочка нет",PRODUCT,normal,generated,true
+880,"Получили вещь назад ещё зимой, а деньги где?!",RETURN,high,generated,true
+881,"Брал раньше точно такие носки, сейчас ощутимо тоньше. Производителя сменили?",PRODUCT,normal,generated,true
+882,"пвз выдает ошибку при сканировани",DELIVERY,normal,generated,true
+883,"При выборе СБП открывается первый попавшийся банк, как поменять на свой?",PAYMENT,normal,generated,true
+884,"расрочка доступна студентам?",PAYMENT,normal,generated,true
+885,"Выставьте счёт повторно",PAYMENT,normal,generated,true
+886,"Кажется, я оставил перчатки в тележке у выхода. К вам их не приносили?",OTHER,normal,generated,true
+887,"Возмещение зависло в банке",RETURN,high,generated,true
+888,"Завтра во сколько ждать?",DELIVERY,normal,generated,true
+889,"У нас закрытая территория. Подскажите, возможна ли разгрузка у центрального входа?",DELIVERY,normal,generated,true
+890,"Пол в анкете обязателен?",ACCOUNT,low,generated,true
+891,"Ало",OTHER,low,generated,true
+892,"На какой склад привезли?",DELIVERY,normal,generated,true
+893,"Не вижу, куда жать, чтобы выйти с компьютера в библиотеке",ACCOUNT,normal,generated,true
+894,"Какая максимальная масса отправления для получения через постамат?",DELIVERY,low,generated,true
+895,"А мне с собой надо доверенность чтоб посылку за начальника получить?",DELIVERY,normal,generated,true
+896,"Сколько лент в пачке?",PRODUCT,low,generated,true
+897,"Заказ скоро соберут?",DELIVERY,normal,generated,true
+898,"Вернули на чужую карту",RETURN,high,generated,true
+899,"Помогите поменять фотографию, обрезает прямо по глазам",ACCOUNT,normal,generated,true
+900,"Подошва скользкая?",PRODUCT,normal,generated,true
+901,"Прошу заменить основной контактный адрес электронной почты, сохранив историю обращений.",ACCOUNT,normal,generated,true
+902,"У вас что, пароль каждый час менять надо? Опять истёк!",ACCOUNT,normal,generated,true
+903,"Где можно скачать правила программы лояльности, действовавшие на дату покупки?",OTHER,normal,generated,true
+904,"На этикетке написано «без орехов», а внутри явно кусочки арахиса. Уточните состав срочно",PRODUCT,high,generated,true
+905,"Сколько возьмёте, если курьеру надо будет меня подождать минут десять?",DELIVERY,normal,generated,true
+906,"Профиль поставили на удаление, я могу до этого выгрузить старые заказы?",ACCOUNT,normal,generated,true
+907,"Уточните, возможна ли оплата по выставленному счёту через отделение банка без открытия счёта.",PAYMENT,normal,generated,true
+908,"Завтра на районе свет отключают. Если автомат не будет работать, где я свою коробку получу?",DELIVERY,normal,generated,true
+909,"Нужна доставка до подъезда",DELIVERY,normal,generated,true
+910,"Другая расцветка взамен есть?",RETURN,normal,generated,true
+911,"Не удаётся завершить регистрацию организации. Система сообщает, что указанный ИНН уже используется.",ACCOUNT,normal,generated,true
+912,"пересорт пришол на что нажать чтоб поменяли",RETURN,normal,generated,true
+913,"Какой у ткани метраж?",PRODUCT,low,generated,true
+914,"случайно зоплатил со счета фирмы как исправить",PAYMENT,normal,generated,true
+915,"Одежда оказалась велика. Через пункт хочу поменять, а ближайший предлагает только вернуть. Это везде так?",RETURN,normal,generated,true
+916,"Подскажите, в каких настройках убрать вход по лицу? Стало по пять раз просить посмотреть в камеру",ACCOUNT,normal,generated,true
+917,"Закончился интернет во время оплаты. Мне можно попробовать ещё раз или сначала проверите?",PAYMENT,normal,generated,true
+918,"Упаковка вакуумная, у меня так свернуть одеяло не получится. Как отправить вам обратно?",RETURN,normal,generated,true
+919,"Нужна доставка до терминала перевозчика в Екатеринбурге. Допускается ли указать номер договора в комментарии?",DELIVERY,normal,generated,true
+920,"В описании указана подсветка, а где у этой клавиатуры она включается?",PRODUCT,normal,generated,true
+921,"здравствуйте а как это",OTHER,normal,generated,true
+922,"Я подписан на вашу группу, где там обещанный промокод за подписку?",OTHER,normal,generated,true
+923,"Когда мне уже ответит кто-нибудь кроме этого бота?!",OTHER,normal,generated,true
+924,"Сменил номер, как войти?",ACCOUNT,normal,generated,true
+925,"У термокружки не закрывается клапан, это у меня одной такая история?",PRODUCT,normal,generated,true
+926,"На батарейках работает?",PRODUCT,low,generated,true
+927,"Почтальон ко мне придёт?",DELIVERY,normal,generated,true
+928,"Долго на складе будет лежать?",DELIVERY,normal,generated,true
+929,"Я заявляла замену на белый, но увидела что белого уже нет. Можете вместо него деньги отдать?",RETURN,normal,generated,true
+930,"Где оплатить сборку?",PAYMENT,normal,generated,true
+931,"Забыл контрольный вопрос",ACCOUNT,normal,generated,true
+932,"До выдачи замены дело так и не дошло, хотя гарантия скоро закончится!",RETURN,high,generated,true
+933,"Допустима ли подача заявления на обмен от лица покупателя по доверенности?",RETURN,low,generated,true
+934,"Если я просто не буду забирать, оплата вернётся сама или заявление писать?",RETURN,normal,generated,true
+935,"Курьер забрал возврат вчера, статус до сих пор «ожидается передача». Подтвердите, что коробка у вас",RETURN,high,generated,true
+936,"Откажусь от одной, возместите?",RETURN,normal,generated,true
+937,"В истории две оплаты подряд",PAYMENT,high,generated,true
+938,"Я к банку телефон не привязывал. Есть способ обойтись без приложения банка при покупке?",PAYMENT,low,generated,true
+939,"Нужен артикул с фото 3",PRODUCT,normal,generated,true
+940,"сделал акаунт с опечаткой в фамилии",ACCOUNT,normal,generated,true
+941,"Срок у счёта какой?",PAYMENT,normal,generated,true
+942,"Подарок тоже надо сдавать?",RETURN,low,generated,true
+943,"Я заказал к свадьбе за месяц, она завтра, а вы даже не отправили!",DELIVERY,high,generated,true
+944,"разблакируйте профиль прошу",ACCOUNT,normal,generated,true
+945,"При оплате вы выбрали за меня сохранённую карту. Как отключить автоматическое списание при оформлении?",PAYMENT,normal,generated,true
+946,"Просим предоставить для публикации адрес и часы работы нового магазина в Воронеже.",OTHER,normal,generated,true
+947,"На сайте вижу цену в рублях, а при списании какая валюта будет? У меня карта в тенге",PAYMENT,normal,generated,true
+948,"У вас есть горячая линия?",OTHER,normal,generated,true
+949,"У меня скидка по карте один процент, у соседа пять, как повысить?",OTHER,normal,generated,true
+950,"Какой там процессор?",PRODUCT,normal,generated,true
+951,"Подтверждение почты зависло",ACCOUNT,normal,generated,true
+952,"Скол на каждой тарелке, все шесть штук! Как вы их упаковывали?",PRODUCT,high,generated,true
+953,"При подтверждении нового номера страница личных данных возвращает ошибку 403. Изменения не сохраняются.",ACCOUNT,normal,generated,true
+954,"сегодня забрал заказ а в приложении пишит что ещё едет",DELIVERY,normal,generated,true
+955,"А можно, чтобы в чате всё время был один и тот же сотрудник? Надоело всё с начала объяснять",OTHER,normal,generated,true
+956,"У меня один номер для семьи. Можно как-то завести ребёнку отдельный профиль на него?",ACCOUNT,normal,generated,true
+957,"После расторжения договора сотрудник сохранил доступ в наш кабинет. Как отозвать его полномочия?",ACCOUNT,high,generated,true
+958,"Действует скидка пенсионерам?",OTHER,low,generated,true
+959,"Набираю номер, а справа флаг другой страны, где его поменять? Зарегистрироваться не получается",ACCOUNT,normal,generated,true
+960,"А какой у этого самоката вес без коробки? Мне его каждый день на пятый этаж тащить",PRODUCT,normal,generated,true
+961,"Хочу печатать для вас наклейки и крафтовые пакеты. Куда прислать образцы?",OTHER,low,generated,true
+962,"Хочу убрать карту из оплаты",PAYMENT,normal,generated,true
+963,"Возможно ли авторизоваться на сайте с помощью учётной записи, созданной в партнёрском приложении?",ACCOUNT,low,generated,true
+964,"Куда вписать счёт для выплат?",RETURN,normal,generated,true
+965,"Постамат на улице или в ТЦ?",DELIVERY,normal,generated,true
+966,"Опять ваша рассылка, я же ещё в марте отписалась!",OTHER,normal,generated,true
+967,"Возврат по гарантии платный?",RETURN,normal,generated,true
+968,"У вас там можно выбрать, платить при выдаче наличкой или картой, а у меня серым подсвечено всё",PAYMENT,normal,generated,true
+969,"Не ждала подвоха, в отслеживании посылка в Минске, а я в Минусинске. Проверьте индекс",DELIVERY,high,generated,true
+970,"Сдвиньте выезд на вторник",DELIVERY,normal,generated,true
+971,"При вскрытии упаковки обнаружены следы эксплуатации инструмента. Фотографии серийного номера и царапин прилагаю.",PRODUCT,high,generated,true
+972,"Можно без отчества в анкете?",ACCOUNT,low,generated,true
+973,"не успел на почту, срок храненя можно добавить?",DELIVERY,normal,generated,true
+974,"Водитель уже забирает коробку, а код на возврат появился для другой вещи. Срочно поправьте!",RETURN,urgent,generated,true
+975,"У вас в поддержке можно на татарском объяснить? Бабушке так будет проще",OTHER,normal,generated,true
+976,"запрос на удаелние профиля где найти",ACCOUNT,normal,generated,true
+977,"Курьер сказал, что у них терминал не работает. Перевёл ему, а в заказе долг. Что теперь?",PAYMENT,high,generated,true
+978,"Как распечатать ярлык назад?",RETURN,normal,generated,true
+979,"я писал вчира номер обращения не дали",OTHER,normal,generated,true
+980,"Заказ на двоих, мы с подругой на кассе сможем каждая за своё заплатить?",PAYMENT,normal,generated,true
+981,"Какого чёрта мне сменили постамат на другой конец района?",DELIVERY,normal,generated,true
+982,"какой щас остаток по артиклу 466",PRODUCT,normal,generated,true
+983,"А через СДЭК можно?",DELIVERY,low,generated,true
+984,"Весь узел сдавать или поменяете только сломанную деталь?",RETURN,normal,generated,true
+985,"Только что незнакомый человек добавил к моему профилю свой телефон. Отключите его сейчас!",ACCOUNT,urgent,generated,true
+986,"Нужны джинсы на высокий рост. Где у вас смотреть длину по внутреннему шву?",PRODUCT,normal,generated,true
+987,"На ноуте у меня остался открытым кабинет, а ноут сейчас в ремонте. Как всё закрыть дистанционно?",ACCOUNT,normal,generated,true
+988,"При входе нужен паспорт?",ACCOUNT,low,generated,true
+989,"Второй заказ оформил чисто проверить цену и нечаянно подтвердил. Снимите его, будьте добры",OTHER,normal,generated,true
+990,"Трекинг с понедельника молчит",DELIVERY,normal,generated,true
+991,"провод в камплекте какой длинны",PRODUCT,normal,generated,true
+992,"При загрузке каталога с включённым экранным диктором названия разделов не произносятся. Передайте разработчикам.",OTHER,normal,generated,true
+993,"В наличии есть упаковка 5 л?",PRODUCT,normal,generated,true
+994,"привезли лишний ящик за мой счет прошу вернут оплату",RETURN,normal,generated,true
+995,"Размер L на какой обхват?",PRODUCT,normal,generated,true
+996,"как правельно отослать посылку продавцу",RETURN,normal,generated,true
+997,"Выплату за утраченный при доставке груз одобрили. Прошу сообщить, почему она до сих пор не перечислена.",RETURN,high,generated,true
+998,"Для подбора совместимого фильтра уточните точное наименование модификации очистителя.",PRODUCT,normal,generated,true
+999,"Удалите, пожалуйста, фото с моим лицом из чужого отзыва. Я там на заднем плане",OTHER,normal,generated,true
+1000,"Для приёмки на складе нужен временной интервал прибытия и количество палет. Уточните, пожалуйста.",DELIVERY,normal,generated,true
+1001,"Уточните время разгрузки",DELIVERY,normal,generated,true
+1002,"Подскажите фактическую ширину спального места дивана в разложенном состоянии.",PRODUCT,low,generated,true
+1003,"Бизнес-карту примете?",PAYMENT,low,generated,true
+1004,"Заявку на обмен ошибочно закрыл сотрудник пункта. Можно возобновить её с сохранением даты обращения?",RETURN,normal,generated,true
+1005,"Сломана защёлка на крышке",PRODUCT,normal,generated,true
+1006,"Личный кабинет исчез",ACCOUNT,normal,generated,true
+1007,"Уже сутки горит «ждёт передачи». Это курьер не забирает или вы пока не собрали?",DELIVERY,normal,generated,true
+1008,"Нет русской инструкции",PRODUCT,normal,generated,true
+1009,"Что с акцией 2+1?",OTHER,normal,generated,true
+1010,"Меня разлогинило после оплаты",ACCOUNT,normal,generated,true
+1011,"В каталоге закончились запасные чаши на 3 литра. Ожидается ли их поступление в этом квартале?",PRODUCT,normal,generated,true
+1012,"Куда ещё нажать, чтоб эти штаны наконец приняли назад?!",RETURN,normal,generated,true
+1013,"У модели на витрине две полки. По инструкции должно быть три. Какую комплектацию считать верной?",PRODUCT,normal,generated,true
+1014,"Где взять код активации?",ACCOUNT,normal,generated,true
+1015,"На сайте выложили мой домашний адрес в открытом доступе. Уберите немедленно!",OTHER,high,generated,true
+1016,"Сломался, хочу сдать",RETURN,normal,generated,true
+1017,"Краска на штанах линяет",PRODUCT,high,generated,true
+1018,"одну карточку видит а вторую нет, оби одного банка",PAYMENT,normal,generated,true
+1019,"не могу запомнить пароль можно вход по смс настроеть",ACCOUNT,normal,generated,true
+1020,"Ник уже занят, что делать?",ACCOUNT,normal,generated,true
+1021,"Оплатил набор со скидкой. Если отдам назад всю коробку, сколько вернёте по факту?",RETURN,normal,generated,true
+1022,"Меню уехало за экран",OTHER,normal,generated,true
+1023,"не даёт поставить плюс в адресс почты",ACCOUNT,normal,generated,true
+1024,"Не могу выйти на айфоне",ACCOUNT,normal,generated,true
+1025,"Куда делся мой возврат?",RETURN,normal,generated,true
+1026,"Соедините с бухгалтерией",OTHER,normal,generated,true
+1027,"Пинпад просит вставить карту",PAYMENT,normal,generated,true
+1028,"Срок хранения сырков истёк вчера! Вы смотрите вообще на даты?",PRODUCT,high,generated,true
+1029,"Сброс по смс доступен?",ACCOUNT,normal,generated,true
+1030,"В заказе указан адрес офиса, а сейчас нам всем работу из дома сделали. Куда бежать менять?",DELIVERY,normal,generated,true
+1031,"Прошу сообщить, в каком из пунктов можно получить заказ после смены адреса по инициативе службы доставки.",DELIVERY,normal,generated,true
+1032,"Как заставить приложение спросить у меня перед списанием, с какой карты брать деньги?",PAYMENT,normal,generated,true
+1033,"На сайте 700, на кассе 850. Объясните уже, что за цирк с итоговой суммой в чеке?",PAYMENT,high,generated,true
+1034,"Потерял прошлый чат",OTHER,normal,generated,true
+1035,"у одного ботинка не проклеена падашва",PRODUCT,normal,generated,true
+1036,"Где мой обменный заказ?",RETURN,normal,generated,true
+1037,"Как я вам код назову, если симка два года как заблокирована?! Дайте другой способ восстановления!",ACCOUNT,high,generated,true
+1038,"Сумка к палатке прилагается?",PRODUCT,normal,generated,true
+1039,"Устал регистрироваться, из-за каждой ошибки всё заново заполнять приходится",ACCOUNT,normal,generated,true
+1040,"Стою у вывески у вас на Строителей, входа не вижу. Куда обойти здание?",OTHER,normal,generated,true
+1041,"сможите до 8 марта привезти",DELIVERY,normal,generated,true
+1042,"Со мной разговаривали по телефону якобы от вас. Есть способ проверить, кто звонил?",OTHER,high,generated,true
+1043,"За счёт чего у вас одна и та же модель в двух карточках по разной цене? У них комплектация разная?",PRODUCT,normal,generated,true
+1044,"Пришлите прайс для опта",OTHER,low,generated,true
+1045,"Второй день подряд дата вручения истекает без обновления статуса. Нужна информация от перевозчика.",DELIVERY,high,generated,true
+1046,"В день приобретения терминал списал лишнюю сумму. Прошу оформить возврат разницы на карту.",RETURN,normal,generated,true
+1047,"Прямо сейчас одна за другой летят попытки оплаты заказов по моей карте. Заблокируйте платежи!",PAYMENT,urgent,generated,true
+1048,"Вы удержали деньги за возврат своего же брака. С какой стати?",RETURN,high,generated,true
+1049,"Пишете «лен», а на бирке стопроцентный полиэстер. Из чего она всё-таки сшита?!",PRODUCT,high,generated,true
+1050,"Прошлый заказ был в стекле, сейчас вижу на фото пластик. В какой таре идёт масло?",PRODUCT,normal,generated,true
+1051,"Куда задевалась кнопка сравнения? Она раньше прямо под сердечком была",OTHER,normal,generated,true
+1052,"Есть терминал на складе?",PAYMENT,low,generated,true
+1053,"Нужна помощь по сайту",OTHER,normal,generated,true
+1054,"Скиньте QR ещё раз, на скрине правый угол обрезан",PAYMENT,normal,generated,true
+1055,"Не отдавайте посылку тому, кто сейчас назовёт код, телефон с кодом украли!",DELIVERY,urgent,generated,true
+1056,"Это восстановленный ноутбук?",PRODUCT,normal,generated,true
+1057,"При изменении состава заказа сумма уменьшилась. В платёжном требовании осталась первоначальная стоимость.",PAYMENT,high,generated,true
+1058,"Куда написать претензию?",OTHER,normal,generated,true
+1059,"купил новый тел а старый личный кабинет неперенесся",ACCOUNT,normal,generated,true
+1060,"Кожа матовая или с блеском?",PRODUCT,low,generated,true
+1061,"Не отображаются отзывы",OTHER,normal,generated,true
+1062,"Отказ в обмене без осмотра",RETURN,high,generated,true
+1063,"В карточке у вас детское кресло серое, при выборе цвета вылезает зелёное. Серое ещё можно купить?",PRODUCT,normal,generated,true
+1064,"Надо поменять имя получателя на девичью фамилию, паспорт ещё старый",DELIVERY,normal,generated,true
+1065,"как войти если потерял оба привязаных номера",ACCOUNT,normal,generated,true
+1066,"Мне не надо каждый раз вводить пароль. Где тут у вас «запомнить меня»?",ACCOUNT,normal,generated,true
+1067,"На кухне стол по высоте 76 см. Подлокотник под него уйдёт, сколько от пола до верха?",PRODUCT,normal,generated,true
+1068,"меня щяс кто обслуживает",OTHER,normal,generated,true
+1069,"Хотелось бы уточнить порядок передачи жалобы в отдел контроля качества обслуживания.",OTHER,normal,generated,true
+1070,"Предусмотрена ли возможность приобрести франшизу для города с населением менее 50 тысяч человек?",OTHER,low,generated,true
+1071,"остновите отправку, улица в заказе другая",DELIVERY,normal,generated,true
+1072,"Лампочек должно быть четыре?",PRODUCT,normal,generated,true
+1073,"Сразу в пункте увидели трещину, сотрудник сфоткал. От меня ещё что-то нужно для выплаты?",RETURN,normal,generated,true
+1074,"после обновления не работает сбар пэй",PAYMENT,normal,generated,true
+1075,"У меня на швах куртки лопнула нитка. Я зашила сама, а теперь опять. Мне ещё можно сдать её?",RETURN,normal,generated,true
+1076,"У водителя есть мой телефон?",DELIVERY,normal,generated,true
+1077,"За что удержали 49 рублей?",PAYMENT,normal,generated,true
+1078,"Заплатил по ссылке из письма вчера. Чек должен на ту же почту прийти?",PAYMENT,normal,generated,true
+1079,"Забыл пароль от сайта, а код для сброса попадает в спам уже просроченный. Другой вариант есть?",ACCOUNT,normal,generated,true
+1080,"Едем мимо вашего склада на машине, есть где получить товар без захода в магазин?",DELIVERY,low,generated,true
+1081,"Ошибка «пользователь удалён»",ACCOUNT,normal,generated,true
+1082,"Я заказывал у вас в пятницу",OTHER,normal,generated,true
+1083,"Задняя стенка в наборе есть?",PRODUCT,normal,generated,true
+1084,"Крепёж докупать самим?",PRODUCT,normal,generated,true
+1085,"Какие условия у Долями?",PAYMENT,normal,generated,true
+1086,"Заказ отменён, где сумма?",RETURN,normal,generated,true
+1087,"можно по счету даже если я физ лицо без ип",PAYMENT,normal,generated,true
+1088,"Сданный товар можно возместить баллами?",RETURN,low,generated,true
+1089,"Не проходит оплата с юрсчёта",PAYMENT,normal,generated,true
+1090,"У меня сегодня только один свободный час. Реально подгадать под обеденное окно?",DELIVERY,normal,generated,true
+1091,"Брат носит 43, а я купил 42. Если нужного номера нет, оставите заявку на обмен до завоза?",RETURN,normal,generated,true
+1092,"у меня в треке груз до сих пор не зарегестрирован",DELIVERY,normal,generated,true
+1093,"как понять сколько ват у лампы",PRODUCT,normal,generated,true
+1094,"на матрасе чехол стираеться?",PRODUCT,normal,generated,true
+1095,"Аккумулятор у машины на пульте держит 4 минуты. Сколько по идее должен?",PRODUCT,normal,generated,true
+1096,"Возврат ушёл не туда",RETURN,high,generated,true
+1097,"Сдача при доставке будет?",PAYMENT,low,generated,true
+1098,"Пока вы проверяете мою личность, кто-то сидит у меня в кабинете!",ACCOUNT,high,generated,true
+1099,"Сроки для сдачи обуви?",RETURN,low,generated,true
+1100,"будут запасные стержни к етим ручкам",PRODUCT,normal,generated,true
+1101,"помогите выбрать пречину возврата",RETURN,normal,generated,true
+1102,"До Перми долго идёт?",DELIVERY,normal,generated,true
+1103,"если платить частями когда спишут первй взнос",PAYMENT,normal,generated,true
+1104,"почиму страница сама обновляется",OTHER,normal,generated,true
+1105,"как узнать естьли у меня уже регистрация",ACCOUNT,normal,generated,true
+1106,"перепутала цыфры в индексе уже отправили?",DELIVERY,normal,generated,true
+1107,"помогите найди чат с консультантом",OTHER,normal,generated,true
+1108,"Оплата произведена с корпоративной карты. Пришлите кассовый чек с расшифровкой наименований товаров.",PAYMENT,normal,generated,true
+1109,"Футболку можно на XL?",RETURN,normal,generated,true
+1110,"Нужен дубликат чека за май",PAYMENT,normal,generated,true
+1111,"Из новой розетки пошли искры, стенка возле неё уже почернела!",PRODUCT,urgent,generated,true
+1112,"Не я изменил свои данные",ACCOUNT,high,generated,true
+1113,"Хотел на три месяца растянуть, а в графике платежей шесть. Где это меняется?",PAYMENT,normal,generated,true
+1114,"Кнопка «Я уже зарегистрирован» открывает ровно ту же форму с нуля",ACCOUNT,normal,generated,true
+1115,"Нам бы закончить ремонт до пятницы. Плитку успеете в четверг с утра привезти?",DELIVERY,normal,generated,true
+1116,"Можно поменять язык сайта?",OTHER,normal,generated,true
+1117,"Такую тонкую бумагу даже принтер зажевал, где обещанная плотность?",PRODUCT,normal,generated,true
+1118,"Два профиля на один телефон",ACCOUNT,normal,generated,true
+1119,"Блокировка без уведомления",ACCOUNT,high,generated,true
+1120,"Вы вернули мне 1 рубль. Один! Где остальная сумма за сапоги?",RETURN,high,generated,true
+1121,"Как к вам на собеседование?",OTHER,normal,generated,true
+1122,"карта уже закрыта. деньги на неё вообще вернутца?",RETURN,normal,generated,true
+1123,"Я уже оплатил, а можно аннулировать платёж и рассчитаться с другого счёта?",PAYMENT,normal,generated,true
+1124,"Пакет уехал в соседний дом",DELIVERY,normal,generated,true
+1125,"Можете забрать брак сами?",RETURN,normal,generated,true
+1126,"внес аванс патом еще раз полную сумму взяли",PAYMENT,normal,generated,true
+1127,"Брала одно и то же в двух размерах, перепутала пакеты. Как понять, какой штрихкод сдавать?",RETURN,normal,generated,true
+1128,"получатель брат а смс мне пришла он сможет забрат",DELIVERY,normal,generated,true
+1129,"как поменять оценкку после ответа продавца",OTHER,normal,generated,true
+1130,"Ссылку на доплату потерял",PAYMENT,normal,generated,true
+1131,"Не вижу историю заказов",ACCOUNT,normal,generated,true
+1132,"Вот как это «платёж не найден», у меня же квитанция на руках!",PAYMENT,high,generated,true
+1133,"Как добавить в корзину сразу весь список покупок, у меня там полсотни позиций?",OTHER,normal,generated,true
+1134,"Оплата висит на 99%",PAYMENT,normal,generated,true
+1135,"Зашёл с телефона по смс, а там пропала моя скидка и заказов нет. Похоже, я в новом профиле?",ACCOUNT,normal,generated,true
+1136,"Добрый день, я в роуминге, сообщения не доходят. Как авторизоваться через e-mail?",ACCOUNT,normal,generated,true
+1137,"Пункт сегодня примет посылку?",DELIVERY,normal,generated,true
+1138,"С пятницы по вторник курьер не может преодолеть три квартала. Вы уверены, что он вообще выехал?",DELIVERY,high,generated,true
+1139,"С кредитки сняли без покупки",PAYMENT,high,generated,true
+1140,"Сбросьте пин-код профиля",ACCOUNT,normal,generated,true
+1141,"Отключите автозапуск видео",OTHER,normal,generated,true
+1142,"с 5 числа жду деньги по заявке на вазврат",RETURN,high,generated,true
+1143,"просмотрел все а корзина всеравно пустая",OTHER,normal,generated,true
+1144,"Номер дома указан дважды",DELIVERY,normal,generated,true
+1145,"Приложение зависает на старте",OTHER,normal,generated,true
+1146,"В рекламе обещали скидку всем, а у меня её нет, это что за акция такая?",OTHER,high,generated,true
+1147,"Где парковаться?",OTHER,low,generated,true
+1148,"Я второй день пытаюсь заплатить, вы вообще хотите мне это продать?!",PAYMENT,normal,generated,true
+1149,"Что за запах от куртки?",PRODUCT,normal,generated,true
+1150,"Я вчера в офлайн-магазине записался на мастер-класс. С собой что-нибудь брать?",OTHER,normal,generated,true
+1151,"списали за доставку хотья сам забрал",PAYMENT,high,generated,true
+1152,"Забрать по фото кода можно?",DELIVERY,normal,generated,true
+1153,"В пункте не берут обратно",RETURN,normal,generated,true
+1154,"Рассыпался подшипник за день",PRODUCT,high,generated,true
+1155,"покажите где промокод активироваь",OTHER,normal,generated,true
+1156,"Не даёт добавить e-mail",ACCOUNT,normal,generated,true
+1157,"бирки срезаны куда написать чтоб рассмотрели абмен",RETURN,normal,generated,true
+1158,"Какой заказ я сейчас оплатил, скиньте номер",PAYMENT,normal,generated,true
+1159,"Поменяйте разбитую чашку",RETURN,normal,generated,true
+1160,"Мы рядом с мостом, навигатор к соседям ведёт. Можно водителю мой комментарий передать?",DELIVERY,normal,generated,true
+1161,"можно обмен по чеку из лк без бумашки",RETURN,normal,generated,true
+1162,"Сдавал по номеру заказа, а мне выдали только бумажку с печатью. Где теперь отследить деньги?",RETURN,normal,generated,true
+1163,"Дверь у подъезда со двора, добавьте это в заметку, а то каждый раз по всему дому ищут",DELIVERY,normal,generated,true
+1164,"Груз доехал без части коробок",DELIVERY,high,generated,true
+1165,"По каким дням недели возможна доставка крупной бытовой техники в дачные посёлки за городом?",DELIVERY,low,generated,true
+1166,"Apple Pay у вас доступен?",PAYMENT,low,generated,true
+1167,"Уже четвёртые сутки висит проверка аккаунта. Без неё не могу сделать заказ",ACCOUNT,high,generated,true
+1168,"Сдаю пальто, нужен пакет?",RETURN,normal,generated,true
+1169,"Я на фото вижу возле кровати тумбочку. Она входит в эти деньги?",PRODUCT,low,generated,true
+1170,"Мы с вами утром общались, у меня получилось, отбой",OTHER,normal,generated,true
+1171,"В избранное не добавляется",OTHER,normal,generated,true
+1172,"Шторы приехали мятые и с затяжкой по центру, хотя пакет не повреждён",PRODUCT,normal,generated,true
+1173,"Разрешите поменять игрушку с доплатой на другую из той же серии?",RETURN,low,generated,true
+1174,"вместо шести рамок для фото пять штук в каробке",PRODUCT,normal,generated,true
+1175,"не дает выбрать спосб оплаты когда беру по акции",PAYMENT,normal,generated,true
+1176,"Рисунок на обеих сторонах?",PRODUCT,normal,generated,true
+1177,"Как выбрать точную дату?",DELIVERY,normal,generated,true
+1178,"Вы серьёзно удалили мой отзыв второй раз? Объясните хоть причину!",OTHER,high,generated,true
+1179,"Где пропал мой груз?",DELIVERY,high,generated,true
+1180,"Жду в 19, так и осталось?",DELIVERY,normal,generated,true
+1181,"В личном кабинете доступен только возврат всего комплекта. Прошу согласовать замену одного дефектного модуля.",RETURN,normal,generated,true
+1182,"Там на удлинителе выключатель общий или у каждой розетки свой?",PRODUCT,normal,generated,true
+1183,"Заказ делала из аккаунта подруги. Моя карта у неё после оплаты сохранится?",PAYMENT,normal,generated,true
+1184,"Заказывала две упаковки с разницей в час. Придут обе в тот пункт, что выбрала последним?",DELIVERY,normal,generated,true
+1185,"Цвет сильно уходит в синий?",PRODUCT,normal,generated,true
+1186,"На каком этапе сборка?",DELIVERY,normal,generated,true
+1187,"В уведомлении «не дозвонились». Телефон у меня в руке всё утро, ни одного пропущенного!",DELIVERY,high,generated,true
+1188,"В банке сказали отменять лишнюю авторизацию у продавца. Не отправляйте меня к ним по кругу!",PAYMENT,high,generated,true
+1189,"Банк требует CVC дважды",PAYMENT,normal,generated,true
+1190,"Прошу разъяснить, с какой даты начисляется комиссия за использование рассрочки.",PAYMENT,low,generated,true
+1191,"Снять оценку с магазина",OTHER,normal,generated,true
+1192,"Хочу изменить дату рождения",ACCOUNT,normal,generated,true
+1193,"Мою почту уже заняли",ACCOUNT,normal,generated,true
+1194,"В поле имени автоматом попала почта. Дайте исправить, пожалуйста",ACCOUNT,normal,generated,true
+1195,"Вместо 350 сняли 3500",PAYMENT,high,generated,true
+1196,"В общагу можно заказать?",DELIVERY,low,generated,true
+1197,"А как вы до меня дозвонитесь, если на телефоне блок незнакомых? Номер дайте, добавлю",DELIVERY,normal,generated,true
+1198,"Транзакция не завершена",PAYMENT,normal,generated,true
+1199,"Уберите подписку, надоела",OTHER,normal,generated,true
+1200,"Есть без сахара?",PRODUCT,normal,generated,true
+1201,"В набор входят струны или на фото просто для примера?",PRODUCT,normal,generated,true
+1202,"Пропало поле для ввода кода",ACCOUNT,normal,generated,true
+1203,"В профиле сейчас указан только город. Полный адрес нужен?",ACCOUNT,low,generated,true
+1204,"не помню кодовое слова для восстановления",ACCOUNT,normal,generated,true
+1205,"Часть товаров едет через почту, а одна коробка через вас. Вот на неё мне и нужен номер для отслеживания",DELIVERY,normal,generated,true
+1206,"Запечатанный пакет, и внутри всего одна перчатка! Мне теперь как выходить на мороз?",PRODUCT,high,generated,true
+1207,"Из моего аккаунта стали писать отзывы о вещах, которые я в глаза не видел. Как оттуда всех выкинуть?",ACCOUNT,high,generated,true
+1208,"А как поставить своё фото?",ACCOUNT,low,generated,true
+1209,"Осталась бумажная карточка со штампами, её ещё принимают?",OTHER,normal,generated,true
+1210,"В смысле «ваш номер уже используется»? Да это мой же профиль, я и пытаюсь войти!",ACCOUNT,high,generated,true
+1211,"Мою фотографию из отзыва кто-то использует в рекламе у вас на сайте. С кем это обсудить?",OTHER,high,generated,true
+1212,"Есть оверсайз этой модели?",PRODUCT,normal,generated,true
+1213,"Сделайте сайт посветлее",OTHER,normal,generated,true
+1214,"где остаток по подарачной карте глянуть перед покупкой",PAYMENT,normal,generated,true
+1215,"Я вижу, как адрес и имя прямо сейчас меняют на чужие. Немедленно закройте доступ к моему кабинету!",ACCOUNT,urgent,generated,true
+1216,"Карту пополнила уже после того, как банк отклонил списание. Повторите попытку сейчас",PAYMENT,normal,generated,true
+1217,"Получилось два заказа на одно и то же. Тот, что оформлен в 11 утра, отмените, пожалуйста",OTHER,normal,generated,true
+1218,"не нашол оплаты после получения это только для новых клиентов так?",PAYMENT,normal,generated,true
+1219,"Вы пишете «нержавейка», а она уже рыжая пятнами после первой мойки!",PRODUCT,high,generated,true
+1220,"Какой из этих двух шампуней без отдушки? Никак по составу не разберусь",PRODUCT,normal,generated,true
+1221,"Только увидели, что в заказе неверный этаж, а доплату за подъём уже посчитали. Как поменять?",DELIVERY,normal,generated,true
+1222,"в чём отлчие стандартной версии от плюс",PRODUCT,normal,generated,true
+1223,"Тумба готова, а раковину ещё ждём. Отправьте пока хотя бы тумбу, ремонт встал",DELIVERY,normal,generated,true
+1224,"заявка на возврат не сохроняется после выбора причины",RETURN,normal,generated,true
+1225,"Два раза добавляется в корзину",OTHER,normal,generated,true
+1226,"В какой стране сшиты эти джинсы?",PRODUCT,normal,generated,true
+1227,"Закройте доступ со старого смартфона",ACCOUNT,normal,generated,true
+1228,"За брак вернёте полную цену?",RETURN,normal,generated,true
+1229,"а можно я сам заклею каробку для возврата или будут проверять?",RETURN,normal,generated,true
+1230,"Последний рейс сегодня, прямо сейчас стою в пункте в другом городе. Дайте рабочий код для сдачи чемодана!",RETURN,urgent,generated,true
+1231,"На кассе мне назвали сумму без скидки, куда с этим?",PAYMENT,normal,generated,true
+1232,"Чужая почта в моём ЛК",ACCOUNT,high,generated,true
+1233,"Можно через поддержку поменять дату рождения? Там 1 января стоит по умолчанию, у меня вообще в мае",ACCOUNT,normal,generated,true
+1234,"Курьер сказал, брак самому везти в сервис. Мне нужен возврат за неисправный товар. Куда всё-таки ехать?",RETURN,high,generated,true
+1235,"На главной странице в разделе контактов указан устаревший телефон филиала в Орле. Прошу обновить.",OTHER,normal,generated,true
+1236,"нашел кабель а блока питаня нет в упаковке",PRODUCT,normal,generated,true
+1237,"Можно ли менять направление открывания дверцы у этой модели?",PRODUCT,normal,generated,true
+1238,"Не грузится фото для возврата",RETURN,normal,generated,true
+1239,"В СНТ летом возите?",DELIVERY,low,generated,true
+1240,"Как перейти на постоплату?",PAYMENT,normal,generated,true
+1241,"указал геометку а вы везете по прописке исправте",DELIVERY,normal,generated,true
+1242,"Ещё одна просьба сфотографировать подошву, серьёзно? Заберите уже ботинки и верните оплату!",RETURN,high,generated,true
+1243,"Можно работать удалённо?",OTHER,low,generated,true
+1244,"Хотел отдать старую технику на переработку в магазин, вы ещё принимаете?",OTHER,normal,generated,true
+1245,"курьер потерялся я обьясню дорогу дайте контакт",DELIVERY,normal,generated,true
+1246,"Сильно шумит вентилятор",PRODUCT,normal,generated,true
+1247,"Как подписаться на акции?",OTHER,normal,generated,true
+1248,"вместо возврата опять выставили счет за тавар который у вас",RETURN,high,generated,true
+1249,"Вы хоть иногда читаете, что вам пишут, или тут один автоответчик?",OTHER,normal,generated,true
+1250,"Подскажите, а по карте мужа деньги за сданные покупки смогу я в его отсутствие получить?",RETURN,normal,generated,true
+1251,"Одинаковые вещи приехали из двух заказов. Если одну сдаю, имеет значение, какой заказ выберу?",RETURN,normal,generated,true
+1252,"Пожалуйста, передайте благодарность сотруднику вечерней смены. Он помог моей маме найти потерянные очки.",OTHER,normal,generated,true
+1253,"Я сменил оператора, номер остался. Почему аккаунт пропал?",ACCOUNT,normal,generated,true
+1254,"Мне оператор нужен",OTHER,normal,generated,true
+1255,"У вас в зале разрешают фото делать?",OTHER,low,generated,true
+1256,"С подругой на один адрес заказали в один день, есть шанс получить всё в один приезд?",DELIVERY,normal,generated,true
+1257,"Если за заказ внесу задаток сегодня, остальное смогу отдать в день сборки кухни?",PAYMENT,normal,generated,true
+1258,"По новому адресу корпус ещё не нанесён на карту. Как согласовать доставку по координатам?",DELIVERY,normal,generated,true
+1259,"Есть ли у производителя этой линейки мебели образцы обивки для выбора цвета?",PRODUCT,low,generated,true
+1260,"где то застряло отправленние после выезда из казани",DELIVERY,normal,generated,true
+1261,"Можно поменять пароль без выхода на другом телефоне?",ACCOUNT,normal,generated,true
+1262,"На обращение ответили одним словом «нет». Можно получить хоть какое-то объяснение?",OTHER,high,generated,true
+1263,"Как определяется размер аванса при оформлении заказа по индивидуальным размерам?",PAYMENT,low,generated,true
+1264,"Да дайте вы мне уже заплатить целиком, зачем опять отправляете заполнять анкету на кредит?",PAYMENT,normal,generated,true
+1265,"У вас стандартная гарантия на этот триммер сколько длится?",PRODUCT,low,generated,true
+1266,"нам вчера недали книгу жалоб можно тут написать",OTHER,normal,generated,true
+1267,"Сайт просит выбрать адрес для вывоза брака, а я сама хочу отвезти. Как изменить способ сдачи?",RETURN,normal,generated,true
+1268,"Прошу доставить заказ только после подтверждения по телефону. В здании действует пропускной режим.",DELIVERY,normal,generated,true
+1269,"Вчера в магазине пробили две покупки, на вторую кассир не дал чек. Можно по времени найти?",PAYMENT,normal,generated,true
+1270,"Сенсор срабатывает через раз",PRODUCT,normal,generated,true
+1271,"в наличии есть гденибудь эта люстра поближе к центру?",PRODUCT,normal,generated,true
+1272,"У меня уже неделю рубль висит в блокировке после того как я добавил карту. Посмотрите, из-за чего",PAYMENT,normal,generated,true
+1273,"Ошибка «карта недоступна»",PAYMENT,normal,generated,true
+1274,"Мне в приложении написали «получите в течение суток». Сутки с момента сообщения или до вечера?",DELIVERY,normal,generated,true
+1275,"Перевозчик говорит, что груз не получал, а у вас уже третий день по России едет. Кто может выяснить?",DELIVERY,high,generated,true
+1276,"Завёл личный кабинет по номеру, без почты. Где теперь придумать постоянный пароль?",ACCOUNT,normal,generated,true
+1277,"второй взнос за расрочку как перенести на день позже",PAYMENT,normal,generated,true
+1278,"Не узнаёт меня по лицу",ACCOUNT,normal,generated,true
+1279,"Куда делась моя предоплата?",PAYMENT,high,generated,true
+1280,"Замените пересорт, пожалуйста",RETURN,normal,generated,true
+1281,"Не хватает одной стойки",PRODUCT,normal,generated,true
+1282,"аккаунт завел но потвердить электронку не выходит",ACCOUNT,normal,generated,true
+1283,"У вас есть обеденный перерыв?",OTHER,low,generated,true
+1284,"как оформить сдачу если удалил письмо с закаозм",RETURN,normal,generated,true
+1285,"Кто у вас оформляет чеки коррекции?",PAYMENT,normal,generated,true
+1286,"Мне должны были привезти и собрать в один день, так и будет?",DELIVERY,normal,generated,true
+1287,"в фамилие поставил лишний пробел исправить не дает",ACCOUNT,normal,generated,true
+1288,"Я третью неделю любуюсь на надпись «обмен в процессе». Когда это кончится?",RETURN,normal,generated,true
+1289,"В ваших письмах почему-то цены за прошлый год. Передайте тем, кто рассылку делает",OTHER,normal,generated,true
+1290,"Можно оплатить из-за рубежа?",PAYMENT,normal,generated,true
+1291,"Как обменять худи на детское?",RETURN,normal,generated,true
+1292,"Почему, когда открываю ссылку из письма для входа, меня просто кидает в каталог и я всё равно гость?",ACCOUNT,normal,generated,true
+1293,"Доступны ли для скачивания каталоги прошлых коллекций в формате PDF?",OTHER,low,generated,true
+1294,"У меня для двух магазинов был один вход, сейчас у вас требует создать профиль заново. Это почему?",ACCOUNT,normal,generated,true
+1295,"Восстановите удалённый аккаунт",ACCOUNT,normal,generated,true
+1296,"В платёжном поручении указали устаревший номер договора. Подскажите, как уточнить назначение платежа.",PAYMENT,normal,generated,true
+1297,"Регистрация с 16 лет?",ACCOUNT,normal,generated,true
+1298,"Прошу проверить корректность суммы в электронном чеке. Фактически с карты удержано на 2300 рублей больше.",PAYMENT,high,generated,true
+1299,"удалил профель по ошибке можно назад",ACCOUNT,normal,generated,true
+1300,"Опять сняли доставку с сегодняшнего дня, да вы хоть позвоните предупредить разок!",DELIVERY,normal,generated,true
+1301,"А почему в рассрочку дороже выходит?",PAYMENT,normal,generated,true
+1302,"При переходе на вторую страницу каталога вижу те же позиции",OTHER,normal,generated,true
+1303,"В сопроводительных документах отсутствуют сведения о допустимой влажности при эксплуатации прибора. Прошу уточнить.",PRODUCT,normal,generated,true
+1304,"После перевода заказ исчез из корзины, в покупках его тоже нет",PAYMENT,normal,generated,true
+1305,"У меня до переезда был аккаунт на белорусском номере, а сейчас российский. Можно перенести историю?",ACCOUNT,normal,generated,true
+1306,"Какого чёрта на каждый товар по отдельной комиссии, я же оплачивал всё разом!",PAYMENT,high,generated,true
+1307,"Можно платить с кредитки, если в заказе есть электронные подарочные карты?",PAYMENT,low,generated,true
+1308,"Вы работаете напрямую с небольшими производителями?",OTHER,normal,generated,true
+1309,"Заказ выдали по чужому коду",DELIVERY,high,generated,true
+1310,"За шкаф целиком заплатил, а вернули только за двери. Найдите остальную сумму!",RETURN,high,generated,true
+1311,"Ну какой ещё неверный код, я его прямо из сообщения копирую!",ACCOUNT,normal,generated,true
+1312,"Можно списать через СБП с привязанного счёта вместо карты?",PAYMENT,normal,generated,true
+1313,"Я с детской коляской, где у вас лифт в торговом зале?",OTHER,low,generated,true
+1314,"на мой номер без меня зарегестрировали магазинный акк",ACCOUNT,high,generated,true
+1315,"Мне ежемесячный платёж насчитали больше чем весь заказ стоит. Это ошибка?",PAYMENT,high,generated,true
+1316,"оплатили по безналу подскажите видите ли вы зачислене",PAYMENT,normal,generated,true
+1317,"Счёт пришёл без печати",PAYMENT,normal,generated,true
+1318,"Брючина одна короче другой",PRODUCT,normal,generated,true
+1319,"Опыт работы для кассира обязателен?",OTHER,normal,generated,true
+1320,"Я уже здесь писал, можно продолжить старый диалог?",OTHER,normal,generated,true
+1321,"Поменял телефон, теперь при оплате у меня в списке куча старых карт. Как их убрать?",PAYMENT,normal,generated,true
+1322,"Я уже сдал книгу. Деньги за неё когда перечислят?",RETURN,normal,generated,true
+1323,"Мне сосед отдал посылку спустя три дня. От какой даты теперь считать срок для возврата?",RETURN,normal,generated,true
+1324,"Оплата на 60 тысяч прошла, терминал просит повторить. Я ещё с продавцом, ответьте срочно!",PAYMENT,urgent,generated,true
+1325,"Как сделать так, чтобы магазину от гугла больше не передавалось моё фото при входе?",ACCOUNT,normal,generated,true
+1326,"Пахнет сыростью, на дереве зелёный налёт. В таком виде получили кроватку",PRODUCT,high,generated,true
+1327,"Хотим у вас в холле поставить автомат с кофе. Кто этим занимается?",OTHER,normal,generated,true
+1328,"Мне за одну вещь пришёл отказ, а в заявке из-за этого закрыли возврат всех четырёх!",RETURN,high,generated,true
+1329,"при входе в кабинет цыфры в смс всего три а надо четыре",ACCOUNT,normal,generated,true
+1330,"Подруга дала свой телефон на время, вошла там в магазин. Как теперь стереть из её приложения свои данные?",ACCOUNT,normal,generated,true
+1331,"Размер колец у вас российский указан или надо по таблице переводить?",PRODUCT,normal,generated,true
+1332,"Примут с порванным пакетом?",RETURN,normal,generated,true
+1333,"С одного и того же номера в браузере я как ИП, а в приложении обычный покупатель. Как переключить?",ACCOUNT,normal,generated,true
+1334,"После авторизации операции банк отклонил списание. Прошу восстановить возможность оплаты без повторного оформления.",PAYMENT,normal,generated,true
+1335,"На магнитоле сзади гнездо пустое, а по инструкции там должен быть предохранитель. Проверьте комплект",PRODUCT,normal,generated,true
+1336,"Есть доставка ко времени?",DELIVERY,low,generated,true
+1337,"Оформлял вчера заявку, в конце появилось спасибо и всё. Как мне найти номер обращения?",OTHER,normal,generated,true
+1338,"мне нужен чертеж с размерами отврстий под крепление",PRODUCT,normal,generated,true
+1339,"при замене матраса чехол тоже отдавать нада",RETURN,normal,generated,true
+1340,"Сколько у меня времени отнести возврат после одобрения?",RETURN,normal,generated,true
+1341,"подскажыте от чего на новом чемодане царапины",PRODUCT,normal,generated,true
+1342,"В чеке три товара с общей скидкой. Уточните сумму, которую получу при возврате только настольной лампы.",RETURN,normal,generated,true
+1343,"После привязки нового электронного адреса ссылки для входа по-прежнему поступают на прежний. Прошу проверить настройки.",ACCOUNT,normal,generated,true
+1344,"В банке платёж отменён",PAYMENT,normal,generated,true
+1345,"Хочу забрать на сортировке",DELIVERY,normal,generated,true
+1346,"Как же вы это паковали?! Всё приехало в осколках, даже коробку не открыть!",PRODUCT,high,generated,true
+1347,"Пропал мой товар на обмене",RETURN,high,generated,true
+1348,"Статус изменён на «возврат отправителю» до окончания срока хранения. Прошу приостановить отправку и выдать заказ.",DELIVERY,high,generated,true
+1349,"как отключить советы на главнй",OTHER,normal,generated,true
+1350,"В корзине после возврата висит долг. Вы мне за те туфли деньги вообще перечисляли?",RETURN,normal,generated,true
+1351,"Вы третий раз пытаетесь привезти в обед, хотя я отмечал только вечер!",DELIVERY,high,generated,true
+1352,"Можно задать в карточке профиля статус самозанятого? Хочу сохранить историю покупок.",ACCOUNT,normal,generated,true
+1353,"Они появятся ещё в зелёном цвете в этом сезоне или можно уже не ждать?",PRODUCT,normal,generated,true
+1354,"Необходим акт возврата с перечнем серийных номеров и подписями обеих сторон. Где его получить?",RETURN,normal,generated,true
+1355,"Есть номер вашего отдела кадров?",OTHER,normal,generated,true
+1356,"Успеете к обеду в пятницу?",DELIVERY,normal,generated,true
+1357,"А можно такую же полку найти, но на 10 см уже?",PRODUCT,normal,generated,true
+1358,"у вас ошибка в описани телефона на фото три камеры",PRODUCT,normal,generated,true
+1359,"Получение по паспорту?",DELIVERY,normal,generated,true
+1360,"Можно ли просмотреть в личном кабинете список устройств, с которых выполнялся вход за последний месяц?",ACCOUNT,low,generated,true
+1361,"Потерял одну насадку от пылесоса, сам он перестал включаться. Обмен по гарантии ещё возможен?",RETURN,normal,generated,true
+1362,"В садик надо успеть к шести, можно водителя попросить заехать ко мне первой по маршруту?",DELIVERY,normal,generated,true
+1363,"На дне запечатанной бутылки обнаружен посторонний предмет. Сохранилась упаковка с номером партии.",PRODUCT,high,generated,true
+1364,"Платить до примерки?",PAYMENT,low,generated,true
+1365,"Сколько банк держит возврат?",RETURN,normal,generated,true
+1366,"нажал платить по сбп и мигает страница выбара банка",PAYMENT,normal,generated,true
+1367,"Как пожаловаться на продавца, который просит поставить пять звёзд за подарок?",OTHER,normal,generated,true
+1368,"В чайнике следы ржавчины",PRODUCT,high,generated,true
+1369,"Ребят, кто на связи?",OTHER,normal,generated,true
+1370,"почему то в корзину всё по три штуки падает исправте",OTHER,normal,generated,true
+1371,"вещь сдала а уведомленье что принято не пришло",RETURN,normal,generated,true
+1372,"Не понимаю, почему в платёжке две доставки, если всё лежит в одном пакете",PAYMENT,normal,generated,true
+1373,"Поставили новую лампу, хлопок, дым и запах гари по всей комнате. Это что за партия?!",PRODUCT,urgent,generated,true
+1374,"В рублях оплатил, а от банка запрос в валюте",PAYMENT,normal,generated,true
+1375,"Супруга будет забирать технику. Я в момент получения оплачу удалённо из дома, получится так?",PAYMENT,normal,generated,true
+1376,"когда новые поступленя по детской зимней обуви",PRODUCT,normal,generated,true
+1377,"Есть ли минимальный взнос?",PAYMENT,low,generated,true
+1378,"Мне уже проще новый логин придумать, чем на сто ваших вопросов отвечать ради сброса пароля!",ACCOUNT,normal,generated,true
+1379,"Мы стоим у закрытого пункта с десятком людей, всем пришло «можно забирать». Куда идти?!",DELIVERY,high,generated,true
+1380,"Долго из Новосибирска до Барнаула едет?",DELIVERY,normal,generated,true
+1381,"где посмотреть график вашево магазина в выходные",OTHER,normal,generated,true
+1382,"У меня без всякого кода в приложении списали за подписку. Я вообще согласие на это давал?",PAYMENT,high,generated,true
+1383,"Можно мыть в посудомойке?",PRODUCT,normal,generated,true
+1384,"Пишет, что адрес подтверждён, а войти по нему нельзя",ACCOUNT,normal,generated,true
+1385,"У меня очень длинный список избранного. Можно его как-то по папкам разложить, чтобы заново всё не искать?",OTHER,normal,generated,true
+1386,"Обмен в день покупки?",RETURN,normal,generated,true
+1387,"Сняли за чужой заказ",PAYMENT,high,generated,true
+1388,"Вы можете мне объяснить, что я сейчас получил на почту?",OTHER,normal,generated,true
+1389,"Вместо перечисления средств с меня запросили повторную отправку товара. По отслеживанию он вручён вашему сотруднику.",RETURN,high,generated,true
+1390,"С виду стол белый, а в описании написано «ясень». На нём рисунок дерева видно вблизи?",PRODUCT,normal,generated,true
+1391,"В вашем зале у меня из сумки вытащили кошелёк. Позовите охрану к выходу, я у касс!",OTHER,urgent,generated,true
+1392,"На кассе чек об отмене дали, а на карте до сих пор минус. Кто может посмотреть, ушёл ли возврат?",RETURN,normal,generated,true
+1393,"когда деньги замораживаються при заказе или при отправке",PAYMENT,normal,generated,true
+1394,"Отправили в другой край",DELIVERY,high,generated,true
+1395,"Можно обмен через магазин?",RETURN,low,generated,true
+1396,"Застрял на проверке номера",ACCOUNT,normal,generated,true
+1397,"Уже две недели стоит «готовим к отправке»",DELIVERY,normal,generated,true
+1398,"Подойдёт для айпада 2021?",PRODUCT,normal,generated,true
+1399,"Где отвязать кредитку?",PAYMENT,normal,generated,true
+1400,"Где курьер с моей едой?",DELIVERY,normal,generated,true
+1401,"Пытался вчера зайти на новый телефон. Теперь и на старом сессия завершена. Мне заново регистрироваться?",ACCOUNT,normal,generated,true
+1402,"Хочу расплатиться по подарочному коду, а поле только для банковской карты",PAYMENT,normal,generated,true
+1403,"Сколько хранится вскрытым?",PRODUCT,normal,generated,true
+1404,"Можно в комментарии оставить телефон сестры, чтоб курьер ей звонил, если меня нет?",DELIVERY,normal,generated,true
+1405,"У меня в доме два подъезда с одним номером квартиры, скажите курьеру, что нужен дальний от дороги",DELIVERY,normal,generated,true
+1406,"Меня интересует фактическое количество досок в одной упаковке. На сайте площадь указана без пояснения.",PRODUCT,normal,generated,true
+1407,"Чем внести остаток?",PAYMENT,normal,generated,true
+1408,"Пропустила звонок водителя",DELIVERY,normal,generated,true
+1409,"Аккаунт привязан к утерянной симке, что делать дальше?",ACCOUNT,normal,generated,true
+1410,"Требуется срочно восстановить доступ к кабинету компании. Номер для двухфакторной проверки принадлежал бывшему сотруднику.",ACCOUNT,high,generated,true
+1411,"Ваш оператор просил прислать видео, но в чате принимаются только картинки. Куда можно кинуть ссылку?",OTHER,normal,generated,true
+1412,"Сдаю коляску, нужен курьер",RETURN,normal,generated,true
+1413,"Распаковала тарелки, у одной по краю такой шершавый участок. Глазурь там вообще есть?",PRODUCT,normal,generated,true
+1414,"Вчера посылку пересчитали по объёму, сегодня за доставку ещё триста просят. За какие габариты?",DELIVERY,normal,generated,true
+1415,"Не тот регион подтянулся к адресу доставки",DELIVERY,normal,generated,true
+1416,"купил в подарок укажите получателем имениника",DELIVERY,normal,generated,true
+1417,"В заявку не помещается весь текст, как дописать продолжение?",OTHER,normal,generated,true
+1418,"Подскажите, на фото взрослый размер или подростковый?",PRODUCT,normal,generated,true
+1419,"Нужна квитанция за июнь",PAYMENT,normal,generated,true
+1420,"можна в один постомат все разом положить?",DELIVERY,normal,generated,true
+1421,"Мне миллион баллов за опрос обещают якобы от вас. Есть такая акция или это липа?",OTHER,normal,generated,true
+1422,"вы не тот размер прислали давайте махнем без доплаты пжл",RETURN,normal,generated,true
+1423,"Выйти из семейной группы как?",ACCOUNT,normal,generated,true
+1424,"Какая марка стали у мойки?",PRODUCT,normal,generated,true
+1425,"В счёте две одинаковых строчки",PAYMENT,normal,generated,true
+1426,"Распространяется ли бесплатная доставка на товары нескольких продавцов в одном заказе?",DELIVERY,low,generated,true
+1427,"Можно ли при оплате средствами с лицевого счёта запросить справку о списании с указанием номера заказа?",PAYMENT,normal,generated,true
+1428,"Духи на фото в двух разных флаконах. Какие сейчас продаёте?",PRODUCT,normal,generated,true
+1429,"Тут на чеке вообще не мой список, но сумма с моей карты! Разберитесь, на кассе очередь уже!",PAYMENT,high,generated,true
+1430,"Нужна мышка, которая тихо щёлкает. У этой кнопки бесшумные?",PRODUCT,normal,generated,true
+1431,"Пока с вами договаривалась об обмене, цена выросла. Попросят доплатить на выдаче?",RETURN,normal,generated,true
+1432,"Зарегистрировалась с почтой на одну букву длиннее своей. Можно удалить лишнюю и оставить все покупки?",ACCOUNT,normal,generated,true
+1433,"Положили две крышки от маленьких кастрюль, а на большую ни одной. У вас на складе наборы проверяют?",PRODUCT,normal,generated,true
+1434,"Хочу узнать про розыгрыш",OTHER,normal,generated,true
+1435,"Как оформляется обмен телефона, приобретённого по программе зачёта старой техники?",RETURN,low,generated,true
+1436,"Код получения один на все пакеты или на каждый отдельно?",DELIVERY,normal,generated,true
+1437,"Отзовите водителя, я только что заметил что ввёл адрес старой квартиры, ему там откроют чужие!",DELIVERY,urgent,generated,true
+1438,"Обещали за два часа, а курьер только что написал «буду к ночи». Зачем тогда такой тариф?",DELIVERY,high,generated,true
+1439,"Сколько весит одна секция?",PRODUCT,low,generated,true
+1440,"Кто решает, обменять мне товар или чинить?",RETURN,normal,generated,true
+1441,"раньше заходила по отпичатку сейчас просит пароль я его забыла",ACCOUNT,normal,generated,true
+1442,"Вспомнил логин, пароль забыл",ACCOUNT,normal,generated,true
+1443,"пароль подойдет от личнова кабинета который в приложении?",ACCOUNT,normal,generated,true
+1444,"Забыли пакет в торговом зале",OTHER,normal,generated,true
+1445,"Как выйти на всех устройствах?",ACCOUNT,normal,generated,true
+1446,"Трек обрывается на границе",DELIVERY,normal,generated,true
+1447,"Мне ваши письма о взломе приходят, а доступ восстановить вы так и не дали!",ACCOUNT,high,generated,true
+1448,"Как можно было сжечь все накопленные за год баллы без предупреждения?!",OTHER,high,generated,true
+1449,"У ребёнка от этой ткани сыпь пошла. Хочу сдать всю форму, хотя одну рубашку уже надевали",RETURN,normal,generated,true
+1450,"Где найти номер возврата?",RETURN,normal,generated,true
+1451,"ничего не могу дабавить в список желаний",OTHER,normal,generated,true
+1452,"отменил покупку еще до обеда скока обычно идет возврат на сбп",RETURN,normal,generated,true
+1453,"Нужна машина с гидробортом",DELIVERY,normal,generated,true
+1454,"Прошу разъяснить правила использования логотипа магазина в обзоре на моём сайте.",OTHER,normal,generated,true
+1455,"Везут уже или нет?",DELIVERY,normal,generated,true
+1456,"У нас весь этаж слышит объявления из вашего магазина по утрам. Куда обратиться по поводу громкости?",OTHER,normal,generated,true
+1457,"Дайте новый счёт, старый по ошибке оформил от физлица, а платить будет наша школа",PAYMENT,normal,generated,true
+1458,"Почему в коробке нет пульта?",PRODUCT,normal,generated,true
+1459,"Оказалось, в воскресенье пункт не работает. Могу на день позже забрать без доплаты?",DELIVERY,normal,generated,true
+1460,"Рубли принимаете на месте?",PAYMENT,normal,generated,true
+1461,"Муж на голову больше меня, руль у этого велосипеда высоко поднимается или там одно положение?",PRODUCT,normal,generated,true
+1462,"Часть денег так и не пришла",RETURN,high,generated,true
+1463,"Перешёл в чат со страницы товара. Вам видно, о чём я спрашиваю, или ссылку скинуть?",OTHER,normal,generated,true
+1464,"Не могу в приложении выбраться со страницы банка, там нет кнопки продолжения покупки",PAYMENT,normal,generated,true
+1465,"Нужно наоборот отвезти на домашний адрес, я в офис завтра не поеду",DELIVERY,normal,generated,true
+1466,"За чей счёт везти брак?",RETURN,low,generated,true
+1467,"Вместо запчасти хочу вернуть прибор целиком",RETURN,normal,generated,true
+1468,"Транспортная компания просит точный вес мест для расчёта стоимости перевозки. Можно получить эти данные до отгрузки?",DELIVERY,normal,generated,true
+1469,"Перестали приходить одноразовые пароли на вход",ACCOUNT,normal,generated,true
+1470,"Разочарована цветом, он болотный какой-то. Почему в каталоге яркая бирюза?",PRODUCT,normal,generated,true
+1471,"Просьба рассмотреть возможность замены только одной створки, повреждённой в ходе транспортировки.",RETURN,normal,generated,true
+1472,"Не забрал вовремя, посылка уехала назад, а деньги по-прежнему у вас. Долго ещё ждать?",RETURN,normal,generated,true
+1473,"Можно ещё поменять получателя посылки или поздно?",DELIVERY,normal,generated,true
+1474,"скидка по промокоду куда пропала срок еще неделя осталась",OTHER,normal,generated,true
+1475,"Свет тёплый или холодный?",PRODUCT,low,generated,true
+1476,"По маркировке обе детали предназначены для левой стороны. Уточните, предусмотрен ли в наборе правый кронштейн.",PRODUCT,normal,generated,true
+1477,"подскажите отправка в суботу считается рабочим днем?",DELIVERY,normal,generated,true
+1478,"Обмен товара доступен только в приложении?",RETURN,normal,generated,true
+1479,"Где настроить вход по пину?",ACCOUNT,normal,generated,true
+1480,"У меня изменились данные документа, удостоверяющего личность. Форма профиля не позволяет ввести новую серию.",ACCOUNT,normal,generated,true
+1481,"Не приняли отказ у курьера",RETURN,normal,generated,true
+1482,"Заявку закрыли, ответа нет",OTHER,high,generated,true
+1483,"списалась цена без скидки хотя в карзине было дешевле",PAYMENT,high,generated,true
+1484,"Сколько раз за один заказ можно обменять размер? Опять немного жмёт",RETURN,low,generated,true
+1485,"Тыкаю в баннер третий раз и опять белый экран. Как вообще попасть на эту распродажу?!",OTHER,high,generated,true
+1486,"Ещё можно отказаться с возвратом денег за сборку?",RETURN,normal,generated,true
+1487,"Посылку в гостинице оставляете на стойке или мне обязательно быть в номере?",DELIVERY,low,generated,true
+1488,"почему банк не может распазнать ваш код с экрана",PAYMENT,normal,generated,true
+1489,"Пароль через почту не меняется",ACCOUNT,normal,generated,true
+1490,"У меня кот весит 8 кг. Не провиснет у этой переноски дно под ним?",PRODUCT,normal,generated,true
+1491,"Рассматриваем совместную благотворительную акцию в вашем магазине. С кем можно обсудить условия участия?",OTHER,normal,generated,true
+1492,"С какой стороны ждёт машина?",DELIVERY,normal,generated,true
+1493,"А масло в составе печенья сливочное или там заменитель? На упаковке фото мелкое",PRODUCT,normal,generated,true
+1494,"Ячейку как открыть повторно?",DELIVERY,normal,generated,true
+1495,"Подскажите, в мобильной версии нельзя сменить логин или это я такой пункт найти не могу?",ACCOUNT,normal,generated,true
+1496,"Где кнопка сравнения?",OTHER,normal,generated,true
+1497,"по накладной посылка вручеа подпись вообще не моя",DELIVERY,high,generated,true
+1498,"Псевдоним в профиле разрешён?",ACCOUNT,low,generated,true
+1499,"мне бы телефон вашей справочной потскажите",OTHER,normal,generated,true
+1500,"На какую это резьбу?",PRODUCT,normal,generated,true
