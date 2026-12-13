@@ -7,10 +7,17 @@ REQUIRED_COLUMNS = {
     "id", "text", "category", "priority", "source", "is_synthetic"
 }
 
+CATEGORIES = (
+    "PAYMENT",
+    "DELIVERY",
+    "RETURN",
+    "PRODUCT",
+    "ACCOUNT",
+    "OTHER",
+)
+
 ALLOWED_VALUES = {
-  "category": {
-        "PAYMENT", "DELIVERY", "RETURN", "PRODUCT", "ACCOUNT", "OTHER"
-    },
+    "category": set(CATEGORIES),
     "priority": {"low", "normal", "high", "urgent"},
     "source": {"generated", "manual", "real"}
 }

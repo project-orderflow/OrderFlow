@@ -1,0 +1,121 @@
+id,text,category,priority,source,is_synthetic,difficulty
+1501,"в отслеживании пишет что выдли мне, я даже код не называла. Где посылка?",DELIVERY,normal,generated,true,typo
+1502,"прошло уже 12 дней как вы приняли кофеварку, а денги обратно так и не пришли",RETURN,high,generated,true,typo
+1503,"вот тот зелёненький с котом ещё завезёте хоть когда-нибудь?",PRODUCT,normal,generated,true,informal
+1504,"как заплатить за диван с двух карт, на одной весь лимт выбрал",PAYMENT,normal,generated,true,typo
+1505,"Деньги списались ещё в пятницу. Успеете довезти платье к выпускному завтра утром?",DELIVERY,high,generated,true,multi_intent
+1506,"С рассрочкой разберусь на кассе. Подскажите по телевизору, у него есть выход для проводных наушников?",PRODUCT,normal,generated,true,multi_intent
+1507,"Обмен подтвердили, старый монитор я отдал. Где отследить, как едет новый?",DELIVERY,normal,generated,true,multi_intent
+1508,"как в вашем чате отпрвить видео с экрана?",OTHER,normal,generated,true,typo
+1509,"Стул хочу такой же, как брал в мае. Заказывать буду на фирму, выставите счёт на юрлицо?",PAYMENT,normal,generated,true,multi_intent
+1510,"В профиле я адрес уже поменял. Водителю тоже передайте, что въезд теперь с переулка",DELIVERY,normal,generated,true,multi_intent
+1511,"Пароль я поменяла, это помогло. Пришлите мне теперь копию нашей переписки на почту",OTHER,normal,generated,true,multi_intent
+1512,"при регестрации не могу убрать лишнюю цифру из телефона",ACCOUNT,normal,generated,true,typo
+1513,"Подскажите, у вас на сайте шрифт можно увиличить? с телефона цифр не вижу",OTHER,low,generated,true,typo
+1514,"на мой робот пылесос эти щётки подайдут? у меня версия мини",PRODUCT,normal,generated,true,typo
+1515,"Сбросьте двухфакторку",ACCOUNT,high,generated,true,short
+1516,"будит ли ещё этот лак в оттенке 07 или его сняли?",PRODUCT,normal,generated,true,typo
+1517,"Нужно срочно внести платёж за рассрочку, а я потерял телефон. Помогите войти с другого устройства",ACCOUNT,high,generated,true,multi_intent
+1518,"Перенести доставку я и сам могу. Подскажите лучше, как сейчас доплатить за подъём на этаж?",PAYMENT,normal,generated,true,multi_intent
+1519,"Разрешите обмен",RETURN,normal,generated,true,short
+1520,"почему при оплте по куар коду сумма на 300р больше?",PAYMENT,normal,generated,true,typo
+1521,"У самоката руль поцарапан, я уже фото в отзыв добавил. Как оформить возврат с вывозом из дома?",RETURN,normal,generated,true,multi_intent
+1522,"поправьте кв в наклодной плиз, там 71 вместо 17",DELIVERY,normal,generated,true,typo
+1523,"Куда клеить штрихкод для обратной отпрвки если пакет выкинул?",RETURN,normal,generated,true,typo
+1524,"Пароль потом восстановлю, сейчас нужно оплатить бронь. Пришлите ссылку для оплаты без входа",PAYMENT,normal,generated,true,multi_intent
+1525,"Пульт прилагается?",PRODUCT,normal,generated,true,short
+1526,"у меня там ник с восьмого класса висит, где его подправить-то?",ACCOUNT,normal,generated,true,informal
+1527,"я на смене до девяти, муж за меня забрать сможет с моим кодом?",DELIVERY,normal,generated,true,informal
+1528,"Можете отложить мне эту палатку до вечера? Перед покупкой хочу убедиться, что дуги алюминиевые",PRODUCT,normal,generated,true,multi_intent
+1529,"ввожу срок децствия карты и кнопка заплатить тухнет",PAYMENT,normal,generated,true,typo
+1530,"Логин занят",ACCOUNT,normal,generated,true,short
+1531,"Сдать куртку надо из того профиля, где покупал. Поможете объединить мои две учётки?",ACCOUNT,normal,generated,true,multi_intent
+1532,"ну хватит по кругу одно и то же кидать, с человеком-то поболтать дадите?",OTHER,normal,generated,true,informal
+1533,"народ, а в эту сумку ноут на пятнашку влезет или впритык уже?",PRODUCT,normal,generated,true,informal
+1534,"я мелкому беру, он у меня всё в рот тащит. глазки у мишки пришиты или на клею?",PRODUCT,normal,generated,true,informal
+1535,"Курьеру нужен пропуск",DELIVERY,normal,generated,true,short
+1536,"Просрочили возмещение",RETURN,high,generated,true,short
+1537,"У меня два списния с разницей в минуту. Чек один, можете сверить?",PAYMENT,high,generated,true,typo
+1538,"Самовывоз сегодня?",DELIVERY,normal,generated,true,short
+1539,"в отзыве фото ребёнка случайно прикрипила, можно убрать только снимок?",OTHER,normal,generated,true,typo
+1540,"джинсы на мне прям мешком висят, а в городе размеров поменьше нет. махнуться можно через соседний магазин?",RETURN,normal,generated,true,informal
+1541,"Как разлогиниться?",ACCOUNT,normal,generated,true,short
+1542,"разбил на доли, а банк просит потвердить всю сумму сразу",PAYMENT,normal,generated,true,typo
+1543,"Оплачивал бонусами и картой. Если я сдам одну пару из двух, сколько мне вернётся на карту?",RETURN,normal,generated,true,multi_intent
+1544,"чёт я туплю, вот эти шесть штук на фото это за всю пачку цена или за одну?",PRODUCT,normal,generated,true,informal
+1545,"Профиль забанен",ACCOUNT,high,generated,true,short
+1546,"Сдать без бирки?",RETURN,normal,generated,true,short
+1547,"Примете ношеные обратно?",RETURN,normal,generated,true,short
+1548,"захожу как обычно, а там вообще какая-то Света и её корзина. где мой кабинет-то?",ACCOUNT,high,generated,true,informal
+1549,"при аформлении возврата фото не прикрепляеться, как дальше пройти",RETURN,normal,generated,true,typo
+1550,"блин, я эту карту сто лет как закрыл. чего вы с неё пытаетесь списать?",PAYMENT,normal,generated,true,informal
+1551,"Плащ промокает?",PRODUCT,normal,generated,true,short
+1552,"Позовите старшего",OTHER,normal,generated,true,short
+1553,"у меня пятитысячная одна, у парня со сдачей норм будет?",PAYMENT,normal,generated,true,informal
+1554,"Счёт для ИП?",PAYMENT,normal,generated,true,short
+1555,"гляньте плиз, с карты бабки ушли, а у вас кнопка «плати» так и висит",PAYMENT,high,generated,true,informal
+1556,"Картой при получении?",PAYMENT,normal,generated,true,short
+1557,"Сотрудникам скидки даёте? И куда вообще анкету на подработку у вас отправить, в магазин нести или онлайн?",OTHER,normal,generated,true,multi_intent
+1558,"а в деревню за мостом ваш курер доедит или надо у трассы встречать?",DELIVERY,normal,generated,true,typo
+1559,"ну вы даёте, я ж в примечании просил в дверь не трезвонить. Наберите снизу, я спущусь",DELIVERY,normal,generated,true,informal
+1560,"Скажите, на складе есть 10 мешков? Мне главное понять, привезёте ли их все одним рейсом за город",DELIVERY,normal,generated,true,multi_intent
+1561,"зарегался через яблоко, а теперь у меня андроид. как зайти в тот же профиль?",ACCOUNT,normal,generated,true,informal
+1562,"Проверить, все ли детали на месте, смогу и вечером. Сейчас перехватите курьера, он у соседнего корпуса!",DELIVERY,high,generated,true,multi_intent
+1563,"после первой стирки шов на рукаве разошолся по всей длине",PRODUCT,high,generated,true,typo
+1564,"ребят, у меня лёд в коробке скоро водой станет, где там машина застряла?",DELIVERY,high,generated,true,informal
+1565,"а можно я щас половину закину, остальное с зарплаты?",PAYMENT,normal,generated,true,informal
+1566,"В кабинет до сих пор не пускает, я вам об этом писал. Проверьте пока тут, где мой возврат за пуховик",RETURN,normal,generated,true,multi_intent
+1567,"востановление пароля по ссылке гоняет по кругу, снова просит почту",ACCOUNT,high,generated,true,typo
+1568,"вылогинило посреди заказа, теперь хоть убей не пускает назад",ACCOUNT,high,generated,true,informal
+1569,"киньте, плиз, куда скрин с косяком в приложении скинуть",OTHER,normal,generated,true,informal
+1570,"Авиадоставка есть?",DELIVERY,normal,generated,true,short
+1571,"Хотел обменять ботинки, но прежде померьте, пожалуйста, стельку у следующего размера",PRODUCT,normal,generated,true,multi_intent
+1572,"Стелька съёмная?",PRODUCT,normal,generated,true,short
+1573,"Посылку искали три недели, можно больше не искать. Прошу вернуть оплату за утерянный заказ",RETURN,high,generated,true,multi_intent
+1574,"у вас там всё живое вообще? у меня сайт полчаса колечко крутит",OTHER,normal,generated,true,informal
+1575,"Чтобы получить заказ, надо показать штрихкод из приложения. Как мне туда попасть, если я забыл пароль?",ACCOUNT,normal,generated,true,multi_intent
+1576,"я со штрихкодом этим уже к двум окошкам сходил. куда всё-таки нести коробку на возврат?",RETURN,normal,generated,true,informal
+1577,"По списанию заведите обращение, а меня сейчас соедините с руководителем смены, хочу обсудить разговор с сотрудником",OTHER,normal,generated,true,multi_intent
+1578,"переставил симку и теперь при вхде пишет что такого номера нет",ACCOUNT,high,generated,true,typo
+1579,"Мне и сборка нужна будет. Только уточните сначала, дверцу у этого шкафа можно навесить слева?",PRODUCT,normal,generated,true,multi_intent
+1580,"Опять белый экран",OTHER,normal,generated,true,short
+1581,"Как скрыть ник?",ACCOUNT,normal,generated,true,short
+1582,"Можете ещё раз прислать чек за доставку? И главное, подскажите, где оставить благодарность водителю",OTHER,normal,generated,true,multi_intent
+1583,"у рюкзака лямки отстёгиваюца или пришиты намертво?",PRODUCT,normal,generated,true,typo
+1584,"Лён в составе?",PRODUCT,normal,generated,true,short
+1585,"Перепутали постаматы!",DELIVERY,high,generated,true,short
+1586,"Можно часть набора вернть? из трёх футболок две сели хорошо",RETURN,normal,generated,true,typo
+1587,"ну и дела, два раза вскипятили воду, а у чайника уже ручка ходуном ходит",PRODUCT,high,generated,true,informal
+1588,"Оплата частями?",PAYMENT,normal,generated,true,short
+1589,"Платёж задвоился",PAYMENT,high,generated,true,short
+1590,"я тут пальцем промахнулся и выбрал наличку. как переиграть на сбп, пока ещё собирают?",PAYMENT,normal,generated,true,informal
+1591,"До двери донесут?",DELIVERY,normal,generated,true,short
+1592,"кроссовки великоваты, где в заявке выбрать обмеен на 38?",RETURN,normal,generated,true,typo
+1593,"бабушка плохо слышит звонок, попоросите курьера постучать в окно, у неё первый этаж",DELIVERY,normal,generated,true,typo
+1594,"В карточке холодильника поправьте габариты, в нишу он не влез. Как мне его сдать обратно?",RETURN,normal,generated,true,multi_intent
+1595,"Курьер у подъезда, говорит, что с меня ещё 1800. Проверьте, куда делась вчерашняя оплата, пока он тут",PAYMENT,high,generated,true,multi_intent
+1596,"с кем пагаворить по поводу аренды места под ваш магазин",OTHER,normal,generated,true,typo
+1597,"кто то сменил мне почту в акаунте, закройте доступ со всех устройств срочно",ACCOUNT,urgent,generated,true,typo
+1598,"В коробке только левая педаль. Правая должна быть в комлекте с велосипедом?",PRODUCT,normal,generated,true,typo
+1599,"а у вас есть где велик пристегнуть возле магазина, я на нём подкачу",OTHER,low,generated,true,informal
+1600,"Обмен мне уже оформили, спасибо. Как теперь убрать мою жалобу из открытых обращений?",OTHER,low,generated,true,multi_intent
+1601,"ребят, я по запарке мамин номер к себе привязал, можно откатить?",ACCOUNT,normal,generated,true,informal
+1602,"а денежки за сданный фен ко мне когда доедут, уже вторая пятница пошла",RETURN,high,generated,true,informal
+1603,"Я бы забрал краску сам в субботу, можно бронь? Только сначала проверьте, остались ли три банки из одной партии",PRODUCT,normal,generated,true,multi_intent
+1604,"слушайте, я плёнку с планшета содрал, а он мне чё-то не зашёл. обратно возьмёте?",RETURN,normal,generated,true,informal
+1605,"Кому резюме?",OTHER,low,generated,true,short
+1606,"Возврат одобрен?",RETURN,normal,generated,true,short
+1607,"Отбой, нашёл",OTHER,low,generated,true,short
+1608,"я на даче теперь до осени. могу вам этот диван сдать отсюда, хотя брал в городе?",RETURN,normal,generated,true,informal
+1609,"у нас пропуска на въезд, скинете хоть последние цифры номера машины? а то охрана курьера завернёт",DELIVERY,normal,generated,true,informal
+1610,"График работы?",OTHER,low,generated,true,short
+1611,"На старую фамилию профиль, изминить даёт только имя. Куда нажать?",ACCOUNT,normal,generated,true,typo
+1612,"Увидела три чужих заказа, их тоже отмените, но первым делом заблокируйте мой аккаунт",ACCOUNT,urgent,generated,true,multi_intent
+1613,"Есть наложка?",PAYMENT,normal,generated,true,short
+1614,"Длина кабеля?",PRODUCT,normal,generated,true,short
+1615,"Взамен бракованной уже выслали новую лампу, а с карты сняли ещё раз. За что второй платёж?",PAYMENT,high,generated,true,multi_intent
+1616,"Срок доствки вышел вчера. Посылка ещё в Твери, а я в Ижевске",DELIVERY,high,generated,true,typo
+1617,"Чек хочу на новую почту, заодно давайте её основной в моём профиле сделаем. Где это меняется?",ACCOUNT,normal,generated,true,multi_intent
+1618,"сорян, это я не в тот чат написал, проехали",OTHER,low,generated,true,informal
+1619,"если я к вам на склад сам подкачу, мне отдадут посылку или всё, ждать звоночка?",DELIVERY,normal,generated,true,informal
+1620,"откючите уже эти окошки с опросами после каждого клика",OTHER,low,generated,true,typo
