@@ -4,7 +4,7 @@ id,text,category,priority,source,is_synthetic
 63,"Купил у вас в магазине зонт и там же его забыл. Есть бюро находок?",OTHER,normal,generated,true
 64,"Как понять, что кроссовки оригинальные? Код на язычке не пробивается.",PRODUCT,normal,generated,true
 65,"Как отключить звук у уведомлений об акциях, но оставить сообщения по заказам?",OTHER,normal,generated,true
-66,"Куда делись бонусы за прошлую покупку? По условиям акции их должны были начислить вчера.",OTHER,normal,generated,true
+66,"Куда делись бонусы за прошлую покупку? По условиям акции их должны были начислить вчера.",PAYMENT,normal,generated,true
 67,"Ваш сотрудник в зале нахамил моей маме. Хочу оставить официальную жалобу, куда писать?",OTHER,high,generated,true
 68,"С меня рубль сняли при привязке карты, это проверка такая?",PAYMENT,low,generated,true
 69,"А подарочная упаковка у вас есть? Хочу, чтобы красиво завернули и ценник убрали",OTHER,normal,generated,true
@@ -214,7 +214,7 @@ id,text,category,priority,source,is_synthetic
 273,"Сняла крышку с банки, а она изнутри ржавая. Как оформить возврат денег?",RETURN,normal,generated,true
 274,"Третий раз сдвигают дату. Мне уже билет на поезд менять из-за этой посылки?",DELIVERY,high,generated,true
 275,"Уезжаю на неделю, продлите хранение до 23-го, пожалуйста.",DELIVERY,normal,generated,true
-276,"Заказ уже собрали. В какой момент спишется сумма, когда отправите или когда заберу?",PAYMENT,normal,generated,true
+276,"Заказ уже собрали. В какой момент спишется сумма, когда отправите или когда заберу?",DELIVERY,normal,generated,true
 277,"У меня корзина очищается каждый раз, как перехожу в каталог",OTHER,normal,generated,true
 278,"На кассе сказали, что терминал завис. Я в итоге заплатил наличными, потом увидел списание с карты. Разберитесь, пожалуйста.",PAYMENT,high,generated,true
 279,"Всё заработало, спасибо, можно закрывать",OTHER,low,generated,true
@@ -639,7 +639,7 @@ id,text,category,priority,source,is_synthetic
 698,"розмер по бирке как у вас на сайте?",PRODUCT,normal,generated,true
 699,"Сайт на планшете расползается, половина кнопок за экраном",OTHER,normal,generated,true
 700,"Где мой электронный чек?",PAYMENT,normal,generated,true
-701,"Платил с другого номера",PAYMENT,normal,generated,true
+701,"Платил с другого номера",ACCOUNT,normal,generated,true
 702,"Удалите мои данные",ACCOUNT,normal,generated,true
 703,"случайно зделал второй кабинет",ACCOUNT,normal,generated,true
 704,"У меня доступен только возврат, а как запросить замену?",RETURN,normal,generated,true
@@ -693,7 +693,7 @@ id,text,category,priority,source,is_synthetic
 752,"Где хранится мой адрес?",ACCOUNT,normal,generated,true
 753,"платил картой а пишет налчными",PAYMENT,normal,generated,true
 754,"Сказали, что на мой адрес только по средам. А на соседнюю улицу так же?",DELIVERY,normal,generated,true
-755,"Сын натыкал всякого, заказ в сборке. Успеете его отменить?",OTHER,normal,generated,true
+755,"Сын натыкал всякого, заказ в сборке. Успеете его отменить?",RETURN,normal,generated,true
 756,"Кто сменил мой логин?",ACCOUNT,high,generated,true
 757,"Да что мне с вашими баллами делать, я хочу вернуть свои деньги!",RETURN,normal,generated,true
 758,"Опоздаю к приезду курьера",DELIVERY,normal,generated,true
@@ -750,7 +750,7 @@ id,text,category,priority,source,is_synthetic
 809,"Как можно было заблудиться, если я точку на карте поставил?!",DELIVERY,high,generated,true
 810,"Код приходит на старую сим",ACCOUNT,normal,generated,true
 811,"можно к вам на стажеровку",OTHER,normal,generated,true
-812,"Мне по заказу 8129",OTHER,normal,generated,true
+812,"Мне по заказу 8129",DELIVERY,normal,generated,true
 813,"Вчера висело «на сборке», сейчас «создан». Это я зря уже на пункт собрался?",DELIVERY,normal,generated,true
 814,"На входе висит объявление про переезд. Куда вы переезжаете?",OTHER,normal,generated,true
 815,"По звонку я выхожу, а водитель уже уехал, это как понимать?",DELIVERY,high,generated,true
@@ -1002,7 +1002,7 @@ id,text,category,priority,source,is_synthetic
 1061,"Не отображаются отзывы",OTHER,normal,generated,true
 1062,"Отказ в обмене без осмотра",RETURN,high,generated,true
 1063,"В карточке у вас детское кресло серое, при выборе цвета вылезает зелёное. Серое ещё можно купить?",PRODUCT,normal,generated,true
-1064,"Надо поменять имя получателя на девичью фамилию, паспорт ещё старый",DELIVERY,normal,generated,true
+1064,"Надо поменять имя получателя на девичью фамилию, паспорт ещё старый",ACCOUNT,normal,generated,true
 1065,"как войти если потерял оба привязаных номера",ACCOUNT,normal,generated,true
 1066,"Мне не надо каждый раз вводить пароль. Где тут у вас «запомнить меня»?",ACCOUNT,normal,generated,true
 1067,"На кухне стол по высоте 76 см. Подлокотник под него уйдёт, сколько от пола до верха?",PRODUCT,normal,generated,true
@@ -1412,7 +1412,7 @@ id,text,category,priority,source,is_synthetic
 1471,"Просьба рассмотреть возможность замены только одной створки, повреждённой в ходе транспортировки.",RETURN,normal,generated,true
 1472,"Не забрал вовремя, посылка уехала назад, а деньги по-прежнему у вас. Долго ещё ждать?",RETURN,normal,generated,true
 1473,"Можно ещё поменять получателя посылки или поздно?",DELIVERY,normal,generated,true
-1474,"скидка по промокоду куда пропала срок еще неделя осталась",OTHER,normal,generated,true
+1474,"скидка по промокоду куда пропала срок еще неделя осталась",PAYMENT,normal,generated,true
 1475,"Свет тёплый или холодный?",PRODUCT,low,generated,true
 1476,"По маркировке обе детали предназначены для левой стороны. Уточните, предусмотрен ли в наборе правый кронштейн.",PRODUCT,normal,generated,true
 1477,"подскажите отправка в суботу считается рабочим днем?",DELIVERY,normal,generated,true

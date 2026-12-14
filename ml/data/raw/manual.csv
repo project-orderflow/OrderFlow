@@ -50,7 +50,7 @@ id,text,category,priority,source,is_synthetic
 49,"Товар не пришел",DELIVERY,high,manual,true
 50,"Пришло не то",DELIVERY,high,manual,true
 51,"Товар идет очень долго, в чем проблема?",DELIVERY,normal,manual,true
-52,"Как посмотреть статус заказа?",OTHER,normal,manual,true
+52,"Как посмотреть статус заказа?",DELIVERY,normal,manual,true
 53,"Где посмотреть свой логин",ACCOUNT,normal,manual,true
 54,"Где посмотреть свой пароль",ACCOUNT,normal,manual,true
 55,"Товар сломался через неделю использования!!!",PRODUCT,urgent,manual,true
