@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer request prediction",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": [
+        "PAYMENT",
+        "DELIVERY",
+        "RETURN",
+        "PRODUCT",
+        "ACCOUNT",
+        "OTHER"
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model_version": {
+      "type": "string",
+      "enum": [
+        "v1",
+        "v2"
+      ]
+    }
+  },
+  "required": [
+    "label",
+    "score",
+    "model_version"
+  ],
+  "additionalProperties": false
+}
