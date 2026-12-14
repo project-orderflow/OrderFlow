@@ -1,4 +1,3 @@
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -7,25 +6,19 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-from core import MODEL_DIR, run_core
+from mlcore_pipeline import load_pipeline
 from dataset import CATEGORIES, load_dataset
 from split import split_dataset
 
-def evaluate(name, data, vectorizer):
-    X = vectorizer.transform(data["text"])
 
+def evaluate(name, data, model):
     actual = data["category"].to_numpy()
-
-    scores = run_core(X)
-
-    predicted = np.asarray(CATEGORIES)[
-        scores.argmax(axis=1)
-    ]
+    predicted, scores = model.predict_with_scores(data["text"])
     print(f"\n=== {name} ({len(data)}) ===")
 
     print(
-        "Empty rows:",
-        (X.getnnz(axis=1) == 0).sum()
+        "Zero scores:",
+        (scores == 0).sum()
     )
 
     print(
@@ -60,6 +53,13 @@ def evaluate(name, data, vectorizer):
     print("Rows: actual | Columns: predicted")
     print(table.to_string())
 
+    # Each pair includes mistakes in both directions.
+    pairs = np.triu(matrix + matrix.T, k=1)
+    if pairs.max() > 0:
+        for i, j in np.argwhere(pairs == pairs.max()):
+            print(f"Most confused: {CATEGORIES[i]} <-> {CATEGORIES[j]} "
+                  f"({matrix[i, j]} + {matrix[j, i]})")
+
     errors = data[
         ["id", "category", "text"]
     ].copy()
@@ -68,23 +68,21 @@ def evaluate(name, data, vectorizer):
 
     return errors.loc[actual != predicted]
 
-def main():
-    vectorizer = joblib.load(
-        MODEL_DIR / "tfidf.joblib"
-    )
 
+def main():
+    model = load_pipeline()
     train, validation, test = split_dataset(
         load_dataset()
     )
 
-    evaluate("Train", train, vectorizer)
+    evaluate("Train", train, model)
 
-    evaluate("Validation", validation, vectorizer)
+    evaluate("Validation", validation, model)
 
     errors = evaluate(
         "Manual test",
         test,
-        vectorizer
+        model
     )
 
     print("\nManual test errors:", len(errors))
