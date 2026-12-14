@@ -1,0 +1,4 @@
+-r customer_request_classifier/requirements.txt
+fastapi==0.168.0
+uvicorn==0.57.0
+pydantic==2.14.4
